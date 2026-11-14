@@ -1,3 +1,9 @@
+drbl (5.11.25-drbl1) unstable; urgency=medium
+
+  * Add msg_zfs_support_is_still_under_test to bash language files.
+
+ -- Steven Shiau <steven@clonezilla.org>  Sun, 15 Nov 2026 07:25:35 +0800
+
 drbl (5.11.24-drbl1) unstable; urgency=medium
 
   * Added package rhash in live system.
