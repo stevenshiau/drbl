@@ -1303,3 +1303,6 @@ msg_setting_bios_clock_to_local='正在設定系統將BIOS時鐘解讀為本地�
 msg_setting_bios_clock_to_utc='正在設定系統將BIOS時鐘解讀為世界協調時間(UTC)...'
 
 msg_ocs_alias_block_dev_des="選擇您是否要使用 Clonezilla 別名區塊裝置名稱 (例如：ocs-*d*)。此別名是基於 PCI 匯流排順序，共有 3 種別名類型：\n(1) NVMe 裝置：ocs-nd01, ocs-nd02...\n(2) SATA/SAS/SCSI/USB 裝置：ocs-sd01, ocs-sd02... (USB 裝置的優先級較低，排在最後)\n(3) EMMC 裝置：ocs-md01, ocs-md02..."
+
+# Tag on 2026/11/14
+msg_zfs_support_is_still_under_test="警告！Clonezilla 對 ZFS 的支援仍是一項測試功能！此功能仍在測試中。"

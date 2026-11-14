@@ -1296,3 +1296,6 @@ msg_setting_bios_clock_to_local='Configuring system to interpret the BIOS clock 
 msg_setting_bios_clock_to_utc='Configuring system to interpret the BIOS clock as UTC...'
 
 msg_ocs_alias_block_dev_des="Choose if you want to use Clonezilla alias block device name (i.e., ocs-*d*). This alias name is based on the PCI bus order, and there are 3 types of alias name:\n(1) NVMe device: ocs-nd01, ocs-nd02...\n(2) SATA/SAS/SCSI/USB device: ocs-sd01, ocs-sd02... (USB devices have lower priority and are sorted last)\n(3) EMMC device: ocs-md01, ocs-md02..."
+
+# Tag on 2026/11/14
+msg_zfs_support_is_still_under_test="WARNING: The support for ZFS in Clonezilla is still a testing feature! This feature is still under test."

@@ -1303,3 +1303,6 @@ msg_setting_bios_clock_to_local='Configuration du système pour interpréter l'\
 msg_setting_bios_clock_to_utc='Configuration du système pour interpréter l'\''horloge du BIOS en UTC...'
 
 msg_ocs_alias_block_dev_des="Choisissez si vous souhaitez utiliser le nom de périphérique bloc d'alias Clonezilla (c'est-à-dire ocs-*d*). Cet alias est basé sur l'ordre du bus PCI, et il existe 3 types d'alias :\n(1) Périphérique NVMe : ocs-nd01, ocs-nd02...\n(2) Périphérique SATA/SAS/SCSI/USB : ocs-sd01, ocs-sd02... (les périphériques USB ont une priorité inférieure et sont triés en dernier)\n(3) Périphérique EMMC : ocs-md01, ocs-md02..."
+
+# Tag on 2026/11/14
+msg_zfs_support_is_still_under_test="AVERTISSEMENT : La prise en charge de ZFS dans Clonezilla est encore une fonctionnalité expérimentale ! Cette fonctionnalité est toujours en cours de test."
