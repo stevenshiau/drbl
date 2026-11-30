@@ -1310,3 +1310,7 @@ msg_zfs_support_is_still_under_test="警告！Clonezilla 對 ZFS 的支援仍是
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="錯誤：來源裝置防護（唯讀模式）不能與修改來源裝置的選項（-rm-win-swap-hib, -fsck-src-part, -rvds）同時使用！"
 msg_do_you_want_to_disable_source_dev_armour="您是否要關閉來源裝置防護（唯讀模式）？"
+
+# Tag on 2026/11/30
+msg_disabling_source_dev_armour="正在依要求關閉來源裝置防護，亦即來源裝置可被修改..."
+msg_ok_will_enable_source_dev_armour="好的，我們將啟用來源裝置防護（唯讀模式）。"

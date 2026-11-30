@@ -1316,3 +1316,7 @@ msg_zfs_support_is_still_under_test="AVÍS: El suport per a ZFS a Clonezilla enc
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Error: La protecció del dispositiu d'origen (mode només lectura) no es pot combinar amb opcions que modifiquen l'origen (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
 msg_do_you_want_to_disable_source_dev_armour="Voleu desactivar la protecció del dispositiu d'origen (mode només lectura)?"
+
+# Tag on 2026/11/30
+msg_disabling_source_dev_armour="Desactivant la protecció del dispositiu d'origen com s'ha sol·licitat, és a dir, el dispositiu d'origen es pot modificar..."
+msg_ok_will_enable_source_dev_armour="D'acord, activarem la protecció del dispositiu d'origen (mode només lectura)."

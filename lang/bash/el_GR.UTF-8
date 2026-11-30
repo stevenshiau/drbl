@@ -1310,3 +1310,7 @@ msg_zfs_support_is_still_under_test="WARNING: The support for ZFS in Clonezilla 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Σφάλμα: Η προστασία της συσκευής προέλευσης (λειτουργία μόνο για ανάγνωση) δεν μπορεί να συνδυαστεί με επιλογές τροποποίησης προέλευσης (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
 msg_do_you_want_to_disable_source_dev_armour="Θέλετε να απενεργοποιήσετε την προστασία της συσκευής προέλευσης (λειτουργία μόνο για ανάγνωση);"
+
+# Tag on 2026/11/30
+msg_disabling_source_dev_armour="Απενεργοποίηση της προστασίας της συσκευής προέλευσης όπως ζητήθηκε, δηλαδή η συσκευή προέλευσης μπορεί να τροποποιηθεί..."
+msg_ok_will_enable_source_dev_armour="Εντάξει, θα ενεργοποιήσουμε την προστασία της συσκευής προέλευσης (λειτουργία μόνο για ανάγνωση)."
