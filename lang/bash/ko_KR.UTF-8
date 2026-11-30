@@ -1305,3 +1305,7 @@ msg_ocs_alias_block_dev_des="Choose if you want to use Clonezilla alias block de
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="WARNING: The support for ZFS in Clonezilla is still a testing feature! This feature is still under test."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="오류: 소스 장치 보호(읽기 전용 모드)는 소스 수정 옵션(-rm-win-swap-hib, -fsck-src-part, -rvds)과 함께 사용할 수 없습니다!"
+msg_do_you_want_to_disable_source_dev_armour="소스 장치 보호(읽기 전용 모드)를 비활성화하시겠습니까?"

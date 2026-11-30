@@ -1306,3 +1306,7 @@ msg_ocs_alias_block_dev_des="選擇您是否要使用 Clonezilla 別名區塊裝
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="警告！Clonezilla 對 ZFS 的支援仍是一項測試功能！此功能仍在測試中。"
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="錯誤：來源裝置防護（唯讀模式）不能與修改來源裝置的選項（-rm-win-swap-hib, -fsck-src-part, -rvds）同時使用！"
+msg_do_you_want_to_disable_source_dev_armour="您是否要關閉來源裝置防護（唯讀模式）？"

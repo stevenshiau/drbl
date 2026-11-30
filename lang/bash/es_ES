@@ -1320,3 +1320,7 @@ msg_ocs_alias_block_dev_des="Elija si desea utilizar el nombre de dispositivo de
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="¡ATENCIÓN! ¡El soporte para ZFS en Clonezilla es todavía una característica en pruebas! Esta característica aún está en fase de prueba."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="Error: ¡La protección del dispositivo de origen (modo de solo lectura) no se puede combinar con opciones que modifican el origen (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
+msg_do_you_want_to_disable_source_dev_armour="¿Desea desactivar la protección del dispositivo de origen (modo de solo lectura)?"

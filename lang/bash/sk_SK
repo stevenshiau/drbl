@@ -1307,3 +1307,7 @@ msg_ocs_alias_block_dev_des="Choose if you want to use Clonezilla alias block de
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="VAROVANIE: Podpora ZFS v Clonezille je stále testovacou funkciou! Táto funkcia sa stále testuje."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="Chyba: Ochranu zdrojového zariadenia (režim iba na čítanie) nie je možné kombinovať s možnosťami upravujúcimi zdroj (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
+msg_do_you_want_to_disable_source_dev_armour="Chcete zakázať ochranu zdrojového zariadenia (režim iba na čítanie)?"

@@ -1306,3 +1306,7 @@ msg_ocs_alias_block_dev_des="Choisissez si vous souhaitez utiliser le nom de pé
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="AVERTISSEMENT : La prise en charge de ZFS dans Clonezilla est encore une fonctionnalité expérimentale ! Cette fonctionnalité est toujours en cours de test."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="Erreur : La protection du périphérique source (mode lecture seule) ne peut pas être combinée avec des options modifiant la source (-rm-win-swap-hib, -fsck-src-part, -rvds) !"
+msg_do_you_want_to_disable_source_dev_armour="Voulez-vous désactiver la protection du périphérique source (mode lecture seule) ?"

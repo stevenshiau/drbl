@@ -1310,3 +1310,7 @@ msg_ocs_alias_block_dev_des="Choose if you want to use Clonezilla alias block de
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="ВНИМАНИЕ: Поддержка ZFS в Clonezilla все еще является тестовой функцией! Эта функция все еще тестируется."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="Ошибка: Защиту исходного устройства (режим «только для чтения») нельзя комбинировать с параметрами, изменяющими исходное устройство (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
+msg_do_you_want_to_disable_source_dev_armour="Вы хотите отключить защиту исходного устройства (режим «только для чтения»)?"

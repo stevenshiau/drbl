@@ -1301,3 +1301,7 @@ msg_ocs_alias_block_dev_des="Choose if you want to use Clonezilla alias block de
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="WARNING: The support for ZFS in Clonezilla is still a testing feature! This feature is still under test."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="ข้อผิดพลาด: การป้องกันอุปกรณ์ต้นทาง (โหมดอ่านอย่างเดียว) ไม่สามารถใช้ร่วมกับตัวเลือกแก้ไขต้นทาง (-rm-win-swap-hib, -fsck-src-part, -rvds) ได้!"
+msg_do_you_want_to_disable_source_dev_armour="คุณต้องการปิดการใช้งานการป้องกันอุปกรณ์ต้นทาง (โหมดอ่านอย่างเดียว) หรือไม่?"

@@ -1305,3 +1305,7 @@ msg_ocs_alias_block_dev_des="Choose if you want to use Clonezilla alias block de
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="OSTRZEŻENIE: Obsługa ZFS w Clonezilla jest nadal funkcją testową! Ta funkcja jest nadal w fazie testów."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="Błąd: Ochrona urządzenia źródłowego (tryb tylko do odczytu) nie może być łączona z opcjami modyfikującymi źródło (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
+msg_do_you_want_to_disable_source_dev_armour="Czy chcesz wyłączyć ochronę urządzenia źródłowego (tryb tylko do odczytu)?"

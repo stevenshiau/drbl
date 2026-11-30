@@ -1305,3 +1305,7 @@ msg_ocs_alias_block_dev_des="Wählen Sie aus, ob Sie den Clonezilla-Alias-Blockg
 
 # Tag on 2026/11/14
 msg_zfs_support_is_still_under_test="WARNUNG: Die ZFS-Unterstützung in Clonezilla ist noch eine Testfunktion! Diese Funktion befindet sich noch im Teststadium."
+
+# Tag on 2026/11/29
+msg_source_dev_armour_conflict_options="Fehler: Der Quellgeräteschutz (Schreibschutzmodus) kann nicht mit quellmodifizierenden Optionen (-rm-win-swap-hib, -fsck-src-part, -rvds) kombiniert werden!"
+msg_do_you_want_to_disable_source_dev_armour="Möchten Sie den Quellgeräteschutz (Schreibschutzmodus) deaktivieren?"
