@@ -1311,10 +1311,10 @@ msg_zfs_support_is_still_under_test="警告！Clonezilla 对 ZFS 的支持仍是
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="错误：源设备防护（只读模式）不能与修改源设备的选项（-rm-win-swap-hib, -fsck-src-part, -rvds）同时使用！"
-msg_do_you_want_to_disable_source_dev_armour="您是否要禁用源设备防护（只读模式）？"
+msg_do_you_want_to_disable_source_dev_armour="您是否要禁用源设备防护（只读模式），即让源设备可写入？"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="正在依要求关闭源设备防护，亦即源设备可被修改..."
-msg_ok_will_enable_source_dev_armour="好的，我们将启用源设备防护（只读模式）。"
+msg_ok_will_enable_source_dev_armour="好的，我们将启用源设备防护（只读模式），即让源设备保持只读。"
 msg_ocs_onthefly_param_irvd="复制后略去移除NTFS volume dirty flag"
 msg_ocs_param_rvd="保存文件系统前，移除源NTFS文件系统的卷脏标记"

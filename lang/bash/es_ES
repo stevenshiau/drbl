@@ -1323,10 +1323,10 @@ msg_zfs_support_is_still_under_test="¡ATENCIÓN! ¡El soporte para ZFS en Clone
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Error: ¡La protección del dispositivo de origen (modo de solo lectura) no se puede combinar con opciones que modifican el origen (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
-msg_do_you_want_to_disable_source_dev_armour="¿Desea desactivar la protección del dispositivo de origen (modo de solo lectura)?"
+msg_do_you_want_to_disable_source_dev_armour="¿Desea desactivar la protección del dispositivo de origen (modo de solo lectura), es decir, hacer que el dispositivo de origen sea escribible?"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Desactivando la protección del dispositivo de origen según lo solicitado, es decir, el dispositivo de origen se puede modificar..."
-msg_ok_will_enable_source_dev_armour="De acuerdo, habilitaremos la protección del dispositivo de origen (modo de solo lectura)."
+msg_ok_will_enable_source_dev_armour="De acuerdo, habilitaremos la protección del dispositivo de origen (modo de solo lectura), es decir, haremos que el dispositivo de origen sea de solo lectura."
 msg_ocs_onthefly_param_irvd="No quite el volumen NTFS marcado como defectuoso después de ser clonado"
 msg_ocs_param_rvd="Elimine el indicador de volumen NTFS sucio en el sistema de archivos NTFS de origen antes de guardarlo"

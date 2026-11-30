@@ -1315,10 +1315,10 @@ msg_zfs_support_is_still_under_test="AVÍS: El suport per a ZFS a Clonezilla enc
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Error: La protecció del dispositiu d'origen (mode només lectura) no es pot combinar amb opcions que modifiquen l'origen (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
-msg_do_you_want_to_disable_source_dev_armour="Voleu desactivar la protecció del dispositiu d'origen (mode només lectura)?"
+msg_do_you_want_to_disable_source_dev_armour="Voleu desactivar la protecció del dispositiu d'origen (mode només lectura), és a dir, fer que el dispositiu d'origen es pugui escriure?"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Desactivant la protecció del dispositiu d'origen com s'ha sol·licitat, és a dir, el dispositiu d'origen es pot modificar..."
-msg_ok_will_enable_source_dev_armour="D'acord, activarem la protecció del dispositiu d'origen (mode només lectura)."
+msg_ok_will_enable_source_dev_armour="D'acord, activarem la protecció del dispositiu d'origen (mode només lectura), és a dir, farem que el dispositiu d'origen sigui de només lectura."
 msg_ocs_onthefly_param_irvd="No retiri el volum NTFS marcat com a defectuós després que sigui clonat"
 msg_ocs_param_rvd="Elimini l'indicador de volum NTFS brut del sistema d'arxius NTFS origen abans de desar-ho"

@@ -1304,10 +1304,10 @@ msg_zfs_support_is_still_under_test="WARNING: The support for ZFS in Clonezilla 
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Kesalahan: Perlindungan perangkat sumber (mode hanya-baca) tidak dapat digabungkan dengan opsi pengubah sumber (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
-msg_do_you_want_to_disable_source_dev_armour="Apakah Anda ingin menonaktifkan perlindungan perangkat sumber (mode hanya-baca)?"
+msg_do_you_want_to_disable_source_dev_armour="Apakah Anda ingin menonaktifkan perlindungan perangkat sumber (mode hanya-baca), yaitu menjadikan perangkat sumber dapat ditulis?"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Menonaktifkan perlindungan perangkat sumber seperti yang diminta, artinya perangkat sumber dapat dimodifikasi..."
-msg_ok_will_enable_source_dev_armour="OK, kami akan mengaktifkan perlindungan perangkat sumber (mode hanya-baca)."
+msg_ok_will_enable_source_dev_armour="OK, kami akan mengaktifkan perlindungan perangkat sumber (mode hanya-baca), yaitu menjadikan perangkat sumber hanya-baca."
 msg_ocs_onthefly_param_irvd="Jangan hapus bendera kotor (dirty flag) volume NTFS setelah dikloning"
 msg_ocs_param_rvd="Hapus bendera kotor volume NTFS di sistem berkas NTFS sumber sebelum menyimpannya"

@@ -1309,10 +1309,10 @@ msg_zfs_support_is_still_under_test="AVERTISSEMENT : La prise en charge de ZFS d
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Erreur : La protection du périphérique source (mode lecture seule) ne peut pas être combinée avec des options modifiant la source (-rm-win-swap-hib, -fsck-src-part, -rvds) !"
-msg_do_you_want_to_disable_source_dev_armour="Voulez-vous désactiver la protection du périphérique source (mode lecture seule) ?"
+msg_do_you_want_to_disable_source_dev_armour="Voulez-vous désactiver la protection du périphérique source (mode lecture seule), c'est-à-dire rendre le périphérique source accessible en écriture ?"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Désactivation de la protection du périphérique source comme demandé, c'est-à-dire que le périphérique source peut être modifié..."
-msg_ok_will_enable_source_dev_armour="D'accord, nous allons activer la protection du périphérique source (mode lecture seule)."
+msg_ok_will_enable_source_dev_armour="D'accord, nous allons activer la protection du périphérique source (mode lecture seule), c'est-à-dire rendre le périphérique source en lecture seule."
 msg_ocs_onthefly_param_irvd="Ne retirer pas le drapeau de volume NTFS \"dirty\" après le clonage"
 msg_ocs_param_rvd="Supprimer le drapeau \"dirty\" du volume NTFS source avant de l'enregistrer"

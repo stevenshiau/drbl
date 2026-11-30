@@ -1308,10 +1308,10 @@ msg_zfs_support_is_still_under_test="WARNING: The support for ZFS in Clonezilla 
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="오류: 소스 장치 보호(읽기 전용 모드)는 소스 수정 옵션(-rm-win-swap-hib, -fsck-src-part, -rvds)과 함께 사용할 수 없습니다!"
-msg_do_you_want_to_disable_source_dev_armour="소스 장치 보호(읽기 전용 모드)를 비활성화하시겠습니까?"
+msg_do_you_want_to_disable_source_dev_armour="소스 장치 보호(읽기 전용 모드)를 비활성화하시겠습니까? (즉, 소스 장치를 쓰기 가능하게 설정)"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="요청대로 소스 장치 보호를 비활성화합니다. 즉, 소스 장치를 수정할 수 있습니다..."
-msg_ok_will_enable_source_dev_armour="확인, 소스 장치 보호(읽기 전용 모드)를 활성화합니다."
+msg_ok_will_enable_source_dev_armour="확인, 소스 장치 보호(읽기 전용 모드)를 활성화합니다. (즉, 소스 장치를 읽기 전용으로 설정)"
 msg_ocs_onthefly_param_irvd="복제 후, NTFS 볼륨의 더티 플래그 (dirty flag)를 제거하지 마십시오."
 msg_ocs_param_rvd="저장하기 전에 소스 NTFS 파일 시스템에서 NTFS 볼륨 더티 플래그 제거"

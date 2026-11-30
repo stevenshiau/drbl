@@ -1309,10 +1309,10 @@ msg_zfs_support_is_still_under_test="ATENÇÃO: O suporte para ZFS no Clonezilla
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Erro: A proteção do dispositivo de origem (modo somente leitura) não pode ser combinada com opções que modificam a origem (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
-msg_do_you_want_to_disable_source_dev_armour="Deseja desativar a proteção do dispositivo de origem (modo somente leitura)?"
+msg_do_you_want_to_disable_source_dev_armour="Deseja desativar a proteção do dispositivo de origem (modo somente leitura), ou seja, tornar o dispositivo de origem gravável?"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Desativando a proteção do dispositivo de origem conforme solicitado, ou seja, o dispositivo de origem pode ser modificado..."
-msg_ok_will_enable_source_dev_armour="OK, ativaremos a proteção do dispositivo de origem (modo somente leitura)."
+msg_ok_will_enable_source_dev_armour="OK, ativaremos a proteção do dispositivo de origem (modo somente leitura), ou seja, manteremos o dispositivo de origem somente leitura."
 msg_ocs_onthefly_param_irvd="Não remover a opção de sujeira de volume NTFS após cloná-lo"
 msg_ocs_param_rvd="Remover a opção de sujeira do volume NTFS no sistema de arquivos NTFS de origem antes de salvar"

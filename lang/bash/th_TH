@@ -1304,10 +1304,10 @@ msg_zfs_support_is_still_under_test="WARNING: The support for ZFS in Clonezilla 
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="ข้อผิดพลาด: การป้องกันอุปกรณ์ต้นทาง (โหมดอ่านอย่างเดียว) ไม่สามารถใช้ร่วมกับตัวเลือกแก้ไขต้นทาง (-rm-win-swap-hib, -fsck-src-part, -rvds) ได้!"
-msg_do_you_want_to_disable_source_dev_armour="คุณต้องการปิดการใช้งานการป้องกันอุปกรณ์ต้นทาง (โหมดอ่านอย่างเดียว) หรือไม่?"
+msg_do_you_want_to_disable_source_dev_armour="คุณต้องการปิดการใช้งานการป้องกันอุปกรณ์ต้นทาง (โหมดอ่านอย่างเดียว) หรือไม่ นั่นคือทำให้อุปกรณ์ต้นทางสามารถเขียนได้?"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="กำลังปิดการใช้งานการป้องกันอุปกรณ์ต้นทางตามที่ร้องขอ นั่นคืออุปกรณ์ต้นทางสามารถแก้ไขได้..."
-msg_ok_will_enable_source_dev_armour="ตกลง เราจะเปิดใช้งานการป้องกันอุปกรณ์ต้นทาง (โหมดอ่านอย่างเดียว)"
+msg_ok_will_enable_source_dev_armour="ตกลง เราจะเปิดใช้งานการป้องกันอุปกรณ์ต้นทาง (โหมดอ่านอย่างเดียว) นั่นคือทำให้อุปกรณ์ต้นทางเป็นแบบอ่านอย่างเดียว"
 msg_ocs_onthefly_param_irvd="ไม่ต้องลบแฟล็ก dirty ของวอลุ่ม NTFS หลังจากคัดลอกแล้ว"
 msg_ocs_param_rvd="ลบแฟล็ก dirty ของวอลุ่ม NTFS ในระบบไฟล์ NTFS ต้นทางก่อนบันทึก"

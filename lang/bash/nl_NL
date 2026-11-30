@@ -1304,10 +1304,10 @@ msg_zfs_support_is_still_under_test="WAARSCHUWING: De ondersteuning voor ZFS in 
 
 # Tag on 2026/11/29
 msg_source_dev_armour_conflict_options="Fout: De bronapparaatbeveiliging (alleen-lezenmodus) kan niet worden gecombineerd met bronwijzigende opties (-rm-win-swap-hib, -fsck-src-part, -rvds)!"
-msg_do_you_want_to_disable_source_dev_armour="Wilt u de bronapparaatbeveiliging (alleen-lezenmodus) uitschakelen?"
+msg_do_you_want_to_disable_source_dev_armour="Wilt u de bronapparaatbeveiliging (alleen-lezenmodus) uitschakelen, d.w.z. het bronapparaat beschrijfbaar maken?"
 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Uitschakelen van de bronapparaatbeveiliging zoals gevraagd, d.w.z. het bronapparaat kan worden gewijzigd..."
-msg_ok_will_enable_source_dev_armour="OK, we zullen de bronapparaatbeveiliging (alleen-lezenmodus) inschakelen."
+msg_ok_will_enable_source_dev_armour="OK, we zullen de bronapparaatbeveiliging (alleen-lezenmodus) inschakelen, d.w.z. het bronapparaat alleen-lezen maken."
 msg_ocs_onthefly_param_irvd="NTFS-volume \"dirty flag\" niet verwijderen nadat het gekloond is"
 msg_ocs_param_rvd="NTFS-volume \"dirty flag\" in bron-NTFS-bestandssysteem verwijderen voor het opslaan"
