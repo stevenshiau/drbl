@@ -5,6 +5,12 @@ http://drbl.org
 http://drbl.sourceforge.net
 http://drbl.nchc.org.tw
 
+drbl (5.11.27-drbl1) unstable; urgency=medium
+
+  * Add -rvds and -irvdd to ocs-sr and drbl-ocs expert mode checklist menus.
+
+ -- Steven Shiau <steven@clonezilla.org>  Mon, 30 Nov 2026 19:40:51 +0800
+
 drbl (5.11.26-drbl1) unstable; urgency=medium
 
   * drbl-ocs.conf: removed duplicated f2fs-tools.
