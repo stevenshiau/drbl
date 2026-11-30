@@ -1309,3 +1309,5 @@ msg_do_you_want_to_disable_source_dev_armour="Bạn có muốn tắt bảo vệ 
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Đang tắt bảo vệ thiết bị nguồn theo yêu cầu, tức là thiết bị nguồn có thể được sửa đổi..."
 msg_ok_will_enable_source_dev_armour="OK, chúng tôi sẽ bật bảo vệ thiết bị nguồn (chế độ chỉ đọc)."
+msg_ocs_onthefly_param_irvd="Không xóa cờ bẩn (dirty flag) của phân vùng NTFS sau khi nó được sao chép"
+msg_ocs_param_rvd="Xóa cờ bẩn (dirty flag) của phân vùng NTFS trong hệ thống tệp NTFS nguồn trước khi lưu"

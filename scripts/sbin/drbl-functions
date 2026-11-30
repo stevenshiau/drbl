@@ -1642,7 +1642,7 @@ set_drbl_ocs_extra_param() {
       "-e"       "$msg_ocs_param_e" off \
       "-icrc"    "$msg_ocs_param_icrc" off \
       "-irhr"    "$msg_ocs_param_irhr" off \
-      "-irvd"    "$msg_ocs_param_irvd" off \
+      "-irvdd"   "${msg_ocs_param_irvdd:-$msg_ocs_param_irvd}" off \
       "-ius"     "$msg_ocs_param_ius" off \
       "-iui"     "$msg_ocs_param_iui" off \
       "-icds"    "$msg_ocs_param_icds" off \
@@ -1799,6 +1799,7 @@ set_drbl_ocs_extra_param() {
       "-f "        "$msg_ocs_param_f" off \
       "-s "        "$msg_ocs_param_s" off \
       "-rm-win-swap-hib " "$msg_ocs_param_rm_win_swap_hib" off \
+      "-rvds "     "${msg_ocs_param_rvds:-$msg_ocs_param_rvd}" off \
       "-ntfs-ok "  "$msg_ocs_param_ntfs_ok" off \
       "-rescue "   "$msg_ocs_param_rescue" off \
       "-gm "       "$msg_ocs_param_gm" off \
@@ -2042,7 +2043,7 @@ if [ "$mode" = "restore" ]; then
     "-e"       "$msg_ocs_param_e" off \
     "-icrc"    "$msg_ocs_param_icrc" off \
     "-irhr"    "$msg_ocs_param_irhr" off \
-    "-irvd"    "$msg_ocs_param_irvd" off \
+    "-irvdd"   "${msg_ocs_param_irvdd:-$msg_ocs_param_irvd}" off \
     "-ius"     "$msg_ocs_param_ius" off \
     "-iui"     "$msg_ocs_param_iui" off \
     "-icds"    "$msg_ocs_param_icds" off \
@@ -2186,6 +2187,7 @@ else
     "-a "       "$msg_ocs_param_a" off \
     "-batch "    "$msg_ocs_param_b" off \
     "-rm-win-swap-hib " "$msg_ocs_param_rm_win_swap_hib" off \
+    "-rvds "    "${msg_ocs_param_rvds:-$msg_ocs_param_rvd}" off \
     "-ntfs-ok " "$msg_ocs_param_ntfs_ok" off \
     "-rescue "  "$msg_ocs_param_rescue" off \
     "-gm "      "$msg_ocs_param_gm" off \

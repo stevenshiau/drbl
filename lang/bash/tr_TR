@@ -1315,3 +1315,5 @@ msg_do_you_want_to_disable_source_dev_armour="Kaynak cihaz korumasını (salt ok
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="İstendiği gibi kaynak cihaz koruması devre dışı bırakılıyor, yani kaynak cihaz değiştirilebilir..."
 msg_ok_will_enable_source_dev_armour="Tamam, kaynak cihaz korumasını (salt okunur mod) etkinleştireceğiz."
+msg_ocs_onthefly_param_irvd="NTFS birimi klonlandıktan sonra NTFS birimi dirty bayrağını kaldırma"
+msg_ocs_param_rvd="Kaydetmeden önce kaynak NTFS dosya sistemindeki NTFS birimi dirty bayrağını kaldır"

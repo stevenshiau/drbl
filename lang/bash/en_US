@@ -1307,3 +1307,5 @@ msg_do_you_want_to_disable_source_dev_armour="Do you want to disable source devi
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Disabling source device armour as requested, i.e., the source device can be modified..."
 msg_ok_will_enable_source_dev_armour="OK, we will enable source device armour (read-only mode)."
+msg_ocs_onthefly_param_irvd="Do not remove NTFS volume dirty flag after it is cloned"
+msg_ocs_param_rvd="Remove NTFS volume dirty flag in source NTFS file system before saving it"

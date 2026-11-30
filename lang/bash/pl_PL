@@ -1313,3 +1313,5 @@ msg_do_you_want_to_disable_source_dev_armour="Czy chcesz wyłączyć ochronę ur
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Wyłączanie ochrony urządzenia źródłowego zgodnie z żądaniem, tzn. urządzenie źródłowe może być modyfikowane..."
 msg_ok_will_enable_source_dev_armour="OK, włączymy ochronę urządzenia źródłowego (tryb tylko do odczytu)."
+msg_ocs_onthefly_param_irvd="Nie usuwaj flagi dirty woluminu NTFS po jego sklonowaniu"
+msg_ocs_param_rvd="Usuń flagę dirty woluminu NTFS w źródłowym systemie plików NTFS przed zapisaniem"

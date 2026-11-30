@@ -1314,3 +1314,5 @@ msg_do_you_want_to_disable_source_dev_armour="您是否要關閉來源裝置防�
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="正在依要求關閉來源裝置防護，亦即來源裝置可被修改..."
 msg_ok_will_enable_source_dev_armour="好的，我們將啟用來源裝置防護（唯讀模式）。"
+msg_ocs_onthefly_param_irvd="複製後略去移除NTFS volume dirty flag"
+msg_ocs_param_rvd="儲存檔案系統前，移除來源NTFS檔案系統的卷髒標記"

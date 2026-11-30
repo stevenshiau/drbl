@@ -1309,3 +1309,5 @@ msg_do_you_want_to_disable_source_dev_armour="Бажаєте вимкнути з
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="Вимкнення захисту вихідного пристрою за запитом, тобто вихідний пристрій можна змінювати..."
 msg_ok_will_enable_source_dev_armour="Добре, ми ввімкнемо захист вихідного пристрою (режим «лише читання»)."
+msg_ocs_onthefly_param_irvd="Не видаляти прапорець \"брудного\" тома NTFS (dirty flag) після його клонування"
+msg_ocs_param_rvd="Видалити прапорець \"брудного\" тома NTFS (dirty flag) у вихідній файловій системі NTFS перед її збереженням"
