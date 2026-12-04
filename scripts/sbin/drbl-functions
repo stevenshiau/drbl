@@ -5024,6 +5024,8 @@ DNSMQSQ_END
 dhcp-boot=$pxelinux_fn
 dhcp-match=set:efi-x86_64,option:client-arch,7
 dhcp-boot=tag:efi-x86_64,bootx64.efi
+dhcp-match=set:efi-arm64,option:client-arch,11
+dhcp-boot=tag:efi-arm64,shimaa64.efi
 DNSMQSQ_END
      ;;
    esac
