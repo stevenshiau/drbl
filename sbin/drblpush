@@ -2682,7 +2682,7 @@ fi
 # Skip those do not support chkconfig, or actually, they are not services.
 # reboot/halt are necessary for all dists.
 # For FC17, getty@ is required.
-service_to_be_kept="dualconf functions reboot halt killall single mandrake_consmap mandrake_everytime mandrake_firstime usb getty@"
+service_to_be_kept="dualconf functions reboot halt killall single mandrake_consmap mandrake_everytime mandrake_firstime usb getty@ systemd-udevd systemd-udev-trigger systemd-logind systemd-user-sessions systemd-journald systemd-modules-load systemd-sysusers systemd-tmpfiles-setup dbus polkit accounts-daemon gdm gdm3 lightdm sddm display-manager"
 
 # For normal service in init.d
 isrv_list="$(cd $drbl_common_root/etc/init.d; ls *)"
@@ -2697,6 +2697,12 @@ for isrv in $isrv_list ; do
   # keep some services.
   [ -n "$(echo $service_to_be_kept | grep -w $isrv)" ] && continue
   if is_systemd_init; then
+    # Keep core systemd units, udev, dbus, polkit, accounts-daemon, display managers, gettys
+    case "$isrv" in
+      systemd-*|*udev*|dbus*|polkit*|accounts-daemon*|display-manager*|gdm*|lightdm*|sddm*|*getty*)
+        continue
+        ;;
+    esac
     # For systemd-like, E.g. FC17, Debian Jessie, Ubuntu 15.04
     echo "Deleting '$isrv' service in systemd-like environment ..."
     if [ -e "$drbl_common_root/etc/init.d/$isrv" ]; then
@@ -2936,14 +2942,22 @@ for i in $client_services; do
         true
         ;;
     esac
-    if [ -e "$drbl_common_root/lib/systemd/system/$i.service" ]; then
+    unit_path=""
+    for d in /lib/systemd/system /usr/lib/systemd/system; do
+      if [ -e "$drbl_common_root$d/$i.service" ]; then
+        unit_path="$d/$i.service"
+        break
+      fi
+    done
+    if [ -n "$unit_path" ]; then
       # systemctl can't work in chroot environment :`chroot $drbl_common_root/ /sbin/chkconfig --add $i`
       # Therefore manually link it:
-      _systemctl_target=$(grep -e "^WantedBy=" $drbl_common_root/lib/systemd/system/$i.service | sed -e "s/WantedBy=//")
+      _systemctl_target=$(grep -E "^WantedBy=" "$drbl_common_root$unit_path" | sed -e "s/.*WantedBy=//")
       if [ ! -z "$_systemctl_target" ]; then
         echo "to target: '$_systemctl_target'";
         for ti in $_systemctl_target; do
-          ln -s -v /lib/systemd/system/$i.service $drbl_common_root/etc/systemd/system/$ti.wants/$i.service
+          mkdir -p "$drbl_common_root/etc/systemd/system/$ti.wants"
+          ln -s -v "$unit_path" "$drbl_common_root/etc/systemd/system/$ti.wants/$i.service"
         done
       else
         echo "Skip ...";
@@ -3070,6 +3084,28 @@ for i in $client_services; do
     chroot $drbl_common_root/ /sbin/chkconfig $i on
   fi
 done
+
+if is_systemd_init; then
+  # Ensure critical core services are enabled for DRBL clients
+  for csrv in systemd-udevd systemd-udev-trigger systemd-logind systemd-user-sessions; do
+    csrv_unit=""
+    for d in /lib/systemd/system /usr/lib/systemd/system; do
+      if [ -e "$drbl_common_root$d/${csrv}.service" ]; then
+        csrv_unit="$d/${csrv}.service"
+        break
+      fi
+    done
+    if [ -n "$csrv_unit" ]; then
+      tgt=$(grep -E "^WantedBy=" "$drbl_common_root$csrv_unit" 2>/dev/null | head -n 1 | sed -e 's/.*WantedBy=//')
+      [ -z "$tgt" ] && tgt="sysinit.target"
+      for ti in $tgt; do
+        mkdir -p "$drbl_common_root/etc/systemd/system/${ti}.wants"
+        ln -sf "$csrv_unit" "$drbl_common_root/etc/systemd/system/${ti}.wants/${csrv}.service"
+      done
+    fi
+  done
+fi
+
 # Deal with ocs-run service in systemd environment
 #	1. create rescue.target and services files
 #	2. make a link of rescue.service to ocsd-rescue.service
@@ -3413,6 +3449,12 @@ DBN)
     case "$client_init" in
       "text")
           echo "Set text mode for Debian DRBL client..."
+          if is_systemd_init; then
+            rm -f "$drbl_common_root/etc/systemd/system/display-manager.service"
+            if [ -n "$default_dm" ]; then
+              rm -f "$drbl_common_root/etc/systemd/system/graphical.target.wants/${default_dm}.service"
+            fi
+          fi
           prepare_update_rc_d_env $drbl_common_root/
           if [ "$dbn_ubn_serv_control_prog" = "use-insserv" ]; then
             chroot $drbl_common_root/ insserv -f -r $default_dm &> /dev/null
@@ -3428,6 +3470,16 @@ DBN)
       "graphic")
         if [ -n "$default_dm" ]; then
           echo "Set graphic mode for Debian DRBL client..."
+          if is_systemd_init; then
+            for td in /lib/systemd/system /usr/lib/systemd/system; do
+              if [ -e "$drbl_common_root$td/${default_dm}.service" ]; then
+                ln -sf "$td/${default_dm}.service" "$drbl_common_root/etc/systemd/system/display-manager.service"
+                mkdir -p "$drbl_common_root/etc/systemd/system/graphical.target.wants"
+                ln -sf "$td/${default_dm}.service" "$drbl_common_root/etc/systemd/system/graphical.target.wants/${default_dm}.service"
+                break
+              fi
+            done
+          fi
           prepare_update_rc_d_env $drbl_common_root/
           # gdm should be later than nis (S12), and should be later than hal (S24)
           if [ "$dbn_ubn_serv_control_prog" = "use-insserv" ]; then
@@ -4132,9 +4184,16 @@ echo "done!"
 echo -n "Enabling the NIS client in the common root template... "
 # For RH-like, used to use /usr/sbin/authconfig, but in FC5, it's python... not easy to create the "create_authconfig_env $drbl_common_root/"
 # turn on the nis in common root's /etc/nsswitch.conf, this is necessary for MDK/DBN since MDK/DBN does NOT have /usr/sbin/authconfig
-perl -pi -e "s/^passwd:.*/passwd:     files nis/" $drbl_common_root/etc/nsswitch.conf
-perl -pi -e "s/^shadow:.*/shadow:     files nis/" $drbl_common_root/etc/nsswitch.conf
-perl -pi -e "s/^group:.*/group:     files nis/" $drbl_common_root/etc/nsswitch.conf
+if grep -qE "systemd" $drbl_common_root/etc/nsswitch.conf 2>/dev/null; then
+  perl -pi -e "s/^passwd:.*/passwd:     files nis systemd/" $drbl_common_root/etc/nsswitch.conf
+  perl -pi -e "s/^shadow:.*/shadow:     files nis systemd/" $drbl_common_root/etc/nsswitch.conf
+  perl -pi -e "s/^group:.*/group:     files [SUCCESS=merge] nis systemd/" $drbl_common_root/etc/nsswitch.conf
+  perl -pi -e "s/^gshadow:.*/gshadow:     files systemd/" $drbl_common_root/etc/nsswitch.conf
+else
+  perl -pi -e "s/^passwd:.*/passwd:     files nis/" $drbl_common_root/etc/nsswitch.conf
+  perl -pi -e "s/^shadow:.*/shadow:     files nis/" $drbl_common_root/etc/nsswitch.conf
+  perl -pi -e "s/^group:.*/group:     files nis/" $drbl_common_root/etc/nsswitch.conf
+fi
 perl -pi -e "s/^hosts:.*/hosts:     files nis dns/" $drbl_common_root/etc/nsswitch.conf
 
 # Patch for mandriva, e.g. 2009 or 2010, the /etc/init.d/sound is using /root/tmp/ as the temp dir. This will make /etc/init.d/sound not work in client because it's early before NFS /root is mounted. We have filed a bug report in https://qa.mandriva.com/show_bug.cgi?id=55929 to suggest to use /tmp/ instead of /root/tmp/.

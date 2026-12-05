@@ -151,5 +151,67 @@ test_drbl_check_dm_systemd_link(){
   rm -rf "$mock_host"
 }
 
+test_systemd_core_services_preserved(){
+  echo "Testing systemd core services preservation"
+  local mock_dir="/tmp/mock_sysd_preserve"
+  mkdir -p "$mock_dir/etc/systemd/system/sysinit.target.wants"
+  mkdir -p "$mock_dir/etc/systemd/system/multi-user.target.wants"
+
+  # Create mock service links
+  touch "$mock_dir/etc/systemd/system/sysinit.target.wants/systemd-udev-trigger.service"
+  touch "$mock_dir/etc/systemd/system/multi-user.target.wants/systemd-logind.service"
+  touch "$mock_dir/etc/systemd/system/multi-user.target.wants/accounts-daemon.service"
+  touch "$mock_dir/etc/systemd/system/multi-user.target.wants/apache2.service"
+
+  # Simulate the deletion loop
+  local isrv_list="systemd-udev-trigger systemd-logind accounts-daemon apache2"
+  local service_to_be_kept="dualconf functions reboot halt killall single mandrake_consmap mandrake_everytime mandrake_firstime usb getty@ systemd-udevd systemd-udev-trigger systemd-logind systemd-user-sessions systemd-journald systemd-modules-load systemd-sysusers systemd-tmpfiles-setup dbus polkit accounts-daemon gdm gdm3 lightdm sddm display-manager"
+
+  for isrv in $isrv_list; do
+    [ -n "$(echo $service_to_be_kept | grep -w $isrv)" ] && continue
+    case "$isrv" in
+      systemd-*|*udev*|dbus*|polkit*|accounts-daemon*|display-manager*|gdm*|lightdm*|sddm*|*getty*)
+        continue
+        ;;
+    esac
+    find "$mock_dir/etc/systemd/" -name "${isrv}.service" -exec rm -f {} \;
+  done
+
+  [ -f "$mock_dir/etc/systemd/system/sysinit.target.wants/systemd-udev-trigger.service" ] || fail "systemd-udev-trigger was deleted"
+  [ -f "$mock_dir/etc/systemd/system/multi-user.target.wants/systemd-logind.service" ] || fail "systemd-logind was deleted"
+  [ -f "$mock_dir/etc/systemd/system/multi-user.target.wants/accounts-daemon.service" ] || fail "accounts-daemon was deleted"
+  [ ! -f "$mock_dir/etc/systemd/system/multi-user.target.wants/apache2.service" ] || fail "apache2 was not deleted"
+  rm -rf "$mock_dir"
+}
+
+test_nsswitch_systemd_preserved(){
+  echo "Testing nsswitch.conf systemd module preservation"
+  local mock_dir="/tmp/mock_nss_test"
+  mkdir -p "$mock_dir/etc"
+  cat << 'EOF' > "$mock_dir/etc/nsswitch.conf"
+passwd:         files systemd
+group:          files [SUCCESS=merge] systemd
+shadow:         files systemd
+gshadow:        files systemd
+hosts:          files dns
+EOF
+
+  if grep -qE "systemd" "$mock_dir/etc/nsswitch.conf" 2>/dev/null; then
+    perl -pi -e "s/^passwd:.*/passwd:     files nis systemd/" "$mock_dir/etc/nsswitch.conf"
+    perl -pi -e "s/^shadow:.*/shadow:     files nis systemd/" "$mock_dir/etc/nsswitch.conf"
+    perl -pi -e "s/^group:.*/group:     files [SUCCESS=merge] nis systemd/" "$mock_dir/etc/nsswitch.conf"
+    perl -pi -e "s/^gshadow:.*/gshadow:     files systemd/" "$mock_dir/etc/nsswitch.conf"
+  else
+    perl -pi -e "s/^passwd:.*/passwd:     files nis/" "$mock_dir/etc/nsswitch.conf"
+    perl -pi -e "s/^shadow:.*/shadow:     files nis/" "$mock_dir/etc/nsswitch.conf"
+    perl -pi -e "s/^group:.*/group:     files nis/" "$mock_dir/etc/nsswitch.conf"
+  fi
+  perl -pi -e "s/^hosts:.*/hosts:     files nis dns/" "$mock_dir/etc/nsswitch.conf"
+
+  grep -q "^passwd:     files nis systemd" "$mock_dir/etc/nsswitch.conf" || fail "passwd line does not contain systemd"
+  grep -q "^group:     files \[SUCCESS=merge\] nis systemd" "$mock_dir/etc/nsswitch.conf" || fail "group line does not contain systemd"
+  rm -rf "$mock_dir"
+}
+
 . shunit2
 
