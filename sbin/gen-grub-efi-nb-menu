@@ -317,7 +317,7 @@ if [ x"\${graphic_bg}" = xyes ]; then
     load_gfxterm
   fi
 fi
-if background_image drblwp.png; then
+if background_image \${tftp_path}/drblwp.png; then
   set color_normal=black/black
   set color_highlight=magenta/black
 else
@@ -348,23 +348,23 @@ cat <<-GRUB_END >> $GRUB_EFI_D/grub.cfg
 menuentry "$FULL_OS_Version $powerful_client_menu_label" --id drbl-client {
   echo "Enter DRBL..."
   echo "Loading Linux kernel vmlinuz-pxe..."
-  \$linux_cmd vmlinuz-pxe devfs=nomount drblthincli=off selinux=0 drbl_bootp=\$net_default_next_server $quiet_opt $edd_opt $CONSOLE_OUTPUT $drbl_mode_opt $drbl_dist_append
+  \$linux_cmd \${tftp_path}/vmlinuz-pxe devfs=nomount drblthincli=off selinux=0 drbl_bootp=\$net_default_next_server $quiet_opt $edd_opt $CONSOLE_OUTPUT $drbl_mode_opt $drbl_dist_append
   echo "Loading initial ramdisk initrd-pxe.img..."
-  \$initrd_cmd initrd-pxe.img 
+  \$initrd_cmd \${tftp_path}/initrd-pxe.img 
 }
 
 #menuentry "Clonezilla" --id clonezilla-se-client {
 #  echo "Enter Clonezilla..."
 #  echo 'Loading Linux kernel vmlinuz-pxe...'
-#  \$linux_cmd vmlinuz-pxe devfs=nomount drblthincli=off selinux=0 $quiet_opt text 1 drbl_bootp=\$net_default_next_server $edd_opt $CONSOLE_OUTPUT $clonezilla_mode_opt $drbl_dist_append
+#  \$linux_cmd \${tftp_path}/vmlinuz-pxe devfs=nomount drblthincli=off selinux=0 $quiet_opt text 1 drbl_bootp=\$net_default_next_server $edd_opt $CONSOLE_OUTPUT $clonezilla_mode_opt $drbl_dist_append
 #  echo 'Loading initial ramdisk initrd-pxe.img...'
-#  \$initrd_cmd initrd-pxe.img
+#  \$initrd_cmd \${tftp_path}/initrd-pxe.img
 #}
 
 menuentry "Local operating system (if available)" --id local-disk {
   echo "Booting first local disk..."
   # Generate boot menu automatically
-  configfile grub/boot-local-efi.cfg
+  configfile \${grub_prefix_path}/boot-local-efi.cfg
   # If not chainloaded, definitely no uEFI boot loader was found.
   echo "No uEFI boot loader was found!"
   sleep 15
@@ -375,7 +375,7 @@ GRUB_END
 if [ -e "$pxecfg_pd/mt86+x64.efi" ]; then
   cat <<-GRUB_END >> $GRUB_EFI_D/grub.cfg
 menuentry "Memtest using Memtest86+" --id memtest86+ {
-  linux mt86+x64.efi keyboard=both
+  linux \${tftp_path}/mt86+x64.efi keyboard=both
 }
 
 GRUB_END
@@ -401,6 +401,6 @@ menuentry 'uEFI firmware setup' 'uefi-firmware' {
 GRUB_END
 
 # Append the config for those netinstall files
-output_netinstall_boot_menu --efi $TDIR $GRUB_EFI_D/grub.cfg
+output_netinstall_boot_menu --efi -p "\${tftp_path}/" $TDIR $GRUB_EFI_D/grub.cfg
 
 echo "done!"

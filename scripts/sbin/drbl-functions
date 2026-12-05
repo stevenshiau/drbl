@@ -5032,11 +5032,10 @@ DNSMQSQ_END
    # AMD64: /usr/lib/shim/shimx64.efi.signed has been put in http root.
    # ARM64: /usr/lib/shim/shimaa64.efi.signed has been put in http root.
    
-   # The following is only working for Clonezilla lite server.
-   if ! is_drbl_clonezilla_live_env; then
-     return 0
+   # Check live media mount point if in Clonezilla live environment
+   if type is_drbl_clonezilla_live_env &>/dev/null && is_drbl_clonezilla_live_env; then
+     get_live_media_mnt_point
    fi
-   get_live_media_mnt_point
    # For HTTPBoot, we only need to assign one NIC port's IP add.
    all_eth_dev="$(LC_ALL=C get-all-nic-ip -d)"
    ip=""

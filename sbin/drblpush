@@ -1784,6 +1784,25 @@ sub drbl_server_parse {
   my @kea_subnets = ();
   my $primary_bootserver;
 
+  # Determine primary bootserver for HTTPBoot
+  foreach my $k1 ( sort(keys %$rHoH) ) {
+    if( $k1=~/general/ ) { next; }
+    my $interface=$rHoH->{$k1}{"INTERFACE"};
+    my $bootserver=$rHoH->{$k1}{"BOOTSERVER"} || $rHoH->{$k1}{"NFSSERVER"};
+    if ( ! $bootserver && $interface ) {
+      chomp(my $ip_sys=`drbl-get-ipadd $interface 2>/dev/null`);
+      $bootserver = $ip_sys if $ip_sys;
+    }
+    if ( $bootserver ) {
+      $primary_bootserver = $bootserver;
+      last;
+    }
+  }
+
+  my $httpboot_x64_file = (-e "$pxecfg_pd/shimx64.efi") ? "shimx64.efi" : "bootx64.efi";
+  my $httpboot_ia32_file = (-e "$pxecfg_pd/shimia32.efi") ? "shimia32.efi" : "bootia32.efi";
+  my $httpboot_arm64_file = (-e "$pxecfg_pd/shimaa64.efi") ? "shimaa64.efi" : "bootaa64.efi";
+
   # open the config files for DRBL server
   open(DHCPD_OUT,">dhcpd.conf") or die "Can NOT write file \"dhcpd.conf\" \n";
   open(KEA_OUT,">kea-dhcp4.conf") or die "Can NOT write file \"kea-dhcp4.conf\" \n";
@@ -1880,9 +1899,33 @@ if option arch = 00:00 {
     # aarch64 (arm 64 bit)
     # Rockpro64 (https://www.pine64.org/rockpro64) uses 00:16
     filename "bootaa64.efi";
+} else if option arch = 00:0f {
+    # EFI IA32 HTTP
+    option vendor-class-identifier "HTTPClient";
+    filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_ia32_file";
+} else if option arch = 00:10 {
+    # EFI x86-64 HTTP
+    option vendor-class-identifier "HTTPClient";
+    filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_x64_file";
+} else if option arch = 00:13 {
+    # aarch64 HTTP
+    option vendor-class-identifier "HTTPClient";
+    filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_arm64_file";
 } else {
     # Default to Intel x86PC
     filename "lpxelinux.0";
+}
+
+class "httpclients" {
+    match if substring (option vendor-class-identifier, 0, 10) = "HTTPClient";
+    option vendor-class-identifier "HTTPClient";
+    if option arch = 00:0f {
+        filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_ia32_file";
+    } else if option arch = 00:13 {
+        filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_arm64_file";
+    } else {
+        filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_x64_file";
+    }
 }
 
 class "raspberrypi" {
@@ -2230,11 +2273,21 @@ if systemctl list-unit-files | grep -q kea-dhcp4-server; then
 fi
 
 # Create symbolic links for any existing web server document roots for HTTPBoot
-for docroot in /var/www/html /var/www /usr/share/nginx/html; do
+found_docroot="no"
+for docroot in /var/www/html /var/www /srv/www/htdocs /usr/share/nginx/html; do
+  [ -d "$docroot" ] && found_docroot="yes"
+done
+if [ "$found_docroot" = "no" ]; then
+  mkdir -p /var/www/html
+fi
+for docroot in /var/www/html /var/www /srv/www/htdocs /usr/share/nginx/html; do
   if [ -d "$docroot" ]; then
      echo "Configuring HTTPBoot symlinks in document root: $docroot"
      if [ ! -e "$docroot"/tftpboot ] && [ ! -L "$docroot"/tftpboot ]; then
         ln -sf /tftpboot "$docroot"/tftpboot
+     fi
+     if [ ! -e "$docroot"/nbi_img ] && [ ! -L "$docroot"/nbi_img ]; then
+        ln -sf /tftpboot/nbi_img "$docroot"/nbi_img
      fi
      if [ ! -e "$docroot"/grub ] && [ ! -L "$docroot"/grub ]; then
         ln -sf /tftpboot/nbi_img/grub "$docroot"/grub
@@ -4484,7 +4537,16 @@ subnet $network netmask $netmask_sys {
     option routers $gateway;
     option rpi-tftp-server "$bootserver";
     next-server $bootserver;
-
+    if option arch = 00:0f {
+        option vendor-class-identifier "HTTPClient";
+        filename "http://$bootserver/tftpboot/nbi_img/$httpboot_ia32_file";
+    } else if option arch = 00:10 {
+        option vendor-class-identifier "HTTPClient";
+        filename "http://$bootserver/tftpboot/nbi_img/$httpboot_x64_file";
+    } else if option arch = 00:13 {
+        option vendor-class-identifier "HTTPClient";
+        filename "http://$bootserver/tftpboot/nbi_img/$httpboot_arm64_file";
+    }
 EOF
 
     # range option, we have to create the IP table file
@@ -5125,9 +5187,13 @@ fi
         },
         {
             "name": "HTTPBoot_x64",
-            "test": "option[93].hex == 0x0010",
-            "boot-file-name": "http://$primary_bootserver/tftpboot/nbi_img/shimx64.efi",
+            "test": "option[93].hex == 0x0010 or (substring(option[60].text, 0, 10) == 'HTTPClient' and (option[93].hex == 0x0007 or option[93].hex == 0x0009))",
+            "boot-file-name": "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_x64_file",
             "option-data": [
+                {
+                    "name": "boot-file-name",
+                    "data": "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_x64_file"
+                },
                 {
                     "name": "vendor-class-identifier",
                     "data": "HTTPClient"
@@ -5136,9 +5202,13 @@ fi
         },
         {
             "name": "HTTPBoot_ia32",
-            "test": "option[93].hex == 0x000f",
-            "boot-file-name": "http://$primary_bootserver/tftpboot/nbi_img/bootia32.efi",
+            "test": "option[93].hex == 0x000f or (substring(option[60].text, 0, 10) == 'HTTPClient' and option[93].hex == 0x0006)",
+            "boot-file-name": "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_ia32_file",
             "option-data": [
+                {
+                    "name": "boot-file-name",
+                    "data": "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_ia32_file"
+                },
                 {
                     "name": "vendor-class-identifier",
                     "data": "HTTPClient"
@@ -5147,9 +5217,13 @@ fi
         },
         {
             "name": "HTTPBoot_arm64",
-            "test": "option[93].hex == 0x0013",
-            "boot-file-name": "http://$primary_bootserver/tftpboot/nbi_img/shimaa64.efi",
+            "test": "option[93].hex == 0x0013 or (substring(option[60].text, 0, 10) == 'HTTPClient' and (option[93].hex == 0x000b or option[93].hex == 0x0016))",
+            "boot-file-name": "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_arm64_file",
             "option-data": [
+                {
+                    "name": "boot-file-name",
+                    "data": "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_arm64_file"
+                },
                 {
                     "name": "vendor-class-identifier",
                     "data": "HTTPClient"

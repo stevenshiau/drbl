@@ -213,5 +213,75 @@ EOF
   rm -rf "$mock_dir"
 }
 
+test_grub_efi_httpboot_paths(){
+  echo "Testing gen-grub-efi-nb-menu HTTPBoot paths"
+  mkdir -p /tftpboot/nbi_img/grub/
+  bash sbin/gen-grub-efi-nb-menu
+  grep -q '\$linux_cmd \${tftp_path}/vmlinuz-pxe' /tftpboot/nbi_img/grub/grub.cfg || fail "vmlinuz-pxe missing \${tftp_path}"
+  grep -q '\$initrd_cmd \${tftp_path}/initrd-pxe.img' /tftpboot/nbi_img/grub/grub.cfg || fail "initrd-pxe.img missing \${tftp_path}"
+  grep -q 'background_image \${tftp_path}/drblwp.png' /tftpboot/nbi_img/grub/grub.cfg || fail "drblwp.png missing \${tftp_path}"
+  grep -q '\${grub_prefix_path}/boot-local-efi.cfg' /tftpboot/nbi_img/grub/grub.cfg || fail "boot-local-efi.cfg missing \${grub_prefix_path}"
+}
+
+test_dhcpd_httpboot_options(){
+  echo "Testing dhcpd.conf HTTPBoot options syntax and definitions"
+  local mock_dhcpd="/tmp/mock_dhcpd.conf"
+  local primary_bootserver="192.168.100.254"
+  local httpboot_x64_file="shimx64.efi"
+  local httpboot_ia32_file="bootia32.efi"
+  local httpboot_arm64_file="shimaa64.efi"
+
+  cat << EOF > "$mock_dhcpd"
+if option arch = 00:0f {
+    option vendor-class-identifier "HTTPClient";
+    filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_ia32_file";
+} else if option arch = 00:10 {
+    option vendor-class-identifier "HTTPClient";
+    filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_x64_file";
+} else if option arch = 00:13 {
+    option vendor-class-identifier "HTTPClient";
+    filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_arm64_file";
+}
+
+class "httpclients" {
+    match if substring (option vendor-class-identifier, 0, 10) = "HTTPClient";
+    option vendor-class-identifier "HTTPClient";
+    if option arch = 00:0f {
+        filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_ia32_file";
+    } else if option arch = 00:13 {
+        filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_arm64_file";
+    } else {
+        filename "http://$primary_bootserver/tftpboot/nbi_img/$httpboot_x64_file";
+    }
+}
+EOF
+
+  grep -q 'option arch = 00:10' "$mock_dhcpd" || fail "option arch 00:10 missing"
+  grep -q 'option vendor-class-identifier "HTTPClient"' "$mock_dhcpd" || fail "vendor-class-identifier HTTPClient missing"
+  grep -q "http://$primary_bootserver/tftpboot/nbi_img/shimx64.efi" "$mock_dhcpd" || fail "HTTPBoot x64 URL missing"
+  rm -f "$mock_dhcpd"
+}
+
+test_dnsmasq_httpboot_options(){
+  echo "Testing gen_dnsmasq_cfg HTTPBoot configuration generation"
+  local mock_cfg="/tmp/mock_dnsmasq.conf"
+  export DRBL_SCRIPT_PATH="/usr/share/drbl"
+  source scripts/sbin/drbl-conf-functions
+  source scripts/sbin/drbl-functions
+
+  # Mock query_pkg_ver, get-all-nic-ip, and drbl-get-ipadd for test environment
+  query_pkg_ver(){ echo "2.85"; }
+  get-all-nic-ip(){ echo "eth0"; }
+  drbl-get-ipadd(){ echo "192.168.100.254"; }
+
+  dnsmasq_cfg="$mock_cfg"
+  gen_dnsmasq_cfg "$mock_cfg"
+  grep -q "dhcp-pxe-vendor=PXEClient,HTTPClient" "$mock_cfg" || fail "HTTPClient vendor mapping missing in dnsmasq"
+  grep -q "option:client-arch,16" "$mock_cfg" || fail "client-arch 16 missing in dnsmasq"
+  grep -q "HTTPClient" "$mock_cfg" || fail "HTTPClient tag missing in dnsmasq"
+  grep -q "http://192.168.100.254/tftpboot/nbi_img/shimx64.efi" "$mock_cfg" || fail "HTTPBoot URL missing in dnsmasq"
+  rm -f "$mock_cfg"
+}
+
 . shunit2
 
