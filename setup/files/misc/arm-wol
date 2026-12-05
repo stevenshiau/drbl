@@ -55,4 +55,4 @@ for nic in $NETDEVICES; do
   RETVAL="$((RETVAL+$?))"
 done
 echo "done!"
-exit $RETVAL
+exit 0

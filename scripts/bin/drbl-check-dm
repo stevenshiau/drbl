@@ -56,6 +56,8 @@ done
 #
 if [ -z "$specified_host" ]; then
   hpath=""
+elif [ -d "$specified_host" ]; then
+  hpath="$specified_host"
 else
   hpath="$drblroot/$specified_host"
 fi
@@ -67,6 +69,9 @@ if [ -e $hpath/etc/debian_version ]; then
     # Debian
     default_dm="$(cat $hpath/etc/X11/default-display-manager 2> /dev/null)"
     [ -n "$default_dm" ] && preferred="$(basename $default_dm)"
+  elif [ -L $hpath/etc/systemd/system/display-manager.service ]; then
+    default_dm="$(basename $(readlink -f $hpath/etc/systemd/system/display-manager.service) .service)"
+    [ -n "$default_dm" ] && preferred="$default_dm"
   fi
 elif [ -e $hpath/etc/SuSE-release ]; then
   # SuSE
@@ -117,6 +122,12 @@ if [ -z "$preferred" ]; then
      # For Debian, the default gdm, then kdm or xdm
      if type gdm &>/dev/null; then
         preferred="gdm"
+     elif type gdm3 &>/dev/null; then
+        preferred="gdm3"
+     elif type lightdm &>/dev/null; then
+        preferred="lightdm"
+     elif type sddm &>/dev/null; then
+        preferred="sddm"
      elif type kdm &>/dev/null; then
         preferred="kdm"
      elif type xdm &>/dev/null; then

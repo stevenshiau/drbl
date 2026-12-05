@@ -2167,13 +2167,15 @@ if [ "$DISTRIB_ID" = "Ubuntu" ]; then
         chown -R statd /var/lib/nfs/{sm,sm.bak}
       fi
     ;;
-   "18.04")
+   "18.04"|1[89].*|[2-9][0-9].*)
       # systemd-logind's IP sandbox breaks nss-nis and suchlike #7074 
       # Thanks to Robert Arkiletian for reporting this in drbl mailing list.
       # Ref: https://sourceforge.net/p/drbl/mailman/message/36319119/
       #      https://github.com/systemd/systemd/issues/7074
-      perl -pi -e "s/^IPAddressDeny=any/#IPAddressDeny=any # commented by DRBL/g" /lib/systemd/system/systemd-logind.service
-      perl -pi -e "s/^IPAddressDeny=any/#IPAddressDeny=any # commented by DRBL/g" /lib/systemd/system/systemd-udevd.service
+      for f in /lib/systemd/system/systemd-logind.service /lib/systemd/system/systemd-udevd.service \
+               /usr/lib/systemd/system/systemd-logind.service /usr/lib/systemd/system/systemd-udevd.service; do
+        [ -f "$f" ] && perl -pi -e "s/^IPAddressDeny=any/#IPAddressDeny=any # commented by DRBL/g" "$f"
+      done
     ;;
   esac
 fi
@@ -2771,6 +2773,25 @@ if [ -z "$GDM_CFG" ]; then
   prepare_gdm_custom_conf
 fi
 
+# In DRBL diskless client environment, Wayland display server does not work properly and causes client to hang at boot. Force GDM to use Xorg.
+for igdm in "$drbl_common_root/$GDM_CFG" "$drbl_common_root/etc/gdm3/custom.conf" "$drbl_common_root/etc/gdm/custom.conf"; do
+  if [ -f "$igdm" ]; then
+    if grep -q -E "^#*[[:space:]]*WaylandEnable=" "$igdm"; then
+      perl -pi -e 's/^#*[[:space:]]*WaylandEnable=.*/WaylandEnable=false # Disabled by DRBL/g' "$igdm"
+    elif grep -q -E "^\[daemon\]" "$igdm"; then
+      perl -pi -e 's/^(\[daemon\].*)/$1\nWaylandEnable=false # Disabled by DRBL/g' "$igdm"
+    else
+      echo -e "\n[daemon]\nWaylandEnable=false # Disabled by DRBL" >> "$igdm"
+    fi
+  fi
+done
+
+# Ensure systemd-logind and systemd-udevd IP sandbox is disabled in client common root
+for f in $drbl_common_root/lib/systemd/system/systemd-logind.service $drbl_common_root/lib/systemd/system/systemd-udevd.service \
+         $drbl_common_root/usr/lib/systemd/system/systemd-logind.service $drbl_common_root/usr/lib/systemd/system/systemd-udevd.service; do
+  [ -f "$f" ] && perl -pi -e "s/^IPAddressDeny=any/#IPAddressDeny=any # commented by DRBL/g" "$f"
+done
+
 # set gdm.conf for DRBL clients
 if [ -f "$drbl_common_root/$GDM_CFG" -a "$set_drbl_gdmgreeter" = "yes" ]; then
   # force to use graphic greeting (gdmgreeter is available in sarge, not in woody. In woody, it is gdmlogin)
@@ -3060,6 +3081,12 @@ if is_systemd_init; then
   if [ -d $drbl_setup_path/files/${DISTRIB_ID}/${DISTRIB_RELEASE}/systemd/system ]; then
     # For Ubuntu, first find its own one.
     cp $drbl_setup_path/files/${DISTRIB_ID}/${DISTRIB_RELEASE}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
+  elif [ "$DISTRIB_ID" = "Ubuntu" ] && [ -n "$(LC_ALL=C find $drbl_setup_path/files/${DISTRIB_ID}/[0-9]* -maxdepth 1 -type d 2>/dev/null)" ]; then
+    most_related_ver_d="$(LC_ALL=C find $drbl_setup_path/files/${DISTRIB_ID}/[0-9]* -maxdepth 1 -type d -exec dirname {} \; 2>/dev/null | sort -V | uniq | tail -n 1)"
+    [ "$BOOTUP" = "color" ] && $SETCOLOR_WARNING
+    echo "Warning! The fine-tune files in dir ${drbl_setup_path}/files/${DISTRIB_ID}/${DISTRIB_RELEASE}/systemd/system/ were not found. Using ocs-related systemd files in ${most_related_ver_d}/ for client's systemd service."
+    [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
+    cp ${most_related_ver_d}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
   elif [ -d $drbl_setup_path/files/${OS_type}/${OS_Version}/systemd/system ]; then
     cp $drbl_setup_path/files/${OS_type}/${OS_Version}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
   else
@@ -3351,7 +3378,37 @@ RH|MDK|SUSE)
   [ -L "$drbl_common_root/etc/systemd/system/default.target" ] && ln -fsv /lib/systemd/system/runlevel${CLIENT_INIT_RL}.target $drbl_common_root/etc/systemd/system/default.target || perl -p -i -e "s/^id:[1-5]:initdefault:/id:$CLIENT_INIT_RL:initdefault:/g" $drbl_common_root/etc/inittab
   ;;
 DBN)
+  if is_systemd_init; then
+    case "$client_init" in
+      "text")
+        CLIENT_INIT_TARGET="multi-user.target"
+        ;;
+      "graphic")
+        CLIENT_INIT_TARGET="graphical.target"
+        ;;
+    esac
+    for td in /lib/systemd/system /usr/lib/systemd/system; do
+      if [ -e "$td/$CLIENT_INIT_TARGET" ]; then
+        ln -fsv $td/$CLIENT_INIT_TARGET $drbl_common_root/etc/systemd/system/default.target
+        break
+      fi
+    done
+  fi
   default_dm="$(drbl-check-dm 2> /dev/null)"
+  if [ -z "$default_dm" ]; then
+    if [ -L "$drbl_common_root/etc/systemd/system/display-manager.service" ]; then
+      default_dm="$(basename $(readlink -f $drbl_common_root/etc/systemd/system/display-manager.service) .service)"
+    elif [ -L "/etc/systemd/system/display-manager.service" ]; then
+      default_dm="$(basename $(readlink -f /etc/systemd/system/display-manager.service) .service)"
+    else
+      for idm in gdm3 gdm lightdm sddm kdm xdm; do
+        if [ -x "$drbl_common_root/usr/sbin/$idm" -o -x "$drbl_common_root/usr/bin/$idm" -o -x "/usr/sbin/$idm" -o -x "/usr/bin/$idm" ]; then
+          default_dm="$idm"
+          break
+        fi
+      done
+    fi
+  fi
   if [ -n "$default_dm" ]; then
     case "$client_init" in
       "text")

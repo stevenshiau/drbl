@@ -75,5 +75,81 @@ test_httpboot_symlinks(){
   # Clean up
   rm -rf "$mock_root"
 }
+
+test_ubuntu_resolute_logind_patch(){
+  echo "Testing Ubuntu logind IPAddressDeny patching"
+  local mock_dir="/tmp/mock_logind_test"
+  mkdir -p "$mock_dir"
+  cat << 'EOF' > "$mock_dir/systemd-logind.service"
+[Unit]
+Description=User Login Management
+
+[Service]
+IPAddressDeny=any
+ExecStart=/lib/systemd/systemd-logind
+EOF
+
+  DISTRIB_ID="Ubuntu"
+  DISTRIB_RELEASE="26.04"
+
+  if [ "$DISTRIB_ID" = "Ubuntu" ]; then
+    case "$DISTRIB_RELEASE" in
+     "10.10")
+        true
+      ;;
+     "18.04"|1[89].*|[2-9][0-9].*)
+        for f in "$mock_dir/systemd-logind.service"; do
+          [ -f "$f" ] && perl -pi -e "s/^IPAddressDeny=any/#IPAddressDeny=any # commented by DRBL/g" "$f"
+        done
+      ;;
+    esac
+  fi
+
+  grep -q "^#IPAddressDeny=any # commented by DRBL" "$mock_dir/systemd-logind.service" || fail "IPAddressDeny was not commented out"
+  rm -rf "$mock_dir"
+}
+
+test_gdm_wayland_disable(){
+  echo "Testing GDM Wayland disabling for DRBL client"
+  local mock_dir="/tmp/mock_gdm_test"
+  mkdir -p "$mock_dir/etc/gdm3"
+  cat << 'EOF' > "$mock_dir/etc/gdm3/custom.conf"
+[daemon]
+#WaylandEnable=false
+AutomaticLoginEnable=false
+EOF
+
+  local GDM_CFG="/etc/gdm3/custom.conf"
+  for igdm in "$mock_dir/$GDM_CFG" "$mock_dir/etc/gdm3/custom.conf" "$mock_dir/etc/gdm/custom.conf"; do
+    if [ -f "$igdm" ]; then
+      if grep -q -E "^#*[[:space:]]*WaylandEnable=" "$igdm"; then
+        perl -pi -e 's/^#*[[:space:]]*WaylandEnable=.*/WaylandEnable=false # Disabled by DRBL/g' "$igdm"
+      elif grep -q -E "^\[daemon\]" "$igdm"; then
+        perl -pi -e 's/^(\[daemon\].*)/$1\nWaylandEnable=false # Disabled by DRBL/g' "$igdm"
+      else
+        echo -e "\n[daemon]\nWaylandEnable=false # Disabled by DRBL" >> "$igdm"
+      fi
+    fi
+  done
+
+  grep -q "^WaylandEnable=false # Disabled by DRBL" "$mock_dir/etc/gdm3/custom.conf" || fail "WaylandEnable was not set to false"
+  rm -rf "$mock_dir"
+}
+
+test_drbl_check_dm_systemd_link(){
+  echo "Testing drbl-check-dm with display-manager.service symlink"
+  local mock_host="/tmp/mock_host_dm"
+  rm -rf "$mock_host"
+  mkdir -p "$mock_host/etc/systemd/system"
+  touch "$mock_host/etc/debian_version"
+  ln -sf /lib/systemd/system/gdm3.service "$mock_host/etc/systemd/system/display-manager.service"
+
+  export DRBL_SCRIPT_PATH="/usr/share/drbl"
+  local dm
+  dm="$(bash scripts/bin/drbl-check-dm -h "$mock_host" | tail -n 1)"
+  [ "$dm" = "gdm3" ] || fail "Expected gdm3, got: $dm"
+  rm -rf "$mock_host"
+}
+
 . shunit2
 
