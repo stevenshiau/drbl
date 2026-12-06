@@ -2741,12 +2741,12 @@ service_to_be_kept="dualconf functions reboot halt killall single mandrake_consm
 isrv_list="$(cd $drbl_common_root/etc/init.d; ls *)"
 # For systemd-like , E.g. FC17
 if is_systemd_init; then
-  isrv_list="$isrv_list $(find $drbl_common_root/lib/systemd/system -name "*.service" -type f -exec basename {} \;| sed -e "s/\.service$//g")"
+  isrv_list="$isrv_list $(find $drbl_common_root/lib/systemd/system $drbl_common_root/usr/lib/systemd/system -name "*.service" -type f 2>/dev/null | xargs -r -n1 basename | sed -e "s/\.service$//g")"
 fi
 
 for isrv in $isrv_list ; do
   # Skip directory
-  [ -d "$drbl_common_root/etc/init.d/$isrv" -o -d "$drbl_common_root/lib/systemd/system/$isrv.service" ] && continue
+  [ -d "$drbl_common_root/etc/init.d/$isrv" -o -d "$drbl_common_root/lib/systemd/system/$isrv.service" -o -d "$drbl_common_root/usr/lib/systemd/system/$isrv.service" ] && continue
   # keep some services.
   [ -n "$(echo $service_to_be_kept | grep -w $isrv)" ] && continue
   if is_systemd_init; then
@@ -2766,7 +2766,7 @@ for isrv in $isrv_list ; do
       fi
       find $drbl_common_root/etc/rc*.d -regex ".*[SK][-0-9][0-9]$isrv" -exec rm -f {} \;
     fi
-    if [ -e "$drbl_common_root/lib/systemd/system/${isrv}.service" ]; then
+    if [ -e "$drbl_common_root/lib/systemd/system/${isrv}.service" -o -e "$drbl_common_root/usr/lib/systemd/system/${isrv}.service" ]; then
       find $drbl_common_root/etc/systemd/ -name "${isrv}.service" -exec rm -f {} \;
     fi
   elif [ -e /etc/debian_version ]; then
@@ -2909,8 +2909,8 @@ client_services="$client_services firstboot"
 
 # check if the service listed exists
 for iser in $client_services_chklist; do
-   # For systemd, chcek /lib/systemd/system/*.service
-   [ -e "/etc/init.d/$iser" -o -f "/lib/systemd/system/${iser}.service" ] && client_services="$client_services $iser"
+   # For systemd, check /lib/systemd/system/*.service or /usr/lib/systemd/system/*.service
+   [ -e "/etc/init.d/$iser" -o -f "/lib/systemd/system/${iser}.service" -o -f "/usr/lib/systemd/system/${iser}.service" ] && client_services="$client_services $iser"
 done
 
 # add the services only exist in DRBL client.
@@ -3176,18 +3176,23 @@ if is_systemd_init; then
     echo "Warning! The fine-tune files in dir ${drbl_setup_path}/files/${DISTRIB_ID}/${DISTRIB_RELEASE}/systemd/system/ were not found. Using ocs-related systemd files in ${most_related_ver_d}/ for client's systemd service."
     [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
     cp ${most_related_ver_d}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
-  elif [ -d $drbl_setup_path/files/${OS_type}/${OS_Version}/systemd/system ]; then
+  elif [ -d "$drbl_setup_path/files/${OS_type}/${OS_Version}/systemd/system" ]; then
     cp $drbl_setup_path/files/${OS_type}/${OS_Version}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
   else
-    # Can not find fine-tune file, show warning, and use the most related one.
-    OS_Version_Major="${OS_Version:0:3}"  # E.g. CO7.1.1503 -> CO7; DBN9.2 -> DBN9
-    most_related_ver_d="$(LC_ALL=C find $drbl_setup_path/files/$OS_type/${OS_Version_Major}* -maxdepth 1 -type d -exec dirname {} \; 2>/dev/null | sort -V | uniq | tail -n 1)"
-    [ "$BOOTUP" = "color" ] && $SETCOLOR_WARNING
-    echo "Warning! The fine-tune files in dir ${drbl_setup_path}/files/${OS_type}/${OS_Version}/systemd/system/ were not found. Using ocs-related systemd files in ${most_related_ver_d}/ for client's systemd service."
-    echo "This may cause some problems to DRBL clients!"
-    [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
-    sleep 7
-    cp ${most_related_ver_d}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
+    # Can not find fine-tune file, check major version (e.g. DBN13.0 for DBN13.8) or use the most related one.
+    OS_Version_Major="$(echo "$OS_Version" | sed -E 's/\.[0-9]+.*//')"
+    if [ -n "$OS_Version_Major" -a -d "$drbl_setup_path/files/${OS_type}/${OS_Version_Major}.0/systemd/system" ]; then
+      cp $drbl_setup_path/files/${OS_type}/${OS_Version_Major}.0/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
+    else
+      most_related_ver_d="$(LC_ALL=C find $drbl_setup_path/files/$OS_type/ -maxdepth 1 -name "${OS_Version_Major}*" 2>/dev/null | grep -v '\-TU' | sort -V | tail -n 1)"
+      [ -z "$most_related_ver_d" ] && most_related_ver_d="$(LC_ALL=C find $drbl_setup_path/files/$OS_type/ -maxdepth 1 -type d 2>/dev/null | grep -v '\-TU' | sort -V | tail -n 1)"
+      [ "$BOOTUP" = "color" ] && $SETCOLOR_WARNING
+      echo "Warning! The fine-tune files in dir ${drbl_setup_path}/files/${OS_type}/${OS_Version}/systemd/system/ were not found. Using ocs-related systemd files in ${most_related_ver_d}/ for client's systemd service."
+      echo "This may cause some problems to DRBL clients!"
+      [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
+      sleep 7
+      cp ${most_related_ver_d}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/
+    fi
   fi
   ln -sf ocsd-rescue.service $drbl_common_root/etc/systemd/system/rescue.service
   rm -rf  $drbl_common_root/etc/rc*.d/S*ocs-run

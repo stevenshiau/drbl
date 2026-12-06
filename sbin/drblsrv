@@ -3700,10 +3700,15 @@ case "$latest_drbl_kernel_in_rep" in
   *-[0-9]86*)
     KARCH="$(echo $latest_drbl_kernel_in_rep | sed -e "s/.*-\([0-9]86\).*$/i\1/" | sed -e "s/-smp//g")"
     ;;
-  *-amd64-*|*-em64t-*)
+  *-amd64*|*-em64t-*|*-generic*)
     KARCH=x86_64
     ;;
+  *-arm64*)
+    KARCH=aarch64
+    ;;
 esac
+[ -z "$KARCH" ] && KARCH="$(drbl-check-kernel-cpu-arch $(uname -r) 2>/dev/null)"
+[ -z "$KARCH" ] && KARCH="$(uname -m)"
 
 # UGLY!!! For Ubuntu Dapper, about the issue mentioned above, we have to use the ugly rule! Since although the name is 386, but actually it's 486.
 # Actually from Ubuntu dapper (6.06) or later (not only 6.06), as mentioned above, the kernel image name is like linux-headers-2.6.20-12_2.6.20-12.20_i386.deb (7.04 still), but actually it's 486 (CONFIG_M486=y)

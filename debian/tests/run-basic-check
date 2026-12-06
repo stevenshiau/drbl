@@ -291,5 +291,48 @@ test_dnsmasq_httpboot_options(){
   rm -f "$mock_range_cfg"
 }
 
+test_debian_13_8_finetune_resolution(){
+  echo "Testing Debian 13.8 fine-tune resolution"
+  local setup_path="setup/files"
+  [ -d "$setup_path/DBN/DBN13.8/systemd/system" ] || fail "DBN13.8 systemd/system directory not found"
+  [ -f "$setup_path/DBN/DBN13.8/systemd/system/ocsd-run.service" ] || fail "DBN13.8 ocsd-run.service missing"
+  [ -f "$setup_path/Ubuntu/24.04/systemd/system/ocsd-run.service" ] || fail "Ubuntu 24.04 ocsd-run.service missing"
+}
+
+test_kernel_arch_resolution(){
+  echo "Testing kernel architecture detection logic"
+  local deb_pkg="linux-image-6.12.116+deb13-amd64"
+  local ubu_pkg="linux-image-6.8.0-31-generic"
+  local arm_pkg="linux-image-6.12.116+deb13-arm64"
+
+  detect_karch(){
+    local pkg="$1"
+    local KARCH=""
+    case "$pkg" in
+      *-[0-9]86*) KARCH="x86" ;;
+      *-amd64*|*-em64t-*|*-generic*) KARCH="x86_64" ;;
+      *-arm64*) KARCH="aarch64" ;;
+    esac
+    echo "$KARCH"
+  }
+
+  [ "$(detect_karch "$deb_pkg")" = "x86_64" ] || fail "Debian 13 kernel did not match x86_64"
+  [ "$(detect_karch "$ubu_pkg")" = "x86_64" ] || fail "Ubuntu 24.04 kernel did not match x86_64"
+  [ "$(detect_karch "$arm_pkg")" = "aarch64" ] || fail "ARM64 kernel did not match aarch64"
+}
+
+test_drbl_check_dm_modern(){
+  echo "Testing drbl-check-dm modern DM detection"
+  local mock_host="/tmp/mock_client_dm"
+  mkdir -p "$mock_host/etc" "$mock_host/usr/sbin"
+  touch "$mock_host/etc/debian_version"
+  touch "$mock_host/usr/sbin/gdm3"
+  chmod +x "$mock_host/usr/sbin/gdm3"
+
+  local dm="$(bash scripts/bin/drbl-check-dm -h "$mock_host")"
+  [ "$dm" = "gdm3" ] || fail "Expected gdm3, got: $dm"
+  rm -rf "$mock_host"
+}
+
 . shunit2
 

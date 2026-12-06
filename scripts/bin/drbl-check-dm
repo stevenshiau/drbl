@@ -119,18 +119,18 @@ if [ -z "$preferred" ]; then
         preferred="mdkkdm"
      fi
   elif [ -e $hpath/etc/debian_version ]; then
-     # For Debian, the default gdm, then kdm or xdm
-     if type gdm &>/dev/null; then
-        preferred="gdm"
-     elif type gdm3 &>/dev/null; then
+     # For Debian / Ubuntu, check modern display managers (gdm3, lightdm, sddm) then legacy
+     if [ -x "$hpath/usr/sbin/gdm3" -o -x "$hpath/usr/bin/gdm3" ] || type gdm3 &>/dev/null; then
         preferred="gdm3"
-     elif type lightdm &>/dev/null; then
+     elif [ -x "$hpath/usr/sbin/lightdm" -o -x "$hpath/usr/bin/lightdm" ] || type lightdm &>/dev/null; then
         preferred="lightdm"
-     elif type sddm &>/dev/null; then
+     elif [ -x "$hpath/usr/sbin/sddm" -o -x "$hpath/usr/bin/sddm" ] || type sddm &>/dev/null; then
         preferred="sddm"
-     elif type kdm &>/dev/null; then
+     elif [ -x "$hpath/usr/sbin/gdm" -o -x "$hpath/usr/bin/gdm" ] || type gdm &>/dev/null; then
+        preferred="gdm"
+     elif [ -x "$hpath/usr/bin/kdm" ] || type kdm &>/dev/null; then
         preferred="kdm"
-     elif type xdm &>/dev/null; then
+     elif [ -x "$hpath/usr/bin/xdm" ] || type xdm &>/dev/null; then
         preferred="xdm"
      fi
   elif [ -e $hpath/etc/SuSE-release ]; then

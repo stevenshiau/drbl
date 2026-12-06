@@ -337,8 +337,11 @@ esac
 
 # clean all network setting, since we already set the network in init
 if [ -e /etc/debian_version ]; then
-  # Debian
+  # Debian / Ubuntu
   rm -f $drblroot/$ip/etc/network/interfaces
+  # Clean netplan and systemd-networkd configs to prevent diskless client from resetting NFS network
+  rm -f $drblroot/$ip/etc/netplan/*.yaml $drblroot/$ip/etc/netplan/*.yml
+  rm -f $drblroot/$ip/etc/systemd/network/*.network
   # Create a dummy file so that hotplug won't complain that.
 cat <<-NIC_END > $drblroot/$ip/etc/network/interfaces
 # This dummy file is automatically created by DRBL to avoid the warning of hotplug.
