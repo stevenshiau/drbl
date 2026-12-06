@@ -2554,6 +2554,10 @@ etc_rsync_opt=""
 for ietc in $etc_exclude_dirs; do
   etc_rsync_opt="$etc_rsync_opt --exclude=$ietc"
 done
+# Exclude snap systemd units to prevent failed snap mounts on diskless clients
+for ishost_snap in "snap-*" "snap.*" "snapd*"; do
+  etc_rsync_opt="$etc_rsync_opt --exclude=/etc/systemd/system/$ishost_snap --exclude=/etc/systemd/system/*/$ishost_snap"
+done
 echo "Copying the directory /etc/ to clients common root $drbl_common_root..."
 rsync -a $etc_rsync_opt $RSYNC_OPT_EXTRA /etc $drbl_common_root
 
@@ -2591,7 +2595,14 @@ done
 rm -f $drbl_common_root/etc/mtab*
 
 # clean the netplan file copied from server
-rm -f $drbl_common_root/etc/netplan/*.yaml
+rm -f $drbl_common_root/etc/netplan/*.yaml $drbl_common_root/etc/netplan/*.yml
+rm -f $drbl_common_root/etc/systemd/network/*.network
+
+# Clean snap mount units and snapd services to prevent failed snap mounts on DRBL clients
+if [ -d "$drbl_common_root/etc/systemd" ]; then
+  find "$drbl_common_root/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+  rm -rf "$drbl_common_root/etc/systemd/system/snapd.mounts.target.wants" "$drbl_common_root/etc/systemd/system/snapd.mounts-pre.target.wants"
+fi
 
 # For Debian udev, if $drbl_common_root/etc/udev/rules.d/z25_persistent-net.rules exists, remove it. Since it contains the network MAC address from drbl server, and we should let client automatically create that.
 if [ -n "$(unalias ls 2>/dev/null; ls $drbl_common_root/etc/udev/rules.d/*persistent-net.rules 2>/dev/null)" ]; then
@@ -2809,6 +2820,26 @@ for isrv in $isrv_list ; do
     )
   fi
 done
+
+# Clean snap mount units and snapd services to prevent failed snap mounts on DRBL clients
+if is_systemd_init; then
+  find "$drbl_common_root/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+  rm -rf "$drbl_common_root/etc/systemd/system/snapd.mounts.target.wants" "$drbl_common_root/etc/systemd/system/snapd.mounts-pre.target.wants"
+  mkdir -p "$drbl_common_root/etc/systemd/system"
+  for usnap in snapd.service snapd.socket snapd.seeded.service; do
+    ln -sf /dev/null "$drbl_common_root/etc/systemd/system/$usnap"
+  done
+  for iclient_sysd in $drblroot/*/etc/systemd; do
+    if [ -d "$iclient_sysd" ]; then
+      find "$iclient_sysd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+      rm -rf "$iclient_sysd/system/snapd.mounts.target.wants" "$iclient_sysd/system/snapd.mounts-pre.target.wants"
+      mkdir -p "$iclient_sysd/system"
+      for usnap in snapd.service snapd.socket snapd.seeded.service; do
+        ln -sf /dev/null "$iclient_sysd/system/$usnap"
+      done
+    fi
+  done
+fi
 
 # Set journal.conf for FC 21 to solve bootup hanging, by Ceasar
 # Ref: http://forums.gentoo.org/viewtopic-t-806432-view-previous.html?sid=206e0c04aa942972883135971a18c6ae
@@ -3167,6 +3198,7 @@ if is_systemd_init; then
   [ -e /etc/lsb-release ] && . /etc/lsb-release
   [ ! -d "$drbl_common_root/etc/systemd/system/rescue.target.wants" ] && mkdir "$drbl_common_root/etc/systemd/system/rescue.target.wants"
   cp -P $drbl_common_root/etc/systemd/system/multi-user.target.wants/* $drbl_common_root/etc/systemd/system/rescue.target.wants/
+  find "$drbl_common_root/etc/systemd/system/rescue.target.wants/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
   if [ -d $drbl_setup_path/files/${DISTRIB_ID}/${DISTRIB_RELEASE}/systemd/system ]; then
     # For Ubuntu, first find its own one.
     cp $drbl_setup_path/files/${DISTRIB_ID}/${DISTRIB_RELEASE}/systemd/system/ocsd-*.service $drbl_common_root/etc/systemd/system/

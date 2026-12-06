@@ -334,5 +334,99 @@ test_drbl_check_dm_modern(){
   rm -rf "$mock_host"
 }
 
+test_drbl_conf_snapd_excluded_from_common_root(){
+  echo "Testing conf/drbl.conf snapd exclusion from common root"
+  local conf_file="conf/drbl.conf"
+  grep -q 'varlib_NOT_2_be_copied_2_common_root=.*snapd' "$conf_file" || fail "snapd missing from varlib_NOT_2_be_copied_2_common_root"
+  grep -q 'varlib_NOT_2_be_copied_2_each_client=.*snapd' "$conf_file" || fail "snapd missing from varlib_NOT_2_be_copied_2_each_client"
+}
+
+test_ubuntu_snap_units_cleanup_and_masking(){
+  echo "Testing snap unit cleanup and masking in systemd directory"
+  local mock_dir="/tmp/mock_snap_cleanup"
+  mkdir -p "$mock_dir/etc/systemd/system/multi-user.target.wants"
+  mkdir -p "$mock_dir/etc/systemd/system/rescue.target.wants"
+  mkdir -p "$mock_dir/etc/systemd/system/snapd.mounts.target.wants"
+
+  # Create mock snap units and symlinks
+  touch "$mock_dir/etc/systemd/system/snap-bare-5.mount"
+  touch "$mock_dir/etc/systemd/system/snap-core24-2124.mount"
+  touch "$mock_dir/etc/systemd/system/snap-firefox-9036.mount"
+  touch "$mock_dir/etc/systemd/system/snapd.service"
+  touch "$mock_dir/etc/systemd/system/snapd.socket"
+  touch "$mock_dir/etc/systemd/system/snapd.mounts.target"
+  touch "$mock_dir/etc/systemd/system/snap.firefox.firefox.service"
+  touch "$mock_dir/etc/systemd/system/rsnapshot.service"
+
+  ln -sf /etc/systemd/system/snap-bare-5.mount "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-bare-5.mount"
+  ln -sf /etc/systemd/system/snap-core24-2124.mount "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-core24-2124.mount"
+  ln -sf /etc/systemd/system/snap-bare-5.mount "$mock_dir/etc/systemd/system/rescue.target.wants/snap-bare-5.mount"
+  ln -sf /etc/systemd/system/snap-bare-5.mount "$mock_dir/etc/systemd/system/snapd.mounts.target.wants/snap-bare-5.mount"
+  touch "$mock_dir/etc/systemd/system/multi-user.target.wants/keepme.service"
+
+  # Execute cleanup logic as in drblpush and drbl-gen-client-files
+  find "$mock_dir/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+  rm -rf "$mock_dir/etc/systemd/system/snapd.mounts.target.wants" "$mock_dir/etc/systemd/system/snapd.mounts-pre.target.wants"
+  mkdir -p "$mock_dir/etc/systemd/system"
+  for usnap in snapd.service snapd.socket snapd.seeded.service; do
+    ln -sf /dev/null "$mock_dir/etc/systemd/system/$usnap"
+  done
+
+  # Verify snap mount units are deleted
+  [ ! -f "$mock_dir/etc/systemd/system/snap-bare-5.mount" ] || fail "snap-bare-5.mount was not deleted"
+  [ ! -f "$mock_dir/etc/systemd/system/snap-core24-2124.mount" ] || fail "snap-core24-2124.mount was not deleted"
+  [ ! -f "$mock_dir/etc/systemd/system/snap-firefox-9036.mount" ] || fail "snap-firefox-9036.mount was not deleted"
+  [ ! -f "$mock_dir/etc/systemd/system/snap.firefox.firefox.service" ] || fail "snap.firefox.firefox.service was not deleted"
+
+  # Verify wants symlinks are removed
+  [ ! -e "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-bare-5.mount" ] || fail "multi-user.target.wants/snap-bare-5.mount was not deleted"
+  [ ! -e "$mock_dir/etc/systemd/system/rescue.target.wants/snap-bare-5.mount" ] || fail "rescue.target.wants/snap-bare-5.mount was not deleted"
+  [ ! -d "$mock_dir/etc/systemd/system/snapd.mounts.target.wants" ] || fail "snapd.mounts.target.wants dir was not removed"
+
+  # Verify non-snap services are preserved
+  [ -f "$mock_dir/etc/systemd/system/multi-user.target.wants/keepme.service" ] || fail "keepme.service was deleted"
+  [ -f "$mock_dir/etc/systemd/system/rsnapshot.service" ] || fail "rsnapshot.service was deleted"
+
+  # Verify snapd services are masked
+  [ "$(readlink "$mock_dir/etc/systemd/system/snapd.service")" = "/dev/null" ] || fail "snapd.service is not masked to /dev/null"
+  [ "$(readlink "$mock_dir/etc/systemd/system/snapd.socket")" = "/dev/null" ] || fail "snapd.socket is not masked to /dev/null"
+  [ "$(readlink "$mock_dir/etc/systemd/system/snapd.seeded.service")" = "/dev/null" ] || fail "snapd.seeded.service is not masked to /dev/null"
+
+  rm -rf "$mock_dir"
+}
+
+test_drblpush_rsync_snap_exclude(){
+  echo "Testing drblpush rsync snap exclusion flags"
+  local mock_src="/tmp/mock_rsync_src"
+  local mock_dest="/tmp/mock_rsync_dest"
+  mkdir -p "$mock_src/etc/systemd/system/multi-user.target.wants"
+  mkdir -p "$mock_src/etc/systemd/system/snapd.mounts.target.wants"
+  mkdir -p "$mock_dest"
+
+  touch "$mock_src/etc/systemd/system/snap-core24-2124.mount"
+  touch "$mock_src/etc/systemd/system/snap-firefox-9036.mount"
+  touch "$mock_src/etc/systemd/system/snapd.service"
+  touch "$mock_src/etc/systemd/system/snapd.mounts.target"
+  touch "$mock_src/etc/systemd/system/multi-user.target.wants/snap-core24-2124.mount"
+  touch "$mock_src/etc/systemd/system/multi-user.target.wants/other.service"
+  touch "$mock_src/etc/systemd/system/snapd.mounts.target.wants/snap-core24-2124.mount"
+
+  local etc_rsync_opt=""
+  for ishost_snap in "snap-*" "snap.*" "snapd*"; do
+    etc_rsync_opt="$etc_rsync_opt --exclude=/etc/systemd/system/$ishost_snap --exclude=/etc/systemd/system/*/$ishost_snap"
+  done
+  rsync -a $etc_rsync_opt "$mock_src/etc" "$mock_dest"
+
+  [ ! -e "$mock_dest/etc/systemd/system/snap-core24-2124.mount" ] || fail "snap-core24-2124.mount was rsynced"
+  [ ! -e "$mock_dest/etc/systemd/system/snap-firefox-9036.mount" ] || fail "snap-firefox-9036.mount was rsynced"
+  [ ! -e "$mock_dest/etc/systemd/system/snapd.service" ] || fail "snapd.service was rsynced"
+  [ ! -e "$mock_dest/etc/systemd/system/snapd.mounts.target" ] || fail "snapd.mounts.target was rsynced"
+  [ ! -e "$mock_dest/etc/systemd/system/multi-user.target.wants/snap-core24-2124.mount" ] || fail "multi-user wants link was rsynced"
+  [ ! -e "$mock_dest/etc/systemd/system/snapd.mounts.target.wants/snap-core24-2124.mount" ] || fail "snapd.mounts wants link was rsynced"
+  [ -f "$mock_dest/etc/systemd/system/multi-user.target.wants/other.service" ] || fail "other.service was not rsynced"
+
+  rm -rf "$mock_src" "$mock_dest"
+}
+
 . shunit2
 

@@ -367,6 +367,16 @@ NIC_END
   done
 fi
 
+# Clean snap mount units and snapd services to prevent failed snap mounts on diskless clients
+if [ -d "$drblroot/$ip/etc/systemd" ]; then
+  find "$drblroot/$ip/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+  rm -rf "$drblroot/$ip/etc/systemd/system/snapd.mounts.target.wants" "$drblroot/$ip/etc/systemd/system/snapd.mounts-pre.target.wants"
+  mkdir -p "$drblroot/$ip/etc/systemd/system"
+  for usnap in snapd.service snapd.socket snapd.seeded.service; do
+    ln -sf /dev/null "$drblroot/$ip/etc/systemd/system/$usnap"
+  done
+fi
+
 cat <<-YPCONF_ETH0 > $drblroot/$ip/etc/yp.conf
 domain $nisdomain server $nisserver
 YPCONF_ETH0
