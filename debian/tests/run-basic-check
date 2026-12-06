@@ -280,7 +280,15 @@ test_dnsmasq_httpboot_options(){
   grep -q "option:client-arch,16" "$mock_cfg" || fail "client-arch 16 missing in dnsmasq"
   grep -q "HTTPClient" "$mock_cfg" || fail "HTTPClient tag missing in dnsmasq"
   grep -q "http://192.168.100.254/tftpboot/nbi_img/shimx64.efi" "$mock_cfg" || fail "HTTPBoot URL missing in dnsmasq"
+  grep -q "pxe-service=ARM64_EFI" "$mock_cfg" || fail "ARM64_EFI pxe-service missing in dnsmasq proxy mode"
   rm -f "$mock_cfg"
+
+  # Test range mode for ARM64 efi
+  local mock_range_cfg="/tmp/mock_dnsmasq_range.conf"
+  dnsmasq_cfg="$mock_range_cfg"
+  gen_dnsmasq_cfg -r 192.168.100.10,192.168.100.50 "$mock_range_cfg"
+  grep -q "dhcp-match=set:efi-arm64,option:client-arch,11" "$mock_range_cfg" || fail "efi-arm64 client-arch 11 missing in range mode"
+  rm -f "$mock_range_cfg"
 }
 
 . shunit2

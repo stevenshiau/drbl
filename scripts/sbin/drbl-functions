@@ -4999,6 +4999,11 @@ DNSMQSQ_END
     [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
   fi
   
+  local arm64_pxe_file="shimaa64.efi"
+  if [ -n "$pxecfg_pd" -a ! -e "$pxecfg_pd/shimaa64.efi" -a -e "$pxecfg_pd/bootaa64.efi" ]; then
+    arm64_pxe_file="bootaa64.efi"
+  fi
+
   # pxe-service mode does not work for non-proxy mode. It fails for supporting uEFI secure netboot
   # Hence we use dhcp-boot for non-proxy mode. This is a workaround to support uEFI secure netboot.
   # Ref: http://lists.thekelleys.org.uk/pipermail/dnsmasq-discuss/2018q3/012476.html
@@ -5015,6 +5020,9 @@ pxe-service=BC_EFI, "Boot UEFI BC", bootx64.efi
 ## PXEClient:Arch:00009
 pxe-service=X86-64_EFI, "Boot UEFI X86-64", bootx64.efi
 
+## PXEClient:Arch:00011
+pxe-service=ARM64_EFI, "Boot UEFI ARM64", $arm64_pxe_file
+
 pxe-prompt="Booting DRBL/Clonezilla Client", 1
 DNSMQSQ_END
      ;;
@@ -5025,7 +5033,7 @@ dhcp-boot=$pxelinux_fn
 dhcp-match=set:efi-x86_64,option:client-arch,7
 dhcp-boot=tag:efi-x86_64,bootx64.efi
 dhcp-match=set:efi-arm64,option:client-arch,11
-dhcp-boot=tag:efi-arm64,shimaa64.efi
+dhcp-boot=tag:efi-arm64,$arm64_pxe_file
 DNSMQSQ_END
      ;;
    esac
