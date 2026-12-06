@@ -2554,9 +2554,9 @@ etc_rsync_opt=""
 for ietc in $etc_exclude_dirs; do
   etc_rsync_opt="$etc_rsync_opt --exclude=$ietc"
 done
-# Exclude snap systemd units to prevent failed snap mounts on diskless clients
-for ishost_snap in "snap-*" "snap.*" "snapd*"; do
-  etc_rsync_opt="$etc_rsync_opt --exclude=/etc/systemd/system/$ishost_snap --exclude=/etc/systemd/system/*/$ishost_snap"
+# Exclude snap and wait-online systemd units to prevent failed snap mounts and boot hangs on diskless clients
+for ishost_exclude in "snap-*" "snap.*" "snapd*" "*wait-online*"; do
+  etc_rsync_opt="$etc_rsync_opt --exclude=/etc/systemd/system/$ishost_exclude --exclude=/etc/systemd/system/*/$ishost_exclude"
 done
 echo "Copying the directory /etc/ to clients common root $drbl_common_root..."
 rsync -a $etc_rsync_opt $RSYNC_OPT_EXTRA /etc $drbl_common_root
@@ -2821,21 +2821,21 @@ for isrv in $isrv_list ; do
   fi
 done
 
-# Clean snap mount units and snapd services to prevent failed snap mounts on DRBL clients
+# Clean snap mount units, snapd services, and wait-online services to prevent failed snap mounts and boot hangs on DRBL clients
 if is_systemd_init; then
-  find "$drbl_common_root/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+  find "$drbl_common_root/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" -o -name "*wait-online*" \) -delete 2>/dev/null
   rm -rf "$drbl_common_root/etc/systemd/system/snapd.mounts.target.wants" "$drbl_common_root/etc/systemd/system/snapd.mounts-pre.target.wants"
   mkdir -p "$drbl_common_root/etc/systemd/system"
-  for usnap in snapd.service snapd.socket snapd.seeded.service; do
-    ln -sf /dev/null "$drbl_common_root/etc/systemd/system/$usnap"
+  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service; do
+    ln -sf /dev/null "$drbl_common_root/etc/systemd/system/$umask"
   done
   for iclient_sysd in $drblroot/*/etc/systemd; do
     if [ -d "$iclient_sysd" ]; then
-      find "$iclient_sysd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+      find "$iclient_sysd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" -o -name "*wait-online*" \) -delete 2>/dev/null
       rm -rf "$iclient_sysd/system/snapd.mounts.target.wants" "$iclient_sysd/system/snapd.mounts-pre.target.wants"
       mkdir -p "$iclient_sysd/system"
-      for usnap in snapd.service snapd.socket snapd.seeded.service; do
-        ln -sf /dev/null "$iclient_sysd/system/$usnap"
+      for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service; do
+        ln -sf /dev/null "$iclient_sysd/system/$umask"
       done
     fi
   done

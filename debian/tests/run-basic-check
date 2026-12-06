@@ -347,6 +347,7 @@ test_ubuntu_snap_units_cleanup_and_masking(){
   mkdir -p "$mock_dir/etc/systemd/system/multi-user.target.wants"
   mkdir -p "$mock_dir/etc/systemd/system/rescue.target.wants"
   mkdir -p "$mock_dir/etc/systemd/system/snapd.mounts.target.wants"
+  mkdir -p "$mock_dir/etc/systemd/system/network-online.target.wants"
 
   # Create mock snap units and symlinks
   touch "$mock_dir/etc/systemd/system/snap-bare-5.mount"
@@ -357,19 +358,23 @@ test_ubuntu_snap_units_cleanup_and_masking(){
   touch "$mock_dir/etc/systemd/system/snapd.mounts.target"
   touch "$mock_dir/etc/systemd/system/snap.firefox.firefox.service"
   touch "$mock_dir/etc/systemd/system/rsnapshot.service"
+  touch "$mock_dir/etc/systemd/system/systemd-networkd-wait-online.service"
+  touch "$mock_dir/etc/systemd/system/NetworkManager-wait-online.service"
 
   ln -sf /etc/systemd/system/snap-bare-5.mount "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-bare-5.mount"
   ln -sf /etc/systemd/system/snap-core24-2124.mount "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-core24-2124.mount"
   ln -sf /etc/systemd/system/snap-bare-5.mount "$mock_dir/etc/systemd/system/rescue.target.wants/snap-bare-5.mount"
   ln -sf /etc/systemd/system/snap-bare-5.mount "$mock_dir/etc/systemd/system/snapd.mounts.target.wants/snap-bare-5.mount"
+  ln -sf /etc/systemd/system/systemd-networkd-wait-online.service "$mock_dir/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service"
+  ln -sf /etc/systemd/system/NetworkManager-wait-online.service "$mock_dir/etc/systemd/system/network-online.target.wants/NetworkManager-wait-online.service"
   touch "$mock_dir/etc/systemd/system/multi-user.target.wants/keepme.service"
 
   # Execute cleanup logic as in drblpush and drbl-gen-client-files
-  find "$mock_dir/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" \) -delete 2>/dev/null
+  find "$mock_dir/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" -o -name "*wait-online*" \) -delete 2>/dev/null
   rm -rf "$mock_dir/etc/systemd/system/snapd.mounts.target.wants" "$mock_dir/etc/systemd/system/snapd.mounts-pre.target.wants"
   mkdir -p "$mock_dir/etc/systemd/system"
-  for usnap in snapd.service snapd.socket snapd.seeded.service; do
-    ln -sf /dev/null "$mock_dir/etc/systemd/system/$usnap"
+  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service; do
+    ln -sf /dev/null "$mock_dir/etc/systemd/system/$umask"
   done
 
   # Verify snap mount units are deleted
@@ -382,15 +387,18 @@ test_ubuntu_snap_units_cleanup_and_masking(){
   [ ! -e "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-bare-5.mount" ] || fail "multi-user.target.wants/snap-bare-5.mount was not deleted"
   [ ! -e "$mock_dir/etc/systemd/system/rescue.target.wants/snap-bare-5.mount" ] || fail "rescue.target.wants/snap-bare-5.mount was not deleted"
   [ ! -d "$mock_dir/etc/systemd/system/snapd.mounts.target.wants" ] || fail "snapd.mounts.target.wants dir was not removed"
+  [ ! -e "$mock_dir/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service" ] || fail "network-online symlink was not deleted"
 
   # Verify non-snap services are preserved
   [ -f "$mock_dir/etc/systemd/system/multi-user.target.wants/keepme.service" ] || fail "keepme.service was deleted"
   [ -f "$mock_dir/etc/systemd/system/rsnapshot.service" ] || fail "rsnapshot.service was deleted"
 
-  # Verify snapd services are masked
+  # Verify services are masked
   [ "$(readlink "$mock_dir/etc/systemd/system/snapd.service")" = "/dev/null" ] || fail "snapd.service is not masked to /dev/null"
   [ "$(readlink "$mock_dir/etc/systemd/system/snapd.socket")" = "/dev/null" ] || fail "snapd.socket is not masked to /dev/null"
   [ "$(readlink "$mock_dir/etc/systemd/system/snapd.seeded.service")" = "/dev/null" ] || fail "snapd.seeded.service is not masked to /dev/null"
+  [ "$(readlink "$mock_dir/etc/systemd/system/systemd-networkd-wait-online.service")" = "/dev/null" ] || fail "systemd-networkd-wait-online.service is not masked"
+  [ "$(readlink "$mock_dir/etc/systemd/system/NetworkManager-wait-online.service")" = "/dev/null" ] || fail "NetworkManager-wait-online.service is not masked"
 
   rm -rf "$mock_dir"
 }
