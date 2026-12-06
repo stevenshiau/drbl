@@ -1,3 +1,9 @@
+drbl (5.12.6-drbl1) unstable; urgency=medium
+
+  * Prevent klibc ipconfig from running during DRBL server boot.
+
+ -- Steven Shiau <steven@clonezilla.org>  Sun, 06 Dec 2026 11:06:48 +0800
+
 drbl (5.12.5-drbl1) unstable; urgency=medium
 
   * Add comprehensive UEFI HTTPBoot support across DRBL
