@@ -1288,6 +1288,16 @@ rm -f /etc/init.d/ocs
 rm -f $SYSCONF_PATH/mkswapfile
 [ -f $SYSCONF_PATH/drbl-nat.up.rules ] && mv -f $SYSCONF_PATH/drbl-nat.up.rules $SYSCONF_PATH/drbl-nat.up.rules.drblsave
 
+# Remove drbl-no-ipconfig
+if [ -f /etc/initramfs-tools/conf.d/drbl-no-ipconfig ]; then
+  rm -f /etc/initramfs-tools/conf.d/drbl-no-ipconfig
+  if type update-initramfs >/dev/null 2>&1; then
+    update-initramfs -u
+  elif [ -x /usr/sbin/update-initramfs ]; then
+    /usr/sbin/update-initramfs -u
+  fi
+fi
+
 echo "$msg_remove_drbl_setup_question"
 echo -n "[y/N] "
 read drbl_remove_answer
@@ -3463,6 +3473,21 @@ if [ "$rc_apt" -gt 0 ]; then
   [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
   echo -n "$msg_press_ctrl_c_stop Or $msg_press_enter_to_continue "
   read
+fi
+
+# Prevent klibc ipconfig from configuring NICs during DRBL server boot when aoetools is installed
+if [ -d /etc/initramfs-tools ]; then
+  mkdir -p /etc/initramfs-tools/conf.d
+  cat << 'EOF' > /etc/initramfs-tools/conf.d/drbl-no-ipconfig
+# Prevent klibc ipconfig from configuring NICs during DRBL server boot
+IP=none
+IP6=none
+EOF
+  if type update-initramfs >/dev/null 2>&1; then
+    update-initramfs -u
+  elif [ -x /usr/sbin/update-initramfs ]; then
+    /usr/sbin/update-initramfs -u
+  fi
 fi
 
 #

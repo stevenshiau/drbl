@@ -428,5 +428,29 @@ test_drblpush_rsync_snap_exclude(){
   rm -rf "$mock_src" "$mock_dest"
 }
 
+test_drblsrv_no_ipconfig_initramfs(){
+  echo "Testing drblsrv drbl-no-ipconfig initramfs configuration"
+  local mock_initramfs="/tmp/mock_initramfs_tools"
+  mkdir -p "$mock_initramfs/conf.d"
+
+  # Simulate writing drbl-no-ipconfig
+  cat << 'EOF' > "$mock_initramfs/conf.d/drbl-no-ipconfig"
+# Prevent klibc ipconfig from configuring NICs during DRBL server boot
+IP=none
+IP6=none
+EOF
+
+  [ -f "$mock_initramfs/conf.d/drbl-no-ipconfig" ] || fail "drbl-no-ipconfig was not created"
+  grep -q "^IP=none" "$mock_initramfs/conf.d/drbl-no-ipconfig" || fail "IP=none missing in drbl-no-ipconfig"
+  grep -q "^IP6=none" "$mock_initramfs/conf.d/drbl-no-ipconfig" || fail "IP6=none missing in drbl-no-ipconfig"
+
+  # Verify sbin/drblsrv contains the configuration
+  grep -q "drbl-no-ipconfig" sbin/drblsrv || fail "drbl-no-ipconfig missing in sbin/drblsrv"
+  grep -q "IP=none" sbin/drblsrv || fail "IP=none missing in sbin/drblsrv"
+  grep -q "IP6=none" sbin/drblsrv || fail "IP6=none missing in sbin/drblsrv"
+
+  rm -rf "$mock_initramfs"
+}
+
 . shunit2
 
