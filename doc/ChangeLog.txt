@@ -5,6 +5,18 @@ http://drbl.org
 http://drbl.sourceforge.net
 http://drbl.nchc.org.tw
 
+drbl (5.12.6-drbl2) unstable; urgency=medium
+
+  * Prevent snapd and snap mount unit failures on DRBL clients.
+
+ -- Steven Shiau <steven@clonezilla.org>  Sun, 06 Dec 2026 11:09:56 +0800
+
+drbl (5.12.6-drbl1) unstable; urgency=medium
+
+  * Prevent klibc ipconfig from running during DRBL server boot.
+
+ -- Steven Shiau <steven@clonezilla.org>  Sun, 06 Dec 2026 11:06:48 +0800
+
 drbl (5.12.5-drbl1) unstable; urgency=medium
 
   * Add comprehensive UEFI HTTPBoot support across DRBL
