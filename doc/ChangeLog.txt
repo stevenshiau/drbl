@@ -5,6 +5,13 @@ http://drbl.org
 http://drbl.sourceforge.net
 http://drbl.nchc.org.tw
 
+drbl (5.12.8-drbl1) unstable; urgency=medium
+
+  * Set NFS mount timeout and netdev ordering to prevent reboot hang on
+    home.mount.
+
+ -- Steven Shiau <steven@clonezilla.org>  Sun, 06 Dec 2026 19:59:02 +0800
+
 drbl (5.12.7-drbl1) unstable; urgency=medium
 
   * Improve DRBL client reboot performance and fix mail spool unmount hang.
