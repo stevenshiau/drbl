@@ -20,7 +20,7 @@ jobs_for_clonezilla_box() {
 # 4. copy necessary files from rc1.d
 
 # (1)
-for im in /opt /var/spool/mail /var/lib/rpm /var/lib/dpkg; do
+for im in /opt /var/spool/mail /var/mail /var/lib/rpm /var/lib/dpkg; do
   # Use subshell to avoid some parameter to be overwriten
   (
     . /etc/drbl/drbl.conf

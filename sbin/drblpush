@@ -2855,6 +2855,43 @@ if [ -e "$drbl_common_root/etc/systemd/journald.conf" ]; then
   echo "SystemMaxFileSize=20M" >> $drbl_common_root/etc/systemd/journald.conf
 fi
 
+# Configure systemd timeouts to speed up client reboot and shutdown
+mkdir -p "$drbl_common_root/etc/systemd/system.conf.d"
+cat << 'EOF' > "$drbl_common_root/etc/systemd/system.conf.d/timeout.conf"
+[Manager]
+DefaultTimeoutStopSec=10s
+DefaultTimeoutAbortSec=10s
+EOF
+
+if [ -e "$drbl_common_root/etc/systemd/system.conf" ]; then
+  sed -i -e "/^#\?DefaultTimeoutStopSec\=/d" -e "/^#\?DefaultTimeoutAbortSec\=/d" $drbl_common_root/etc/systemd/system.conf
+  echo "DefaultTimeoutStopSec=10s" >> $drbl_common_root/etc/systemd/system.conf
+  echo "DefaultTimeoutAbortSec=10s" >> $drbl_common_root/etc/systemd/system.conf
+fi
+
+for iclient in $drblroot/*; do
+  if [ -d "$iclient/etc/systemd" ]; then
+    mkdir -p "$iclient/etc/systemd/system.conf.d"
+    cat << 'EOF' > "$iclient/etc/systemd/system.conf.d/timeout.conf"
+[Manager]
+DefaultTimeoutStopSec=10s
+DefaultTimeoutAbortSec=10s
+EOF
+    if [ -e "$iclient/etc/systemd/system.conf" ]; then
+      sed -i -e "/^#\?DefaultTimeoutStopSec\=/d" -e "/^#\?DefaultTimeoutAbortSec\=/d" "$iclient/etc/systemd/system.conf"
+      echo "DefaultTimeoutStopSec=10s" >> "$iclient/etc/systemd/system.conf"
+      echo "DefaultTimeoutAbortSec=10s" >> "$iclient/etc/systemd/system.conf"
+    fi
+  fi
+done
+
+# Update client fstab to use canonical mail spool directory if /var/spool/mail is a symlink (e.g. Debian/Ubuntu)
+if [ -L /var/spool/mail ]; then
+  for ifstab in $drblroot/*/etc/fstab; do
+    [ -f "$ifstab" ] && perl -pi -e 's|(:/var/spool/mail\s+)/var/spool/mail(\s+)|$1/var/mail$2|g; s|(:)/var/spool/mail(\s+)|$1/var/mail$2|g' "$ifstab"
+  done
+fi
+
 # Get the gdm or kdm config filename
 # get_gdm_kdm_conf_filename will also process lightdm/mdm. For Ubuntu 14.04, /etc/lightdm/lightdm.conf does not exist, and get_gdm_kdm_conf_filename will unzip the one "/usr/share/doc/lightdm/lightdm.conf.gz" and put it in /etc/lightdm/
 get_gdm_kdm_conf_filename

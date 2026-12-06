@@ -202,9 +202,15 @@ rsync -a $RSYNC_OPT_EXTRA $drbl_common_root/var/lib/nfs/state $drblroot/$ip/var/
 rsync -a $RSYNC_OPT_EXTRA --include="*/" --exclude="*" $drbl_common_root/var $drblroot/$ip/
 
 # Instead, we need mount point $drblroot/$ip/var/lib/rpm and dpkg
-# and $drblroot/$ip/var/spool/mail
-# since /var/spool/mail maybe a symbolic dir (Debian-based, it is linked to /var/mail, RH-based, it's a dir), we use "-e" here
-for idir in /var/lib/rpm /var/lib/dpkg /var/spool/mail; do
+# and $drblroot/$ip/var/mail or var/spool/mail.
+# In Debian-based systems, /var/spool/mail is a symlink to /var/mail.
+# Mount points must be real directories, not symlinks, to avoid unmount hangs at shutdown/reboot.
+if [ -L /var/spool/mail ]; then
+  mail_spool_dir="/var/mail"
+else
+  mail_spool_dir="/var/spool/mail"
+fi
+for idir in /var/lib/rpm /var/lib/dpkg $mail_spool_dir; do
   [ -e $idir ] && mkdir -p $drblroot/$ip/$idir
 done
 
@@ -227,7 +233,7 @@ $nfsserver:$drblroot/$ip/var      /var    nfs     $FSTAB_NFS_RW_OPT
 $nfsserver:$drblroot/$ip/root     /root   nfs     $FSTAB_NFS_RW_OPT
 $nfsserver:/usr             /usr        nfs    $FSTAB_NFS_RO_OPT
 $nfsserver:/home            /home       nfs    $FSTAB_NFS_RW_OPT
-$nfsserver:/var/spool/mail /var/spool/mail       nfs     $FSTAB_NFS_RW_OPT
+$nfsserver:$mail_spool_dir  $mail_spool_dir       nfs     $FSTAB_NFS_RW_OPT
 #none                    /proc           proc    defaults     0 0
 tmpfs                   /tmp            tmpfs   nosuid,nodev 0 0
 #/dev/fd0                /mnt/floppy     auto    noauto,owner,kudzu 0 0
@@ -375,6 +381,18 @@ if [ -d "$drblroot/$ip/etc/systemd" ]; then
   for usnap in snapd.service snapd.socket snapd.seeded.service; do
     ln -sf /dev/null "$drblroot/$ip/etc/systemd/system/$usnap"
   done
+  # Configure systemd timeouts to speed up client reboot and shutdown
+  mkdir -p "$drblroot/$ip/etc/systemd/system.conf.d"
+  cat << 'EOF' > "$drblroot/$ip/etc/systemd/system.conf.d/timeout.conf"
+[Manager]
+DefaultTimeoutStopSec=10s
+DefaultTimeoutAbortSec=10s
+EOF
+  if [ -e "$drblroot/$ip/etc/systemd/system.conf" ]; then
+    sed -i -e "/^#\?DefaultTimeoutStopSec\=/d" -e "/^#\?DefaultTimeoutAbortSec\=/d" "$drblroot/$ip/etc/systemd/system.conf"
+    echo "DefaultTimeoutStopSec=10s" >> "$drblroot/$ip/etc/systemd/system.conf"
+    echo "DefaultTimeoutAbortSec=10s" >> "$drblroot/$ip/etc/systemd/system.conf"
+  fi
 fi
 
 cat <<-YPCONF_ETH0 > $drblroot/$ip/etc/yp.conf

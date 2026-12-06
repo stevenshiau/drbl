@@ -452,5 +452,51 @@ EOF
   rm -rf "$mock_initramfs"
 }
 
+test_client_canonical_mail_spool_fstab(){
+  echo "Testing canonical mail spool directory resolution"
+  local mock_dir="/tmp/mock_mail_spool_test"
+  mkdir -p "$mock_dir/var/mail"
+  ln -sf ../mail "$mock_dir/var/spool_mail_link"
+
+  # Test symlink detection
+  local spool_target=""
+  if [ -L "$mock_dir/var/spool_mail_link" ]; then
+    spool_target="/var/mail"
+  else
+    spool_target="/var/spool/mail"
+  fi
+  [ "$spool_target" = "/var/mail" ] || fail "Expected /var/mail for symlinked spool, got $spool_target"
+
+  # Verify scripts handle canonical /var/mail
+  grep -q "mail_spool_dir=\"/var/mail\"" scripts/sbin/drbl-gen-client-files || fail "Canonical mail path missing in drbl-gen-client-files"
+  grep -q "mail_spool_dir=\"/var/mail\"" scripts/sbin/drbl-nfs-exports || fail "Canonical mail path missing in drbl-nfs-exports"
+  grep -q "/var/mail" scripts/sbin/drbl-ssi-client-prepare || fail "/var/mail missing in drbl-ssi-client-prepare"
+  grep -q "perl -pi -e 's|(:/var/spool/mail" sbin/drblpush || fail "fstab migration missing in sbin/drblpush"
+
+  rm -rf "$mock_dir"
+}
+
+test_client_systemd_timeout_conf(){
+  echo "Testing client systemd timeout configuration"
+  local mock_client="/tmp/mock_client_timeout"
+  mkdir -p "$mock_client/etc/systemd/system.conf.d"
+
+  cat << 'EOF' > "$mock_client/etc/systemd/system.conf.d/timeout.conf"
+[Manager]
+DefaultTimeoutStopSec=10s
+DefaultTimeoutAbortSec=10s
+EOF
+
+  [ -f "$mock_client/etc/systemd/system.conf.d/timeout.conf" ] || fail "timeout.conf not created"
+  grep -q "DefaultTimeoutStopSec=10s" "$mock_client/etc/systemd/system.conf.d/timeout.conf" || fail "DefaultTimeoutStopSec missing"
+  grep -q "DefaultTimeoutAbortSec=10s" "$mock_client/etc/systemd/system.conf.d/timeout.conf" || fail "DefaultTimeoutAbortSec missing"
+
+  # Verify drblpush and drbl-gen-client-files configure timeout
+  grep -q "DefaultTimeoutStopSec=10s" sbin/drblpush || fail "DefaultTimeoutStopSec missing in sbin/drblpush"
+  grep -q "DefaultTimeoutStopSec=10s" scripts/sbin/drbl-gen-client-files || fail "DefaultTimeoutStopSec missing in drbl-gen-client-files"
+
+  rm -rf "$mock_client"
+}
+
 . shunit2
 
