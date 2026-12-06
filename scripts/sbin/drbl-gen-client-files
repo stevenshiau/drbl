@@ -136,9 +136,9 @@ fi
 nfs_ver_opt="nfsvers=3"
 # If need, you can add "rsize=65536,wsize=65536"
 # FSTAB_NFS_ROOT_OPT is for nfs root only. It's actually ro, while due to the service /etc/init.d/checkroot.sh will parse it and judge if it's read-only or not. we have to make it "like" rw, but actually it's ro.
-FSTAB_NFS_ROOT_OPT="rw,soft,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
-FSTAB_NFS_RO_OPT="ro,soft,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
-FSTAB_NFS_RW_OPT="rw,hard,intr,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
+FSTAB_NFS_ROOT_OPT="rw,soft,_netdev,x-systemd.mount-timeout=10s,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
+FSTAB_NFS_RO_OPT="ro,soft,_netdev,x-systemd.mount-timeout=10s,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
+FSTAB_NFS_RW_OPT="rw,soft,intr,_netdev,x-systemd.mount-timeout=10s,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
 
 #
 case "$keep_client_files" in
@@ -385,13 +385,23 @@ if [ -d "$drblroot/$ip/etc/systemd" ]; then
   mkdir -p "$drblroot/$ip/etc/systemd/system.conf.d"
   cat << 'EOF' > "$drblroot/$ip/etc/systemd/system.conf.d/timeout.conf"
 [Manager]
+DefaultTimeoutStartSec=10s
 DefaultTimeoutStopSec=10s
 DefaultTimeoutAbortSec=10s
+DefaultTimeoutSec=10s
+DefaultDeviceTimeoutSec=10s
 EOF
   if [ -e "$drblroot/$ip/etc/systemd/system.conf" ]; then
-    sed -i -e "/^#\?DefaultTimeoutStopSec\=/d" -e "/^#\?DefaultTimeoutAbortSec\=/d" "$drblroot/$ip/etc/systemd/system.conf"
+    sed -i -e "/^#\?DefaultTimeoutStartSec\=/d" \
+           -e "/^#\?DefaultTimeoutStopSec\=/d" \
+           -e "/^#\?DefaultTimeoutAbortSec\=/d" \
+           -e "/^#\?DefaultTimeoutSec\=/d" \
+           -e "/^#\?DefaultDeviceTimeoutSec\=/d" "$drblroot/$ip/etc/systemd/system.conf"
+    echo "DefaultTimeoutStartSec=10s" >> "$drblroot/$ip/etc/systemd/system.conf"
     echo "DefaultTimeoutStopSec=10s" >> "$drblroot/$ip/etc/systemd/system.conf"
     echo "DefaultTimeoutAbortSec=10s" >> "$drblroot/$ip/etc/systemd/system.conf"
+    echo "DefaultTimeoutSec=10s" >> "$drblroot/$ip/etc/systemd/system.conf"
+    echo "DefaultDeviceTimeoutSec=10s" >> "$drblroot/$ip/etc/systemd/system.conf"
   fi
 fi
 

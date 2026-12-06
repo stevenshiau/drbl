@@ -483,19 +483,39 @@ test_client_systemd_timeout_conf(){
 
   cat << 'EOF' > "$mock_client/etc/systemd/system.conf.d/timeout.conf"
 [Manager]
+DefaultTimeoutStartSec=10s
 DefaultTimeoutStopSec=10s
 DefaultTimeoutAbortSec=10s
+DefaultTimeoutSec=10s
+DefaultDeviceTimeoutSec=10s
 EOF
 
   [ -f "$mock_client/etc/systemd/system.conf.d/timeout.conf" ] || fail "timeout.conf not created"
+  grep -q "DefaultTimeoutStartSec=10s" "$mock_client/etc/systemd/system.conf.d/timeout.conf" || fail "DefaultTimeoutStartSec missing"
   grep -q "DefaultTimeoutStopSec=10s" "$mock_client/etc/systemd/system.conf.d/timeout.conf" || fail "DefaultTimeoutStopSec missing"
   grep -q "DefaultTimeoutAbortSec=10s" "$mock_client/etc/systemd/system.conf.d/timeout.conf" || fail "DefaultTimeoutAbortSec missing"
 
   # Verify drblpush and drbl-gen-client-files configure timeout
-  grep -q "DefaultTimeoutStopSec=10s" sbin/drblpush || fail "DefaultTimeoutStopSec missing in sbin/drblpush"
-  grep -q "DefaultTimeoutStopSec=10s" scripts/sbin/drbl-gen-client-files || fail "DefaultTimeoutStopSec missing in drbl-gen-client-files"
+  grep -q "DefaultTimeoutStartSec=10s" sbin/drblpush || fail "DefaultTimeoutStartSec missing in sbin/drblpush"
+  grep -q "DefaultTimeoutStartSec=10s" scripts/sbin/drbl-gen-client-files || fail "DefaultTimeoutStartSec missing in drbl-gen-client-files"
 
   rm -rf "$mock_client"
+}
+
+test_client_fstab_nfs_timeout_and_netdev(){
+  echo "Testing client fstab NFS mount options for netdev and timeout"
+  grep -q "FSTAB_NFS_RW_OPT=.*_netdev" scripts/sbin/drbl-gen-client-files || fail "_netdev missing in FSTAB_NFS_RW_OPT"
+  grep -q "FSTAB_NFS_RW_OPT=.*x-systemd.mount-timeout=10s" scripts/sbin/drbl-gen-client-files || fail "x-systemd.mount-timeout missing in FSTAB_NFS_RW_OPT"
+  grep -q "FSTAB_NFS_RW_OPT=.*soft" scripts/sbin/drbl-gen-client-files || fail "soft missing in FSTAB_NFS_RW_OPT"
+
+  local mock_fstab="/tmp/mock_fstab_migration"
+  echo "192.168.1.1:/home /home nfs rw,hard,intr,defaults 0 0" > "$mock_fstab"
+  perl -pi -e 's/\bhard\b/soft/g' "$mock_fstab"
+  perl -pi -e 's|(\s+nfs\s+)|${1}_netdev,x-systemd.mount-timeout=10s,|g unless /x-systemd\.mount-timeout/' "$mock_fstab"
+
+  grep -q "_netdev,x-systemd.mount-timeout=10s" "$mock_fstab" || fail "Migration failed to add _netdev and timeout"
+  grep -q "rw,soft,intr" "$mock_fstab" || fail "Migration failed to switch hard to soft"
+  rm -f "$mock_fstab"
 }
 
 . shunit2

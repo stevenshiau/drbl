@@ -2859,14 +2859,24 @@ fi
 mkdir -p "$drbl_common_root/etc/systemd/system.conf.d"
 cat << 'EOF' > "$drbl_common_root/etc/systemd/system.conf.d/timeout.conf"
 [Manager]
+DefaultTimeoutStartSec=10s
 DefaultTimeoutStopSec=10s
 DefaultTimeoutAbortSec=10s
+DefaultTimeoutSec=10s
+DefaultDeviceTimeoutSec=10s
 EOF
 
 if [ -e "$drbl_common_root/etc/systemd/system.conf" ]; then
-  sed -i -e "/^#\?DefaultTimeoutStopSec\=/d" -e "/^#\?DefaultTimeoutAbortSec\=/d" $drbl_common_root/etc/systemd/system.conf
-  echo "DefaultTimeoutStopSec=10s" >> $drbl_common_root/etc/systemd/system.conf
-  echo "DefaultTimeoutAbortSec=10s" >> $drbl_common_root/etc/systemd/system.conf
+  sed -i -e "/^#\?DefaultTimeoutStartSec\=/d" \
+         -e "/^#\?DefaultTimeoutStopSec\=/d" \
+         -e "/^#\?DefaultTimeoutAbortSec\=/d" \
+         -e "/^#\?DefaultTimeoutSec\=/d" \
+         -e "/^#\?DefaultDeviceTimeoutSec\=/d" "$drbl_common_root/etc/systemd/system.conf"
+  echo "DefaultTimeoutStartSec=10s" >> "$drbl_common_root/etc/systemd/system.conf"
+  echo "DefaultTimeoutStopSec=10s" >> "$drbl_common_root/etc/systemd/system.conf"
+  echo "DefaultTimeoutAbortSec=10s" >> "$drbl_common_root/etc/systemd/system.conf"
+  echo "DefaultTimeoutSec=10s" >> "$drbl_common_root/etc/systemd/system.conf"
+  echo "DefaultDeviceTimeoutSec=10s" >> "$drbl_common_root/etc/systemd/system.conf"
 fi
 
 for iclient in $drblroot/*; do
@@ -2874,23 +2884,37 @@ for iclient in $drblroot/*; do
     mkdir -p "$iclient/etc/systemd/system.conf.d"
     cat << 'EOF' > "$iclient/etc/systemd/system.conf.d/timeout.conf"
 [Manager]
+DefaultTimeoutStartSec=10s
 DefaultTimeoutStopSec=10s
 DefaultTimeoutAbortSec=10s
+DefaultTimeoutSec=10s
+DefaultDeviceTimeoutSec=10s
 EOF
     if [ -e "$iclient/etc/systemd/system.conf" ]; then
-      sed -i -e "/^#\?DefaultTimeoutStopSec\=/d" -e "/^#\?DefaultTimeoutAbortSec\=/d" "$iclient/etc/systemd/system.conf"
+      sed -i -e "/^#\?DefaultTimeoutStartSec\=/d" \
+             -e "/^#\?DefaultTimeoutStopSec\=/d" \
+             -e "/^#\?DefaultTimeoutAbortSec\=/d" \
+             -e "/^#\?DefaultTimeoutSec\=/d" \
+             -e "/^#\?DefaultDeviceTimeoutSec\=/d" "$iclient/etc/systemd/system.conf"
+      echo "DefaultTimeoutStartSec=10s" >> "$iclient/etc/systemd/system.conf"
       echo "DefaultTimeoutStopSec=10s" >> "$iclient/etc/systemd/system.conf"
       echo "DefaultTimeoutAbortSec=10s" >> "$iclient/etc/systemd/system.conf"
+      echo "DefaultTimeoutSec=10s" >> "$iclient/etc/systemd/system.conf"
+      echo "DefaultDeviceTimeoutSec=10s" >> "$iclient/etc/systemd/system.conf"
     fi
   fi
 done
 
-# Update client fstab to use canonical mail spool directory if /var/spool/mail is a symlink (e.g. Debian/Ubuntu)
-if [ -L /var/spool/mail ]; then
-  for ifstab in $drblroot/*/etc/fstab; do
-    [ -f "$ifstab" ] && perl -pi -e 's|(:/var/spool/mail\s+)/var/spool/mail(\s+)|$1/var/mail$2|g; s|(:)/var/spool/mail(\s+)|$1/var/mail$2|g' "$ifstab"
-  done
-fi
+# Update client fstab to use canonical mail spool directory and add network mount timeout options
+for ifstab in $drblroot/*/etc/fstab; do
+  if [ -f "$ifstab" ]; then
+    perl -pi -e 's/\bhard\b/soft/g' "$ifstab"
+    perl -pi -e 's|(\s+nfs\s+)|${1}_netdev,x-systemd.mount-timeout=10s,|g unless /x-systemd\.mount-timeout/' "$ifstab"
+    if [ -L /var/spool/mail ]; then
+      perl -pi -e 's|(:/var/spool/mail\s+)/var/spool/mail(\s+)|$1/var/mail$2|g; s|(:)/var/spool/mail(\s+)|$1/var/mail$2|g' "$ifstab"
+    fi
+  fi
+done
 
 # Get the gdm or kdm config filename
 # get_gdm_kdm_conf_filename will also process lightdm/mdm. For Ubuntu 14.04, /etc/lightdm/lightdm.conf does not exist, and get_gdm_kdm_conf_filename will unzip the one "/usr/share/doc/lightdm/lightdm.conf.gz" and put it in /etc/lightdm/
