@@ -414,7 +414,7 @@ create_chpasswd_env() {
   #     instead of "echo "root:$new_passwd" | /usr/sbin/chpasswd"
   #     Then by running drbl-client-root-passwd we can see which lib*.so* is missing.
   # //NOTE// /lib* includes /lib and /lib64
-  PAM_need_files="/lib*/security/ /usr/lib*/libcrack*.so* /usr/lib*/cracklib_dict.* /lib*/libnss_files*.so* /lib/*/libnss_files*.so* /usr/lib/*/libnss_files*.so* /lib*/libnsl*.so* /lib/*/libnss_nis*.so* /usr/lib/*/libnss_nis*.so*  /usr/lib/pwdutils/*.so* /lib*/libcrypt*.so* /usr/lib*/libcrypto*.so* /lib/xcrypt/libxcrypt*.so* /lib/*/security/*pam*.so* /lib/security/*pam*.so* /lib/*/libnsl*.so*  /lib/*/tls/i686/sse2/cmov/libnsl*.so* /lib/*/tls/cmov/libnsl*.so* /usr/lib/*/tls/i686/sse2/cmov/libnsl*.so* /usr/lib/*/tls/cmov/libnsl*.so* /lib/tls/*/libnsl*.so* /lib/tls/sse2/cmov/libnsl*.so* /lib/tls/cmov/libnsl*.so* /lib/*/libdbus*.so* /lib/*/tls/libdbus*.so*  /usr/lib/*/i686/libnsl*.so* /usr/lib*/libdbus*.so* /usr/lib/cmov/libdbus*.so* /lib/*/libcap*.so* /lib/libcap*.so* /usr/lib/libcap*.so* /lib/libck-connector*.so* /lib/*/libck-connector*.so* /usr/lib/libck-connector*.so* /lib/*/librt*.so* /usr/lib/*/librt*.so* /lib/*/libcgmanager*.so* /lib/*/libnih*.so* /lib/*/*pam*.so* /lib/*/libpthread*.so*"
+  PAM_need_files="/usr/lib*/security/ /usr/lib/*/security/ /usr/lib/security/ /lib*/security/ /lib/*/security/ /lib/security/ /usr/lib*/libcrack*.so* /usr/lib/*/libcrack*.so* /lib*/libcrack*.so* /lib/*/libcrack*.so* /usr/lib*/cracklib_dict.* /var/cache/cracklib/cracklib_dict.* /usr/share/cracklib/cracklib_dict.* /usr/share/cracklib/pw_dict.* /usr/lib*/libpwquality*.so* /usr/lib/*/libpwquality*.so* /lib*/libpwquality*.so* /lib/*/libpwquality*.so* /lib*/libnss_files*.so* /lib/*/libnss_files*.so* /usr/lib*/libnss_files*.so* /usr/lib/*/libnss_files*.so* /lib*/libnsl*.so* /lib/*/libnsl*.so* /usr/lib*/libnsl*.so* /usr/lib/*/libnsl*.so* /lib*/libnss_nis*.so* /lib/*/libnss_nis*.so* /usr/lib*/libnss_nis*.so* /usr/lib/*/libnss_nis*.so* /usr/lib/pwdutils/*.so* /usr/lib*/pwdutils/*.so* /lib*/libcrypt*.so* /lib/*/libcrypt*.so* /usr/lib*/libcrypt*.so* /usr/lib/*/libcrypt*.so* /lib*/libcrypto*.so* /lib/*/libcrypto*.so* /usr/lib*/libcrypto*.so* /usr/lib/*/libcrypto*.so* /lib/xcrypt/libxcrypt*.so* /lib/*/xcrypt/libxcrypt*.so* /usr/lib/xcrypt/libxcrypt*.so* /usr/lib/*/xcrypt/libxcrypt*.so* /usr/lib*/security/*pam*.so* /usr/lib/*/security/*pam*.so* /usr/lib/security/*pam*.so* /lib/*/security/*pam*.so* /lib/security/*pam*.so* /lib/*/libnsl*.so* /lib/*/tls/i686/sse2/cmov/libnsl*.so* /lib/*/tls/cmov/libnsl*.so* /usr/lib/*/tls/i686/sse2/cmov/libnsl*.so* /usr/lib/*/tls/cmov/libnsl*.so* /lib/tls/*/libnsl*.so* /lib/tls/sse2/cmov/libnsl*.so* /lib/tls/cmov/libnsl*.so* /lib*/libdbus*.so* /lib/*/libdbus*.so* /lib/*/tls/libdbus*.so* /usr/lib/*/i686/libnsl*.so* /usr/lib*/libdbus*.so* /usr/lib/*/libdbus*.so* /usr/lib/cmov/libdbus*.so* /lib*/libcap*.so* /lib/*/libcap*.so* /lib/libcap*.so* /usr/lib/libcap*.so* /usr/lib*/libcap*.so* /usr/lib/*/libcap*.so* /lib*/libck-connector*.so* /lib/*/libck-connector*.so* /usr/lib*/libck-connector*.so* /usr/lib/*/libck-connector*.so* /lib*/librt*.so* /lib/*/librt*.so* /usr/lib*/librt*.so* /usr/lib/*/librt*.so* /lib*/libcgmanager*.so* /lib/*/libcgmanager*.so* /usr/lib*/libcgmanager*.so* /usr/lib/*/libcgmanager*.so* /lib*/libnih*.so* /lib/*/libnih*.so* /usr/lib*/libnih*.so* /usr/lib/*/libnih*.so* /usr/lib*/*pam*.so* /usr/lib/*/*pam*.so* /lib*/*pam*.so* /lib/*/libpthread*.so* /usr/lib*/libpthread*.so* /usr/lib/*/libpthread*.so*"
   chpasswd_lib_need="$(LC_ALL=C ldd /usr/sbin/chpasswd | sed -e "s/.*=> //g" -e "s/(0x.*)//g" | awk '{print $1}')"
   echo_lib_need="$(LC_ALL=C ldd /bin/echo | sed -e "s/.*=> //g" -e "s/(0x.*)//g" | awk '{print $1}')"
   export DESTDIR="$newroot"
@@ -434,8 +434,41 @@ create_chpasswd_env() {
   for ipam in $PAM_need_files; do
     [ -n "$(ls $ipam 2>/dev/null)" ] && cp --parents -r $ipam $newroot
   done
+
+  # Copy dependant libraries for PAM modules
+  local isec x
+  for isec in $(find $newroot/lib*/security $newroot/usr/lib*/security $newroot/usr/lib/*/security -type f -name "*.so*" 2>/dev/null); do
+    for x in $(LC_ALL=C ldd $isec 2>/dev/null | sed -e '
+        /\//!d;
+        /linux-gate/d;
+        /=>/ {s/.*=>[[:blank:]]*\([^[:blank:]]*\).*/\1/};
+        s/[[:blank:]]*\([^[:blank:]]*\) (.*)/\1/' 2>/dev/null); do
+      [ "$x" = "linux-vdso.so.1" ] && continue
+      [ "$x" = "linux-gate.so.1" ] && continue
+      copy_exec_drbl $x "$(LC_ALL=C dirname $x)"
+    done
+  done
+
+  # Fallback symlinks for /usr/lib/security or /lib/security if only arch-specific dir exists
+  local libdir arch_sec arch_name
+  for libdir in usr/lib lib; do
+    if [ ! -d "$newroot/$libdir/security" ]; then
+      for arch_sec in "$newroot/$libdir"/*/security; do
+        if [ -d "$arch_sec" ]; then
+          arch_name="$(basename "$(dirname "$arch_sec")")"
+          ln -fs "$arch_name/security" "$newroot/$libdir/security"
+          break
+        fi
+      done
+    fi
+  done
+
   # we need sh to run the script, borrow it from mkpxeinitrd-net's busybox
-  cp /usr/lib/mkpxeinitrd-net/initrd-skel/bin/sh $newroot/bin
+  if [ -e "/usr/lib/mkpxeinitrd-net/initrd-skel/bin/sh" ]; then
+    cp /usr/lib/mkpxeinitrd-net/initrd-skel/bin/sh $newroot/bin
+  else
+    copy_exec_drbl /bin/sh /bin
+  fi
 } # end of create_chpasswd_env
 
 #
@@ -471,7 +504,7 @@ clean_passwd_env() {
 #    [ -f $newroot/$f2rm ] && rm -f $newroot/$f2rm
 #  done
 #  [ -f "$newroot/bin/sh" ] && rm -f $newroot/bin/sh
-  for d2rm in bin lib usr; do
+  for d2rm in bin lib lib64 usr; do
     if [ -d "$newroot/$d2rm" ]; then
       [ -n "$verbose" ] && echo "Cleaning the unnecessary directory $newroot/$d2rm ..."
       rm -rf $newroot/$d2rm
@@ -482,7 +515,7 @@ clean_passwd_env() {
 clean_chpasswd_env() {
   local newroot="$1"
   [ -z "$newroot" ] && exit 1
-  for d2rm in bin lib usr; do
+  for d2rm in bin lib lib64 usr; do
     if [ -d "$newroot/$d2rm" ]; then
       [ -n "$verbose" ] && echo "Cleaning the unnecessary directory $newroot/$d2rm ..."
       rm -rf $newroot/$d2rm

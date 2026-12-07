@@ -526,5 +526,36 @@ test_client_fstab_nfs_timeout_and_netdev(){
   rm -f "$mock_fstab"
 }
 
+test_create_chpasswd_env(){
+  echo "Testing create_chpasswd_env for client root password change"
+  local mock_client="/tmp/mock_client_chpasswd"
+  rm -rf "$mock_client"
+  mkdir -p "$mock_client/etc" "$mock_client/dev"
+  for f in passwd shadow group; do
+    [ -f "/etc/$f" ] && cp -a "/etc/$f" "$mock_client/etc/$f"
+  done
+  cp -a /etc/pam.d "$mock_client/etc/"
+
+  export DRBL_SCRIPT_PATH="/usr/share/drbl"
+  source scripts/sbin/drbl-conf-functions
+  source scripts/sbin/drbl-functions
+
+  create_chpasswd_env "$mock_client"
+
+  # Verify PAM directories and modules were copied to usr/lib
+  [ -d "$mock_client/usr/lib" ] || fail "usr/lib not created in chroot"
+
+  cat <<-PWD_END > "$mock_client/pwd_tmp.sh"
+echo "root:ValidPassword123!" | /usr/sbin/chpasswd
+PWD_END
+  chmod u+x "$mock_client/pwd_tmp.sh"
+  chroot "$mock_client" /pwd_tmp.sh || fail "chpasswd failed in chroot environment"
+
+  clean_chpasswd_env "$mock_client"
+  [ ! -d "$mock_client/usr" ] || fail "clean_chpasswd_env failed to remove usr directory"
+
+  rm -rf "$mock_client"
+}
+
 . shunit2
 
