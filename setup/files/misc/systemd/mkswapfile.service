@@ -6,9 +6,11 @@ After=network.target
 [Service]
 Environment=TERM=linux
 ExecStart=/etc/init.d/mkswapfile start
+ExecStop=/etc/init.d/mkswapfile stop
 ExecReload=/bin/kill -HUP $MAINPID
 KillMode=process
 Restart=on-failure
+RemainAfterExit=yes
 
 [Install]
 WantedBy=multi-user.target

@@ -557,5 +557,15 @@ PWD_END
   rm -rf "$mock_client"
 }
 
+test_ocsd_run_mkswapfile_conflict(){
+  echo "Testing ocsd-run.service mkswapfile conflict and mkswapfile service definition"
+  for srv in setup/files/Ubuntu/*/systemd/system/ocsd-run.service; do
+    grep -q "^Conflicts=mkswapfile\.service" "$srv" || fail "$srv missing Conflicts=mkswapfile.service"
+    grep -q "systemctl stop mkswapfile\.service" "$srv" || fail "$srv missing ExecStartPre stop mkswapfile.service"
+  done
+  grep -q "^ExecStop=/etc/init.d/mkswapfile stop" setup/files/misc/systemd/mkswapfile.service || fail "mkswapfile.service missing ExecStop"
+  grep -q "^RemainAfterExit=yes" setup/files/misc/systemd/mkswapfile.service || fail "mkswapfile.service missing RemainAfterExit=yes"
+}
+
 . shunit2
 
