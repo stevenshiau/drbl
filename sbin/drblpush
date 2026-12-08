@@ -2821,12 +2821,13 @@ for isrv in $isrv_list ; do
   fi
 done
 
-# Clean snap mount units, snapd services, and wait-online services to prevent failed snap mounts and boot hangs on DRBL clients
+# Clean snap mount units, snapd services, and wait-online services to prevent failed snap mounts and boot hangs on DRBL clients.
+# Mask systemd-remount-fs.service to prevent remount failure on diskless NFS clients.
 if is_systemd_init; then
   find "$drbl_common_root/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" -o -name "*wait-online*" \) -delete 2>/dev/null
   rm -rf "$drbl_common_root/etc/systemd/system/snapd.mounts.target.wants" "$drbl_common_root/etc/systemd/system/snapd.mounts-pre.target.wants"
   mkdir -p "$drbl_common_root/etc/systemd/system"
-  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service; do
+  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service systemd-remount-fs.service; do
     ln -sf /dev/null "$drbl_common_root/etc/systemd/system/$umask"
   done
   for iclient_sysd in $drblroot/*/etc/systemd; do
@@ -2834,7 +2835,7 @@ if is_systemd_init; then
       find "$iclient_sysd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" -o -name "*wait-online*" \) -delete 2>/dev/null
       rm -rf "$iclient_sysd/system/snapd.mounts.target.wants" "$iclient_sysd/system/snapd.mounts-pre.target.wants"
       mkdir -p "$iclient_sysd/system"
-      for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service; do
+      for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service systemd-remount-fs.service; do
         ln -sf /dev/null "$iclient_sysd/system/$umask"
       done
     fi

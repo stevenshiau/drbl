@@ -360,6 +360,7 @@ test_ubuntu_snap_units_cleanup_and_masking(){
   touch "$mock_dir/etc/systemd/system/rsnapshot.service"
   touch "$mock_dir/etc/systemd/system/systemd-networkd-wait-online.service"
   touch "$mock_dir/etc/systemd/system/NetworkManager-wait-online.service"
+  touch "$mock_dir/etc/systemd/system/systemd-remount-fs.service"
 
   ln -sf /etc/systemd/system/snap-bare-5.mount "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-bare-5.mount"
   ln -sf /etc/systemd/system/snap-core24-2124.mount "$mock_dir/etc/systemd/system/multi-user.target.wants/snap-core24-2124.mount"
@@ -373,7 +374,7 @@ test_ubuntu_snap_units_cleanup_and_masking(){
   find "$mock_dir/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" -o -name "*wait-online*" \) -delete 2>/dev/null
   rm -rf "$mock_dir/etc/systemd/system/snapd.mounts.target.wants" "$mock_dir/etc/systemd/system/snapd.mounts-pre.target.wants"
   mkdir -p "$mock_dir/etc/systemd/system"
-  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service; do
+  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service systemd-remount-fs.service; do
     ln -sf /dev/null "$mock_dir/etc/systemd/system/$umask"
   done
 
@@ -399,6 +400,7 @@ test_ubuntu_snap_units_cleanup_and_masking(){
   [ "$(readlink "$mock_dir/etc/systemd/system/snapd.seeded.service")" = "/dev/null" ] || fail "snapd.seeded.service is not masked to /dev/null"
   [ "$(readlink "$mock_dir/etc/systemd/system/systemd-networkd-wait-online.service")" = "/dev/null" ] || fail "systemd-networkd-wait-online.service is not masked"
   [ "$(readlink "$mock_dir/etc/systemd/system/NetworkManager-wait-online.service")" = "/dev/null" ] || fail "NetworkManager-wait-online.service is not masked"
+  [ "$(readlink "$mock_dir/etc/systemd/system/systemd-remount-fs.service")" = "/dev/null" ] || fail "systemd-remount-fs.service is not masked"
 
   rm -rf "$mock_dir"
 }
@@ -624,6 +626,16 @@ test_drblsrv_extra_module_packages(){
   echo "$drblsrv_offline_extra_opt" | grep -v -q -- "linux-image-7.0.0-44-generic" || fail "linux-image incorrectly included in extra opt"
 
   rm -rf "$mock_archives"
+}
+
+test_systemd_remount_fs_masked(){
+  echo "Testing systemd-remount-fs.service masking for DRBL diskless clients"
+  grep -q "systemd-remount-fs.service" sbin/drblpush || fail "systemd-remount-fs.service missing in drblpush masking loop"
+  grep -q "systemd-remount-fs.service" scripts/sbin/drbl-gen-client-files || fail "systemd-remount-fs.service missing in drbl-gen-client-files masking loop"
+  grep -q "systemd-remount-fs.service" setup/files/misc/init.drbl || fail "systemd-remount-fs.service masking missing in init.drbl"
+  if [ -f "/root/mkpxeinitrd-net/initrd/linuxrc-or-init" ]; then
+    grep -q -- "-e /proc/sys/kernel/real-root-dev" /root/mkpxeinitrd-net/initrd/linuxrc-or-init || fail "linuxrc-or-init missing real-root-dev existence check"
+  fi
 }
 
 . shunit2

@@ -363,6 +363,12 @@ rm -f /etc/mtab /etc/mtab~ /etc/mtab~~ /etc/nologin
 #done < /proc/mounts
 ln -fs /proc/mounts /etc/mtab
 
+# Mask systemd-remount-fs.service to prevent failure on diskless NFS client
+if [ -d /etc/systemd ]; then
+  mkdir -p /etc/systemd/system
+  ln -sf /dev/null /etc/systemd/system/systemd-remount-fs.service
+fi
+
 # umount the useless /initrd/proc and /initrd if they exist.
 for i in /initrd/proc /initrd; do
   if [ -n "$(awk -F " " '{print $2}' /etc/mtab | grep -E "^$i\>")" ]; then

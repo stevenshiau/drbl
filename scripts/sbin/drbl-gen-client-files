@@ -381,12 +381,13 @@ NIC_END
   done
 fi
 
-# Clean snap mount units, snapd services, and wait-online services to prevent failed snap mounts and boot hangs on diskless clients
+# Clean snap mount units, snapd services, and wait-online services to prevent failed snap mounts and boot hangs on diskless clients.
+# Mask systemd-remount-fs.service to prevent remount failure on diskless NFS clients.
 if [ -d "$drblroot/$ip/etc/systemd" ]; then
   find "$drblroot/$ip/etc/systemd/" \( -name "snap-*" -o -name "snap.*" -o -name "snapd*" -o -name "*wait-online*" \) -delete 2>/dev/null
   rm -rf "$drblroot/$ip/etc/systemd/system/snapd.mounts.target.wants" "$drblroot/$ip/etc/systemd/system/snapd.mounts-pre.target.wants"
   mkdir -p "$drblroot/$ip/etc/systemd/system"
-  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service; do
+  for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service systemd-remount-fs.service; do
     ln -sf /dev/null "$drblroot/$ip/etc/systemd/system/$umask"
   done
   # Configure systemd timeouts to speed up client reboot and shutdown
