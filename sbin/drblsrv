@@ -3824,19 +3824,14 @@ case "$use_kernel_from" in
       # Ref: https://lists.ubuntu.com/archives/kernel-team/2012-May/020448.html
       # Older Ubuntu linux (12.04-17.10) use linux-image-extra
       # Newer Ubuntu linux (>=18.04) use linux-modules and linux-modules-extra
-      # Newer Ubuntu linux (>=24.04) might also use linux-main-modules-v4l2loopback, linux-main-modules-zfs, etc.
-      kernel_mod_extra_prefix_list="linux-modules linux-modules-extra linux-image-extra linux-main-modules-v4l2loopback linux-main-modules-zfs"
-      discovered_mod_pkgs="$(apt-cache pkgnames 2>/dev/null | grep -E ".*(modules|image-extra).*-$drbl_kernel_ver$" | sed -e "s/-$drbl_kernel_ver$//" )"
-      if [ -n "$discovered_mod_pkgs" ]; then
-        kernel_mod_extra_prefix_list="$(echo "$kernel_mod_extra_prefix_list $discovered_mod_pkgs" | tr ' ' '\n' | sort -u)"
-      fi
+      kernel_mod_extra_prefix_list="linux-modules linux-modules-extra linux-image-extra"
       for ik in $kernel_mod_extra_prefix_list; do
-        if [ -n "$(apt-cache pkgnames ${ik}-$drbl_kernel_ver 2>/dev/null)" -o -n "$(apt-cache search ${ik}-$drbl_kernel_ver 2>/dev/null)" ]; then
+        if [ -n "$(apt-cache search ${ik}-$drbl_kernel_ver)" ]; then
           apt-get $inst_opt --reinstall --download-only install ${ik}-$drbl_kernel_ver
         fi
       done
 
-      # Collect all kernel module deb packages for $drbl_kernel_ver in the cache directory
+      # Detect and collect all downloaded kernel module deb packages for $drbl_kernel_ver in the cache directory
       # (e.g. linux-modules-*, linux-modules-extra-*, linux-image-extra-*, linux-main-modules-*, etc.)
       extra_mod_pkgs="$(unalias ls 2>/dev/null; ls /var/cache/apt/archives/*modules*-${drbl_kernel_ver}_*.deb /var/cache/apt/archives/linux-image-extra-${drbl_kernel_ver}_*.deb 2>/dev/null | awk -F"/" '{print $NF}' | cut -d'_' -f1 | sort -u)"
       for ipkg in $extra_mod_pkgs; do

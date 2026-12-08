@@ -594,8 +594,7 @@ EOF
 test_drblsrv_extra_module_packages(){
   echo "Testing drblsrv extra module packages collection"
   grep -q 'if \[ "\$DISTRIB_ID" = "Ubuntu" -o "\$DISTRIB_ID" = "LinuxMint" \]; then' sbin/drblsrv || fail "Ubuntu DISTRIB_ID guard missing in sbin/drblsrv"
-  grep -q "linux-main-modules-v4l2loopback" sbin/drblsrv || fail "linux-main-modules-v4l2loopback missing in sbin/drblsrv"
-  grep -q "linux-main-modules-zfs" sbin/drblsrv || fail "linux-main-modules-zfs missing in sbin/drblsrv"
+  grep -q 'kernel_mod_extra_prefix_list="linux-modules linux-modules-extra linux-image-extra"' sbin/drblsrv || fail "kernel_mod_extra_prefix_list missing in sbin/drblsrv"
   grep -q '\*modules\*-\${drbl_kernel_ver}_\*\.deb' sbin/drblsrv || fail "modules deb glob missing in sbin/drblsrv"
 
   # Test collection logic with mock deb files
