@@ -5,6 +5,12 @@ http://drbl.org
 http://drbl.sourceforge.net
 http://drbl.nchc.org.tw
 
+drbl (5.12.14-drbl1) unstable; urgency=medium
+
+  * Avoid repeated downloads of out-of-tree kernel modules in drblsrv.
+
+ -- Steven Shiau <steven@clonezilla.org>  Tue, 08 Dec 2026 20:13:07 +0800
+
 drbl (5.12.13-drbl1) unstable; urgency=medium
 
   * Collect all Ubuntu kernel module packages for drblsrv-offline.
