@@ -307,6 +307,16 @@ do_nfs_mount $nfsserver:/usr /usr $RO_NFS_EXTRA_OPT $NFS_OPT_TO_ADD
 NFS_OPT_TO_ADD_FLAG=$((NFS_OPT_TO_ADD_FLAG + $?))
 echo "done!"
 
+# In merged-usr systems (e.g. Debian >= 13, Ubuntu >= 20.04), /lib is linked to usr/lib.
+# Mounting /usr from server shadows /tftpboot/node_root/usr/lib/modules.
+# Mount client's kernel modules from /tftpboot/node_root/usr/lib/modules so clients can access them.
+if [ -L /lib -a -d /usr/lib/modules ]; then
+  echo -n "Mounting NFS dir /usr/lib/modules... "
+  do_nfs_mount $nfsserver:/tftpboot/node_root/usr/lib/modules /usr/lib/modules $RO_NFS_EXTRA_OPT $NFS_OPT_TO_ADD
+  NFS_OPT_TO_ADD_FLAG=$((NFS_OPT_TO_ADD_FLAG + $?))
+  echo "done!"
+fi
+
 # We have to modify the fstab for DRBL SSI mode (drbl-ssi-client-prepare).
 # Perl (used in drbl-ssi-client-prepare) is only available after
 # /usr is mounted.

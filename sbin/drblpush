@@ -2913,6 +2913,9 @@ for ifstab in $drblroot/*/etc/fstab; do
     if [ -L /var/spool/mail ]; then
       perl -pi -e 's|(:/var/spool/mail\s+)/var/spool/mail(\s+)|$1/var/mail$2|g; s|(:)/var/spool/mail(\s+)|$1/var/mail$2|g' "$ifstab"
     fi
+    if [ -d "$drbl_common_root/usr/lib/modules" -a -L "$drbl_common_root/lib" ] && ! grep -q -E "\s+/usr/lib/modules\s+nfs" "$ifstab"; then
+      perl -pi -e "s|(^.*:/usr\s+/usr\s+nfs\s+.*$)|$1\n$nfsserver:$drbl_common_root/usr/lib/modules /usr/lib/modules nfs $FSTAB_NFS_RO_OPT|g" "$ifstab"
+    fi
   fi
 done
 

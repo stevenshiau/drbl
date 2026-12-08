@@ -239,6 +239,14 @@ tmpfs                   /tmp            tmpfs   nosuid,nodev 0 0
 #/dev/fd0                /mnt/floppy     auto    noauto,owner,kudzu 0 0
 #/dev/sr0          	/mnt/cdrom      iso9660 iocharset=cp950,noauto,owner,kudzu,ro 0 0
 FSTAB
+# For merged-usr systems, /lib is linked to usr/lib, so /lib/modules is /usr/lib/modules.
+# Mounting /usr from server shadows $drbl_common_root/usr/lib/modules.
+# Mount client's kernel modules from $drbl_common_root/usr/lib/modules so clients can access them.
+if [ -d "$drbl_common_root/usr/lib/modules" -a -L "$drbl_common_root/lib" ]; then
+  cat <<-FSTAB >> $drblroot/$ip/etc/fstab
+$nfsserver:$drbl_common_root/usr/lib/modules /usr/lib/modules nfs $FSTAB_NFS_RO_OPT
+FSTAB
+fi
 # Only when dir /opt/ exists, drbl-nfs-export will export it, then client should mount it, too.
 if [ -d /opt/ ]; then
   cat <<-FSTAB >> $drblroot/$ip/etc/fstab

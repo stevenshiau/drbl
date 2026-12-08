@@ -567,5 +567,29 @@ test_ocsd_run_mkswapfile_conflict(){
   grep -q "^RemainAfterExit=yes" setup/files/misc/systemd/mkswapfile.service || fail "mkswapfile.service missing RemainAfterExit=yes"
 }
 
+test_client_kernel_modules_nfs_mount(){
+  echo "Testing client kernel modules NFS mount from node_root (merged-usr)"
+  grep -q -- "--download-only" sbin/drblsrv || fail "sbin/drblsrv should keep --download-only to preserve server isolation"
+  grep -q "do_nfs_mount \$nfsserver:/tftpboot/node_root/usr/lib/modules /usr/lib/modules" setup/files/misc/init.drbl || fail "init.drbl missing /usr/lib/modules NFS mount"
+  grep -q "\$nfsserver:\$drbl_common_root/usr/lib/modules /usr/lib/modules" scripts/sbin/drbl-gen-client-files || fail "drbl-gen-client-files missing /usr/lib/modules in fstab"
+  grep -q "\$nfsserver:\$drbl_common_root/usr/lib/modules /usr/lib/modules" sbin/drblpush || fail "drblpush missing /usr/lib/modules fstab update"
+
+  # Test fstab migration logic in drblpush
+  local mock_fstab="/tmp/mock_fstab_modules"
+  cat <<-EOF > "$mock_fstab"
+192.168.1.1:/tftpboot/node_root / nfs nolock,defaults 0 0
+192.168.1.1:/usr /usr nfs ro,defaults 0 0
+192.168.1.1:/home /home nfs rw,defaults 0 0
+EOF
+  local nfsserver="192.168.1.1"
+  local drbl_common_root="/tftpboot/node_root"
+  local FSTAB_NFS_RO_OPT="ro,defaults 0 0"
+  if ! grep -q -E "\s+/usr/lib/modules\s+nfs" "$mock_fstab"; then
+    perl -pi -e "s|(^.*:/usr\s+/usr\s+nfs\s+.*$)|$1\n$nfsserver:$drbl_common_root/usr/lib/modules /usr/lib/modules nfs $FSTAB_NFS_RO_OPT|g" "$mock_fstab"
+  fi
+  grep -q "192.168.1.1:/tftpboot/node_root/usr/lib/modules /usr/lib/modules nfs" "$mock_fstab" || fail "Failed to insert /usr/lib/modules into mock fstab"
+  rm -f "$mock_fstab"
+}
+
 . shunit2
 
