@@ -591,5 +591,41 @@ EOF
   rm -f "$mock_fstab"
 }
 
+test_drblsrv_extra_module_packages(){
+  echo "Testing drblsrv extra module packages collection"
+  grep -q 'if \[ "\$DISTRIB_ID" = "Ubuntu" -o "\$DISTRIB_ID" = "LinuxMint" \]; then' sbin/drblsrv || fail "Ubuntu DISTRIB_ID guard missing in sbin/drblsrv"
+  grep -q "linux-main-modules-v4l2loopback" sbin/drblsrv || fail "linux-main-modules-v4l2loopback missing in sbin/drblsrv"
+  grep -q "linux-main-modules-zfs" sbin/drblsrv || fail "linux-main-modules-zfs missing in sbin/drblsrv"
+  grep -q '\*modules\*-\${drbl_kernel_ver}_\*\.deb' sbin/drblsrv || fail "modules deb glob missing in sbin/drblsrv"
+
+  # Test collection logic with mock deb files
+  local mock_archives="/tmp/mock_archives_test"
+  rm -rf "$mock_archives"
+  mkdir -p "$mock_archives"
+  local drbl_kernel_ver="7.0.0-44-generic"
+  touch "$mock_archives/linux-image-7.0.0-44-generic_7.0.0-44.44_amd64.deb"
+  touch "$mock_archives/linux-modules-7.0.0-44-generic_7.0.0-44.44_amd64.deb"
+  touch "$mock_archives/linux-main-modules-v4l2loopback-7.0.0-44-generic_7.0.0-44.44_amd64.deb"
+  touch "$mock_archives/linux-main-modules-zfs-7.0.0-44-generic_7.0.0-44.44_amd64.deb"
+
+  local drblsrv_offline_extra_opt=""
+  local extra_mod_pkgs="$(unalias ls 2>/dev/null; ls $mock_archives/*modules*-${drbl_kernel_ver}_*.deb $mock_archives/linux-image-extra-${drbl_kernel_ver}_*.deb 2>/dev/null | awk -F"/" '{print $NF}' | cut -d'_' -f1 | sort -u)"
+  for ipkg in $extra_mod_pkgs; do
+    latest_deb="$(unalias ls 2>/dev/null; ls $mock_archives/${ipkg}_*.deb 2>/dev/null | LC_ALL=C sort -r -V | uniq | head -n 1)"
+    if [ -n "$latest_deb" ]; then
+      if ! echo "$drblsrv_offline_extra_opt" | grep -qw -- "$latest_deb"; then
+        drblsrv_offline_extra_opt="$drblsrv_offline_extra_opt -e $latest_deb"
+      fi
+    fi
+  done
+
+  echo "$drblsrv_offline_extra_opt" | grep -q -- "linux-main-modules-v4l2loopback-7.0.0-44-generic" || fail "linux-main-modules-v4l2loopback missing in extra opt"
+  echo "$drblsrv_offline_extra_opt" | grep -q -- "linux-main-modules-zfs-7.0.0-44-generic" || fail "linux-main-modules-zfs missing in extra opt"
+  echo "$drblsrv_offline_extra_opt" | grep -q -- "linux-modules-7.0.0-44-generic" || fail "linux-modules missing in extra opt"
+  echo "$drblsrv_offline_extra_opt" | grep -v -q -- "linux-image-7.0.0-44-generic" || fail "linux-image incorrectly included in extra opt"
+
+  rm -rf "$mock_archives"
+}
+
 . shunit2
 
