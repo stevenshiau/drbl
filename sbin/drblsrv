@@ -163,6 +163,12 @@ run_drblsrv_offline() {
 	    # and $latest_drbl_kernel_in_rep=linux-image-2.6.18-5-486
 	    # Sol: use pkg-ver-latest to parse the latest one, since it's the same version no, just minor changes. It shouldn't cause any problem.
             client_kernel_pkg="$(unalias ls 2>/dev/null; ls $client_kernel_tmp_dir/${latest_drbl_kernel_in_rep}_*.deb 2>/dev/null | pkg-ver-latest)"
+            if [ -n "$drbl_kernel_ver" -a -n "$(unalias ls 2>/dev/null; ls $client_kernel_tmp_dir/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null)" ]; then
+              latest_deb="$(unalias ls 2>/dev/null; ls $client_kernel_tmp_dir/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null | pkg-ver-latest)"
+              if [ -n "$latest_deb" ] && ! echo "$drblsrv_offline_extra_opt" | grep -qw -- "$latest_deb"; then
+                drblsrv_offline_extra_opt="$drblsrv_offline_extra_opt -e $latest_deb"
+              fi
+            fi
             ;;
           SUSE)
 	    # ${latest_drbl_kernel_in_rep} is global variable when downloading kernel from apt/yum repository
@@ -3706,6 +3712,22 @@ for ikmg in linux-image kernel-image; do
      break
   fi
 done
+
+drbl_kernel_ver="$(echo $latest_drbl_kernel_in_rep | sed -e s/$kernel_img_name-//g)"
+debian_kernel_binary_pkg=""
+if [ -n "$drbl_kernel_ver" ]; then
+  # For Debian (>= Forky/Sid), the kernel binary is in a separated package linux-binary-<version>-<arch>
+  if [ -n "$(apt-cache pkgnames linux-binary 2>/dev/null | grep -Fx "linux-binary-${drbl_kernel_ver}")" ] || \
+     [ -n "$(apt-cache pkgnames "linux-binary-${drbl_kernel_ver}" 2>/dev/null | grep -Fx "linux-binary-${drbl_kernel_ver}")" ] || \
+     [ -n "$(unalias ls 2>/dev/null; ls /var/cache/apt/archives/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null)" ]; then
+    debian_kernel_binary_pkg="linux-binary-${drbl_kernel_ver}"
+  fi
+fi
+if [ -n "$debian_kernel_binary_pkg" ]; then
+  drbl_client_kernel_pkgs="$latest_drbl_kernel_in_rep $debian_kernel_binary_pkg"
+else
+  drbl_client_kernel_pkgs="$latest_drbl_kernel_in_rep"
+fi
 echo "$msg_latest_kernel_in_ayo $latest_drbl_kernel_in_rep"
 
 # Get the selected kernel arch (i686/i386/i486)
@@ -3761,7 +3783,7 @@ if [ -n "$running_kernel_in_server" ]; then
   fi
   case "$chosen_client_kernel_from" in
     2)
-      echo "Clients will use the kernel $latest_drbl_kernel_in_rep from apt repository."
+      echo "Clients will use the kernel $drbl_client_kernel_pkgs from apt repository."
       use_kernel_from="apt-repository"
       ;;
     *)
@@ -3771,7 +3793,7 @@ if [ -n "$running_kernel_in_server" ]; then
   esac
 else
   # Use the kernel in the repository
-  echo "Use the kernel $latest_drbl_kernel_in_rep from apt repository!"
+  echo "Use the kernel $drbl_client_kernel_pkgs from apt repository!"
   use_kernel_from="apt-repository"
 fi
 
@@ -3783,7 +3805,9 @@ case "$use_kernel_from" in
 
     # get the version and release of kernel, strip the kernel[#-] or kernel-smp[#-]
     # $drbl_kernel_ver will be like "2.6.8-2-386", "2.6.8-2-686", or "2.6.8-2-686-smp"
-    drbl_kernel_ver="$(echo $latest_drbl_kernel_in_rep | sed -e s/$kernel_img_name-//g)"
+    if [ -z "$drbl_kernel_ver" ]; then
+      drbl_kernel_ver="$(echo $latest_drbl_kernel_in_rep | sed -e s/$kernel_img_name-//g)"
+    fi
     if [ -z "$drbl_kernel_ver" ]; then
       [ "$BOOTUP" = "color" ] && $SETCOLOR_FAILURE
       echo "Linux kernel $kernel_img_name not available!"
@@ -3794,12 +3818,12 @@ case "$use_kernel_from" in
     fi
 
     # download it
-    apt-get $inst_opt --reinstall --download-only install $latest_drbl_kernel_in_rep
+    apt-get $inst_opt --reinstall --download-only install $drbl_client_kernel_pkgs
     rc_get_kernel=$?
     if [ $rc_get_kernel -gt 0 ]; then
       [ "$BOOTUP" = "color" ] && $SETCOLOR_FAILURE
-      echo "Failed to download $latest_drbl_kernel_in_rep."
-      echo "Maybe you should check /etc/apt/sources.list or remove the unnecessary kernel block in /var/lib/dpkg/status so that "apt-cache pkgnames $kernel_img_name" can get the downloadable kernel! Then try to run this program again."
+      echo "Failed to download $drbl_client_kernel_pkgs."
+      echo "Maybe you should check /etc/apt/sources.list or remove the unnecessary kernel block in /var/lib/dpkg/status so that \"apt-cache pkgnames $kernel_img_name\" can get the downloadable kernel! Then try to run this program again."
       [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
       echo "$msg_program_stop"
       exit 1
@@ -3842,6 +3866,16 @@ case "$use_kernel_from" in
           fi
         fi
       done
+    else
+      # For Debian (e.g. Sid, Forky), linux-binary is separated from linux-image
+      if [ -n "$debian_kernel_binary_pkg" ] || [ -n "$(unalias ls 2>/dev/null; ls /var/cache/apt/archives/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null)" ]; then
+        latest_drbl_binary_deb="$(unalias ls 2>/dev/null; ls /var/cache/apt/archives/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null | pkg-ver-latest)"
+        if [ -n "$latest_drbl_binary_deb" ]; then
+          if ! echo "$drblsrv_offline_extra_opt" | grep -qw -- "$latest_drbl_binary_deb"; then
+            drblsrv_offline_extra_opt="$drblsrv_offline_extra_opt -e $latest_drbl_binary_deb"
+          fi
+        fi
+      fi
     fi
 
     # The "_" is important, since the file names in the cache dir are like

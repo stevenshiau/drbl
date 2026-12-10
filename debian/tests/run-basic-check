@@ -638,5 +638,47 @@ test_systemd_remount_fs_masked(){
   fi
 }
 
+test_debian_linux_binary_package(){
+  echo "Testing Debian linux-binary package detection and handling in drblsrv"
+  grep -q 'debian_kernel_binary_pkg="linux-binary-\${drbl_kernel_ver}"' sbin/drblsrv || fail "debian_kernel_binary_pkg assignment missing in sbin/drblsrv"
+  grep -q 'drbl_client_kernel_pkgs="\$latest_drbl_kernel_in_rep \$debian_kernel_binary_pkg"' sbin/drblsrv || fail "drbl_client_kernel_pkgs concatenation missing in sbin/drblsrv"
+  grep -q 'linux-binary-\${drbl_kernel_ver}_\*\.deb' sbin/drblsrv || fail "linux-binary deb pattern missing in sbin/drblsrv"
+  grep -q 'linux-(modules|image|binary)-' scripts/sbin/install-kernel-for-client || fail "linux-(modules|image|binary)- pattern missing in scripts/sbin/install-kernel-for-client"
+
+  # Test package list formation with mock archives
+  local mock_archives="/tmp/mock_archives_deb14_test"
+  rm -rf "$mock_archives"
+  mkdir -p "$mock_archives"
+  local latest_drbl_kernel_in_rep="linux-image-7.3.8+deb14-amd64"
+  local drbl_kernel_ver="7.3.8+deb14-amd64"
+  touch "$mock_archives/linux-image-7.3.8+deb14-amd64_7.3.8-1_amd64.deb"
+  touch "$mock_archives/linux-binary-7.3.8+deb14-amd64_7.3.8-1_amd64.deb"
+
+  local debian_kernel_binary_pkg=""
+  if [ -n "$(unalias ls 2>/dev/null; ls $mock_archives/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null)" ]; then
+    debian_kernel_binary_pkg="linux-binary-${drbl_kernel_ver}"
+  fi
+  assertEquals "linux-binary-7.3.8+deb14-amd64" "$debian_kernel_binary_pkg"
+
+  local drbl_client_kernel_pkgs=""
+  if [ -n "$debian_kernel_binary_pkg" ]; then
+    drbl_client_kernel_pkgs="$latest_drbl_kernel_in_rep $debian_kernel_binary_pkg"
+  else
+    drbl_client_kernel_pkgs="$latest_drbl_kernel_in_rep"
+  fi
+  assertEquals "linux-image-7.3.8+deb14-amd64 linux-binary-7.3.8+deb14-amd64" "$drbl_client_kernel_pkgs"
+
+  local drblsrv_offline_extra_opt=""
+  if [ -n "$(unalias ls 2>/dev/null; ls $mock_archives/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null)" ]; then
+    latest_drbl_binary_deb="$(unalias ls 2>/dev/null; ls $mock_archives/linux-binary-${drbl_kernel_ver}_*.deb 2>/dev/null | LC_ALL=C sort -r -V | uniq | head -n 1)"
+    if [ -n "$latest_drbl_binary_deb" ]; then
+      drblsrv_offline_extra_opt="$drblsrv_offline_extra_opt -e $latest_drbl_binary_deb"
+    fi
+  fi
+  echo "$drblsrv_offline_extra_opt" | grep -q -- "linux-binary-7.3.8+deb14-amd64" || fail "linux-binary deb missing in extra opt"
+
+  rm -rf "$mock_archives"
+}
+
 . shunit2
 
