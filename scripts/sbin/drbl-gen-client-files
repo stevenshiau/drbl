@@ -136,9 +136,9 @@ fi
 nfs_ver_opt="nfsvers=3"
 # If need, you can add "rsize=65536,wsize=65536"
 # FSTAB_NFS_ROOT_OPT is for nfs root only. It's actually ro, while due to the service /etc/init.d/checkroot.sh will parse it and judge if it's read-only or not. we have to make it "like" rw, but actually it's ro.
-FSTAB_NFS_ROOT_OPT="rw,soft,_netdev,x-systemd.mount-timeout=10s,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
-FSTAB_NFS_RO_OPT="ro,soft,_netdev,x-systemd.mount-timeout=10s,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
-FSTAB_NFS_RW_OPT="rw,soft,intr,_netdev,x-systemd.mount-timeout=10s,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
+FSTAB_NFS_ROOT_OPT="rw,soft,_netdev,x-systemd.mount-timeout=10s,x-systemd.lazy-unmount=yes,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
+FSTAB_NFS_RO_OPT="ro,soft,_netdev,x-systemd.mount-timeout=10s,x-systemd.lazy-unmount=yes,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
+FSTAB_NFS_RW_OPT="rw,soft,intr,_netdev,x-systemd.mount-timeout=10s,x-systemd.lazy-unmount=yes,$nfs_ver_opt,$nfs_protocol,$nfs_client_extra_opt,defaults        0 0"
 
 #
 case "$keep_client_files" in
@@ -390,6 +390,17 @@ if [ -d "$drblroot/$ip/etc/systemd" ]; then
   for umask in snapd.service snapd.socket snapd.seeded.service systemd-networkd-wait-online.service NetworkManager-wait-online.service systemd-remount-fs.service; do
     ln -sf /dev/null "$drblroot/$ip/etc/systemd/system/$umask"
   done
+  # Override usr-lib-modules.mount to prevent unmount failure on shutdown/reboot
+  mkdir -p "$drblroot/$ip/etc/systemd/system/usr-lib-modules.mount.d"
+  cat << 'EOF' > "$drblroot/$ip/etc/systemd/system/usr-lib-modules.mount.d/override.conf"
+[Unit]
+Description=Client kernel modules NFS mount
+DefaultDependencies=no
+After=remote-fs-pre.target
+
+[Mount]
+LazyUnmount=yes
+EOF
   # Configure systemd timeouts to speed up client reboot and shutdown
   mkdir -p "$drblroot/$ip/etc/systemd/system.conf.d"
   cat << 'EOF' > "$drblroot/$ip/etc/systemd/system.conf.d/timeout.conf"

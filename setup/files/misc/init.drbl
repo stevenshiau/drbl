@@ -369,6 +369,20 @@ if [ -d /etc/systemd ]; then
   ln -sf /dev/null /etc/systemd/system/systemd-remount-fs.service
 fi
 
+# Override usr-lib-modules.mount to prevent failure on diskless NFS client when rebooting/powering off
+if [ -d /etc/systemd ]; then
+  mkdir -p /etc/systemd/system/usr-lib-modules.mount.d
+  cat << 'EOF' > /etc/systemd/system/usr-lib-modules.mount.d/override.conf
+[Unit]
+Description=Client kernel modules NFS mount
+DefaultDependencies=no
+After=remote-fs-pre.target
+
+[Mount]
+LazyUnmount=yes
+EOF
+fi
+
 # umount the useless /initrd/proc and /initrd if they exist.
 for i in /initrd/proc /initrd; do
   if [ -n "$(awk -F " " '{print $2}' /etc/mtab | grep -E "^$i\>")" ]; then

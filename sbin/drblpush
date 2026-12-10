@@ -2096,6 +2096,9 @@ close(GLOBAL_EOF);
 system("chmod 600 drbl_deploy.conf");
 system("mkdir -p $drbl_syscfg; cp -f drbl_deploy.conf $drbl_syscfg/");
 
+my $fstab_group1 = q($1);
+my $FSTAB_NFS_RO_OPT = "ro,soft,_netdev,x-systemd.mount-timeout=10s,x-systemd.lazy-unmount=yes,defaults 0 0";
+
   print DISKLESS_OUT <<EOF;
 #!/bin/bash $sh_debug
 # **********************************************************************
@@ -2891,8 +2894,31 @@ if [ -e "$drbl_common_root/etc/systemd/system.conf" ]; then
   echo "DefaultDeviceTimeoutSec=10s" >> "$drbl_common_root/etc/systemd/system.conf"
 fi
 
+if is_systemd_init; then
+  mkdir -p "$drbl_common_root/etc/systemd/system/usr-lib-modules.mount.d"
+  cat << 'EOF' > "$drbl_common_root/etc/systemd/system/usr-lib-modules.mount.d/override.conf"
+[Unit]
+Description=Client kernel modules NFS mount
+DefaultDependencies=no
+After=remote-fs-pre.target
+
+[Mount]
+LazyUnmount=yes
+EOF
+fi
+
 for iclient in $drblroot/*; do
   if [ -d "$iclient/etc/systemd" ]; then
+    mkdir -p "$iclient/etc/systemd/system/usr-lib-modules.mount.d"
+    cat << 'EOF' > "$iclient/etc/systemd/system/usr-lib-modules.mount.d/override.conf"
+[Unit]
+Description=Client kernel modules NFS mount
+DefaultDependencies=no
+After=remote-fs-pre.target
+
+[Mount]
+LazyUnmount=yes
+EOF
     mkdir -p "$iclient/etc/systemd/system.conf.d"
     cat << 'EOF' > "$iclient/etc/systemd/system.conf.d/timeout.conf"
 [Manager]
@@ -2921,12 +2947,12 @@ done
 for ifstab in $drblroot/*/etc/fstab; do
   if [ -f "$ifstab" ]; then
     perl -pi -e 's/\bhard\b/soft/g' "$ifstab"
-    perl -pi -e 's|(\s+nfs\s+)|${1}_netdev,x-systemd.mount-timeout=10s,|g unless /x-systemd\.mount-timeout/' "$ifstab"
+    perl -pi -e 's|(\s+nfs\s+)|${1}_netdev,x-systemd.mount-timeout=10s,x-systemd.lazy-unmount=yes,|g unless /x-systemd\.mount-timeout/' "$ifstab"
     if [ -L /var/spool/mail ]; then
       perl -pi -e 's|(:/var/spool/mail\s+)/var/spool/mail(\s+)|$1/var/mail$2|g; s|(:)/var/spool/mail(\s+)|$1/var/mail$2|g' "$ifstab"
     fi
     if [ -d "$drbl_common_root/usr/lib/modules" -a -L "$drbl_common_root/lib" ] && ! grep -q -E "\s+/usr/lib/modules\s+nfs" "$ifstab"; then
-      perl -pi -e "s|(^.*:/usr\s+/usr\s+nfs\s+.*$)|$1\n$nfsserver:$drbl_common_root/usr/lib/modules /usr/lib/modules nfs $FSTAB_NFS_RO_OPT|g" "$ifstab"
+      perl -pi -e 's|(^.*:/usr\s+/usr\s+nfs\s+.*$)|'$fstab_group1'\n$nfsserver:$drbl_common_root/usr/lib/modules /usr/lib/modules nfs $FSTAB_NFS_RO_OPT|g' "$ifstab"
     fi
   fi
 done

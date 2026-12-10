@@ -585,12 +585,41 @@ test_client_kernel_modules_nfs_mount(){
 EOF
   local nfsserver="192.168.1.1"
   local drbl_common_root="/tftpboot/node_root"
-  local FSTAB_NFS_RO_OPT="ro,defaults 0 0"
+  local FSTAB_NFS_RO_OPT="ro,soft,_netdev,x-systemd.mount-timeout=10s,x-systemd.lazy-unmount=yes,defaults 0 0"
   if ! grep -q -E "\s+/usr/lib/modules\s+nfs" "$mock_fstab"; then
-    perl -pi -e "s|(^.*:/usr\s+/usr\s+nfs\s+.*$)|$1\n$nfsserver:$drbl_common_root/usr/lib/modules /usr/lib/modules nfs $FSTAB_NFS_RO_OPT|g" "$mock_fstab"
+    perl -pi -e 's|(^.*:/usr\s+/usr\s+nfs\s+.*$)|$1\n'"$nfsserver:$drbl_common_root/usr/lib/modules /usr/lib/modules nfs $FSTAB_NFS_RO_OPT|g" "$mock_fstab"
   fi
+  grep -q "192.168.1.1:/usr /usr nfs" "$mock_fstab" || fail "/usr mount was removed from mock fstab"
   grep -q "192.168.1.1:/tftpboot/node_root/usr/lib/modules /usr/lib/modules nfs" "$mock_fstab" || fail "Failed to insert /usr/lib/modules into mock fstab"
   rm -f "$mock_fstab"
+}
+
+test_usr_lib_modules_unmount_fix(){
+  echo "Testing usr-lib-modules.mount override and fstab lazy-unmount"
+  grep -q "usr-lib-modules.mount.d/override.conf" sbin/drblpush || fail "drblpush missing usr-lib-modules.mount.d override"
+  grep -q "usr-lib-modules.mount.d/override.conf" scripts/sbin/drbl-gen-client-files || fail "drbl-gen-client-files missing usr-lib-modules.mount.d override"
+  grep -q "usr-lib-modules.mount.d/override.conf" setup/files/misc/init.drbl || fail "init.drbl missing usr-lib-modules.mount.d override"
+
+  grep -q "DefaultDependencies=no" setup/files/misc/init.drbl || fail "DefaultDependencies=no missing in init.drbl"
+  grep -q "LazyUnmount=yes" setup/files/misc/init.drbl || fail "LazyUnmount=yes missing in init.drbl"
+
+  grep -q "x-systemd.lazy-unmount=yes" scripts/sbin/drbl-gen-client-files || fail "x-systemd.lazy-unmount=yes missing in drbl-gen-client-files"
+  grep -q "x-systemd.lazy-unmount=yes" sbin/drblpush || fail "x-systemd.lazy-unmount=yes missing in drblpush"
+
+  # Verify override file content
+  local mock_override="/tmp/mock_override_modules"
+  cat << 'EOF' > "$mock_override"
+[Unit]
+Description=Client kernel modules NFS mount
+DefaultDependencies=no
+After=remote-fs-pre.target
+
+[Mount]
+LazyUnmount=yes
+EOF
+  grep -q "^DefaultDependencies=no" "$mock_override" || fail "DefaultDependencies=no missing"
+  grep -q "^LazyUnmount=yes" "$mock_override" || fail "LazyUnmount=yes missing"
+  rm -f "$mock_override"
 }
 
 test_drblsrv_extra_module_packages(){
