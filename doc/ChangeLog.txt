@@ -5,6 +5,18 @@ http://drbl.org
 http://drbl.sourceforge.net
 http://drbl.nchc.org.tw
 
+drbl (5.12.17-drbl1) unstable; urgency=medium
+
+  * Fix errors during drblsrv and drblpush on Ubuntu resolute.
+
+ -- Steven Shiau <steven@clonezilla.org>  Thu, 10 Dec 2026 10:37:54 +0800
+
+drbl (5.12.16-drbl1) unstable; urgency=medium
+
+  * Support separated linux-image and linux-binary packages in drblsrv.
+
+ -- Steven Shiau <steven@clonezilla.org>  Thu, 10 Dec 2026 09:14:23 +0800
+
 drbl (5.12.15-drbl1) unstable; urgency=medium
 
   * Mask systemd-remount-fs.service to prevent failure on DRBL clients.
