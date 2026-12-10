@@ -1,3 +1,9 @@
+drbl (5.12.18-drbl1) unstable; urgency=medium
+
+  * Fix usr-lib-modules unmount failure on client reboot.
+
+ -- Steven Shiau <steven@clonezilla.org>  Thu, 10 Dec 2026 13:45:34 +0800
+
 drbl (5.12.17-drbl1) unstable; urgency=medium
 
   * Fix errors during drblsrv and drblpush on Ubuntu resolute.
