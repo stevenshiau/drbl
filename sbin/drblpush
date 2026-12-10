@@ -2453,6 +2453,16 @@ echo -n "."
 # copy /sbin, /bin to node_root
 # For FC17, since /sbin is linked to /usr/sbin, we have to create /sbin, /bin first
 mkdir -p $drbl_common_root/usr/{sbin,bin}
+for id in lib lib64 bin sbin; do
+  mkdir -p $drbl_common_root/usr/$id
+  if [ -L "/$id" ]; then
+    if [ ! -L "$drbl_common_root/$id" ]; then
+      (cd $drbl_common_root; ln -fs usr/$id $id)
+    fi
+  else
+    mkdir -p $drbl_common_root/$id
+  fi
+done
 
 # Note!!! For rsync, do NOT to append "/" in the /sbin, .i.e. NO /sbin/
 rsync -a $RSYNC_OPT_EXTRA /usr/sbin/* $drbl_common_root/usr/sbin/
@@ -2474,10 +2484,10 @@ rsync -a $RSYNC_OPT_EXTRA /usr/bin/* $drbl_common_root/usr/bin/
 # But maybe it is better to cp gawk -> awk ?
 must_prog_for_init_drbl="cut gawk"
 for imust in $must_prog_for_init_drbl; do
-  [ -e "$drbl_common_root/bin/$imust" ] && rm -f $drbl_common_root/bin/$imust
+  rm -f "$drbl_common_root/bin/$imust"
   if [ -e "/usr/bin/$imust" ]; then
      #echo "Copying $imust from /usr/bin/ to $drbl_common_root/bin/..."
-     cp -af --dereference /usr/bin/$imust $drbl_common_root/bin/
+     cp -af --dereference --remove-destination /usr/bin/$imust $drbl_common_root/bin/
   else
      [ "$BOOTUP" = "color" ] && $SETCOLOR_FAILURE
      echo "FATAL error!!! $imust is not found in /usr/bin!!! Client will NOT be able to boot or run correctly!!!"
@@ -2496,6 +2506,7 @@ done
 #
 export DESTDIR="$drbl_common_root"
 [ -e "$(LC_ALL=C command -v gawk)" ] && copy_exec_drbl "$(LC_ALL=C command -v gawk)" /usr/bin/
+[ -e "$(LC_ALL=C command -v cut)" ] && copy_exec_drbl "$(LC_ALL=C command -v cut)" /usr/bin/
 
 echo -n "."
 # Creat a file $drbl_common_root/usr/sbin/fsck.nfs to let rc.sysinit use
@@ -3106,7 +3117,7 @@ for i in $client_services; do
         echo "to target: '$_systemctl_target'";
         for ti in $_systemctl_target; do
           mkdir -p "$drbl_common_root/etc/systemd/system/$ti.wants"
-          ln -s -v "$unit_path" "$drbl_common_root/etc/systemd/system/$ti.wants/$i.service"
+          ln -sf -v "$unit_path" "$drbl_common_root/etc/systemd/system/$ti.wants/$i.service"
         done
       else
         echo "Skip ...";

@@ -36,5 +36,5 @@ Usage() {
 if ! LC_ALL=C ip link show dev $ethx >/dev/null 2>&1; then
    exit 1
 fi
-LC_ALL=C ip addr show dev $ethx | awk '/inet / {print $2}' | cut -d/ -f1
+LC_ALL=C ip addr show dev $ethx | awk '/inet / {print $2}' | cut -d/ -f1 | head -n 1
 exit 0

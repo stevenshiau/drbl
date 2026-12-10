@@ -31,10 +31,13 @@ drbl_startup_service() {
   [ -z "$act" ] && echo "No act in function drbl_startup_service!" && exit 1
   # Traditional service can be started or restart by "/etc/init.d/$srv (start|restart)
   # Upstart service (from 0.6.3 in Ubuntu 9.04), we should use: restart $srv
-  if is_systemd_init && [ -e "/lib/systemd/system/$srv.service" ]; then
-    _real_service_name="$(basename $(readlink -f  /lib/systemd/system/$srv.service) ".service")"
+  local _unit_path=""
+  [ -e "/lib/systemd/system/$srv.service" ] && _unit_path="/lib/systemd/system/$srv.service"
+  [ -z "$_unit_path" -a -e "/usr/lib/systemd/system/$srv.service" ] && _unit_path="/usr/lib/systemd/system/$srv.service"
+  if is_systemd_init && [ -n "$_unit_path" ]; then
+    _real_service_name="$(basename $(readlink -f "$_unit_path") ".service")"
     if [ "$_real_service_name" = "null" ]; then
-      echo "Service $srv.service is masked. Skiping $act it."
+      echo "Service $srv.service is masked. Skipping $act it."
     else
       echo "Now $act $_real_service_name service by systemd command..."
       systemctl $act $_real_service_name.service
@@ -124,7 +127,8 @@ for iser in $drbl_server_service_chklist; do
    # 3 types of service path, /etc/init.d/ (sysv-init), /etc/init/ (upstart), and /lib/systemd/system/ (systemd)
    if [ -e "/etc/init.d/${iser}" -o \
         -e "/etc/init/${iser}.conf" -o \
-	-e "/lib/systemd/system/${iser}.service" ]; then
+	-e "/lib/systemd/system/${iser}.service" -o \
+	-e "/usr/lib/systemd/system/${iser}.service" ]; then
         # For Ubuntu 15.04, nfs-common provides both rpc-statd.service for systemd and statd for sysvinit: 
 	# /etc/init/statd.conf
 	# /lib/systemd/system/rpc-statd.service
@@ -259,9 +263,12 @@ case "$switch" in
       [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
       for serv in $drbl_service; do 
         # Check if systemd service first.
-        if is_systemd_init && [ -e "/lib/systemd/system/${serv}.service" ]; then
+        local _unit_path=""
+        [ -e "/lib/systemd/system/${serv}.service" ] && _unit_path="/lib/systemd/system/${serv}.service"
+        [ -z "$_unit_path" -a -e "/usr/lib/systemd/system/${serv}.service" ] && _unit_path="/usr/lib/systemd/system/${serv}.service"
+        if is_systemd_init && [ -n "$_unit_path" ]; then
           # For systemd, systemctl can't en/disable if service name be a alias name, ex: nfslock, due to 'nfslock' -> 'nfs-lock'
-          _real_unit_file=$(readlink -f /lib/systemd/system/${serv}.service)
+          _real_unit_file=$(readlink -f "$_unit_path")
           _real_service_name=$(basename "$_real_unit_file" ".service")
 	  if [ "$_real_service_name" = "null" ]; then
 	    continue
@@ -316,9 +323,12 @@ case "$switch" in
           # SuSE
 	  echo "Force to delete $serv service by SysV command (insserv)..."
           insserv -f -r $serv &>/dev/null
-        elif is_systemd_init && [ -e "/lib/systemd/system/${serv}.service" ]; then
+        elif is_systemd_init && [ -e "/lib/systemd/system/${serv}.service" -o -e "/usr/lib/systemd/system/${serv}.service" ]; then
            # For systemd, systemctl can't en/disable if service name be a alias name, ex: nfslock, due to 'nfslock' -> 'nfs-lock'
-           _real_unit_file=$(readlink -f /lib/systemd/system/${serv}.service)
+           local _unit_path=""
+           [ -e "/lib/systemd/system/${serv}.service" ] && _unit_path="/lib/systemd/system/${serv}.service"
+           [ -z "$_unit_path" -a -e "/usr/lib/systemd/system/${serv}.service" ] && _unit_path="/usr/lib/systemd/system/${serv}.service"
+           _real_unit_file=$(readlink -f "$_unit_path")
            _real_service_name=$(basename "$_real_unit_file" ".service")
 	   if [ "$_real_service_name" = "null" ]; then
 	     continue

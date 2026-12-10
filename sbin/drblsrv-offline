@@ -428,8 +428,8 @@ case "$client_krn_mode" in
       elif [ -n "$(file $client_kernel_pkg | grep -i "Debian binary package")" ]; then
 	client_kernel_ver="$(dpkg --contents $client_kernel_pkg | awk -F" " '{print $NF}' | grep -E "./boot/vmlinuz-" | sed -e "s|\./boot/vmlinuz-||g")"
         if [ -z "$client_kernel_ver" ]; then
-          # For deb linux-modules-*, there is no vmlinuz-* file, try another method, i.e. from dpkg-deb -f:
-          client_kernel_ver="$(dpkg-deb -f $client_kernel_pkg Package | sed 's/^linux-modules-//')"
+          # For deb linux-modules-*, linux-image-*, or linux-binary-*, there is no vmlinuz-* file, try another method, i.e. from dpkg-deb -f:
+          client_kernel_ver="$(dpkg-deb -f $client_kernel_pkg Package | sed -r -e 's/^linux-(modules|image|binary)-//')"
         fi
       fi
       drbl-gen-pxe-nbi -l $lang -k $client_kernel_ver

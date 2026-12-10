@@ -680,5 +680,66 @@ test_debian_linux_binary_package(){
   rm -rf "$mock_archives"
 }
 
+test_drbl_get_ipadd_single_ip(){
+  echo "Testing drbl-get-ipadd returns single IP when interface has multiple IPs"
+  grep -q 'head -n 1' scripts/bin/drbl-get-ipadd || fail "head -n 1 missing in scripts/bin/drbl-get-ipadd"
+
+  # Create a mock ip command returning multiple inet lines for ens33
+  local mock_bin_dir="/tmp/mock_ip_bin_$$"
+  mkdir -p "$mock_bin_dir"
+  cat <<'EOF' > "$mock_bin_dir/ip"
+#!/bin/sh
+if [ "$1" = "link" ]; then
+  exit 0
+fi
+if [ "$1" = "addr" ]; then
+  echo "    inet 192.168.120.186/24 brd 192.168.120.255 scope global dynamic ens33"
+  echo "    inet 192.168.120.2/24 scope global secondary ens33"
+  exit 0
+fi
+EOF
+  chmod +x "$mock_bin_dir/ip"
+
+  local ip_out
+  ip_out="$(PATH="$mock_bin_dir:$PATH" bash scripts/bin/drbl-get-ipadd ens33)"
+  assertEquals "192.168.120.186" "$ip_out"
+  local line_count
+  line_count="$(echo "$ip_out" | wc -l)"
+  assertEquals "1" "$line_count"
+
+  rm -rf "$mock_bin_dir"
+}
+
+test_drblpush_dangling_symlink_cut(){
+  echo "Testing drblpush handling of dangling symlink for /bin/cut and /usr/lib/systemd/system support"
+  grep -q 'rm -f "\$drbl_common_root/bin/\$imust"' sbin/drblpush || fail "unconditional rm -f missing in sbin/drblpush"
+  grep -q -- '--remove-destination' sbin/drblpush || fail "--remove-destination missing in sbin/drblpush"
+  grep -q '\$drbl_common_root/\$id' sbin/drblsrv || fail "\$drbl_common_root/\$id missing in sbin/drblsrv"
+  grep -q 'linux-(modules|image|binary)-' sbin/drblsrv-offline || fail "linux-(modules|image|binary)- pattern missing in sbin/drblsrv-offline"
+  grep -q '/usr/lib/systemd/system' sbin/drbl-all-service || fail "/usr/lib/systemd/system missing in sbin/drbl-all-service"
+
+  # Simulate dangling symlink handling in common_root
+  local mock_root="/tmp/mock_common_root_$$"
+  mkdir -p "$mock_root/usr/bin"
+  (cd "$mock_root" && ln -fs usr/bin bin)
+  # Create dangling symlink in usr/bin/cut pointing to non-existent cargo path
+  ln -fs "../lib/cargo/bin/coreutils/cut" "$mock_root/usr/bin/cut"
+
+  # Replicate the logic from sbin/drblpush
+  local must_prog_for_init_drbl="cut"
+  for imust in $must_prog_for_init_drbl; do
+    rm -f "$mock_root/bin/$imust"
+    if [ -e "/usr/bin/$imust" ]; then
+      cp -af --dereference --remove-destination "/usr/bin/$imust" "$mock_root/bin/"
+    fi
+  done
+
+  [ -f "$mock_root/bin/cut" ] || fail "cut was not copied to $mock_root/bin/cut"
+  [ ! -L "$mock_root/usr/bin/cut" ] || fail "dangling symlink usr/bin/cut was not replaced"
+  [ -x "$mock_root/bin/cut" ] || fail "cut binary is not executable"
+
+  rm -rf "$mock_root"
+}
+
 . shunit2
 

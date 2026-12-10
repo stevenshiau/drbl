@@ -127,7 +127,7 @@ run_drblsrv_offline() {
       rm -f $drbl_common_root/$id
       (cd $drbl_common_root; ln -fs usr/$id $id)
     else
-      mkdir -p drbl_common_root/$id
+      mkdir -p $drbl_common_root/$id
     fi
   done
   (cd $drbl_common_root; ln -fs tmp/boot boot)
