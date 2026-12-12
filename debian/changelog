@@ -1,3 +1,10 @@
+drbl (5.12.19-drbl1) unstable; urgency=medium
+
+  * Add security warning messages to bash language files.
+  * zh_TW.UTF-8: update NTFS dirty volumn dirty flag.
+
+ -- Steven Shiau <steven@clonezilla.org>  Sat, 12 Dec 2026 18:30:18 +0800
+
 drbl (5.12.18-drbl1) unstable; urgency=medium
 
   * Fix usr-lib-modules unmount failure on client reboot.
