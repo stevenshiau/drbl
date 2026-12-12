@@ -978,7 +978,7 @@ msg_restoring_encrypted_img_not_supported_in_clonezilla_se='再生龍伺服器�
 msg_mount_webdav_server='使用WebDAV伺服器的目錄'
 msg_url_of_davfs_server='WebDAV伺服器的網址(URL)。例如: http://192.168.1.254/webdav, http://10.1.2.3:8080/share, 或者 https://mywebdavsever.domainname.org'
 # Tag on 2015/03/09
-msg_ocs_param_irvd='還原後略去移除NTFS volume dirty flag'
+msg_ocs_param_irvd='還原後略去移除NTFS磁區標記為髒'
 # Tag on 2015/03/29
 msg_img_repository_not_writable='印象檔儲藏庫的目錄是唯讀，無法寫入'
 # Tag on 2015/04/18
@@ -1138,7 +1138,7 @@ msg_ocs_param_z10p='使用zxc壓縮(解壓縮極為快速且印象檔小，適�
 msg_ocs_param_z11p='使用kanzi壓縮(高壓縮率且輸出入吞吐快速，適用多核心/CPU機器)'
 # Tag on 2020/08/09
 # Tag on 2020/09/10
-msg_ocs_onthefly_param_rvd='複製檔案系統前，移除來源NTFS檔案系統的卷髒標記'
+msg_ocs_onthefly_param_rvd='複製檔案系統前，移除來源NTFS的磁區標記為髒'
 # Tag on 2020/10/02
 msg_ocs_onthefly_param_t='用戶端電腦略去復原MBR (Master Boot Record)'
 msg_ocs_onthefly_param_t1='用戶端電腦使用syslinux提供的bootloader(僅適用於Windows)'
@@ -1314,8 +1314,8 @@ msg_do_you_want_to_disable_source_dev_armour="您是否要關閉來源裝置防�
 # Tag on 2026/11/30
 msg_disabling_source_dev_armour="正在依要求關閉來源裝置防護，亦即來源裝置可被修改..."
 msg_ok_will_enable_source_dev_armour="好的，我們將啟用來源裝置防護（唯讀模式），亦即讓來源裝置保持唯讀。"
-msg_ocs_onthefly_param_irvd="複製後略去移除NTFS volume dirty flag"
-msg_ocs_param_rvd="儲存檔案系統前，移除來源NTFS檔案系統的卷髒標記"
+msg_ocs_onthefly_param_irvd="複製後略去移除NTFS磁區標記為髒"
+msg_ocs_param_rvd="儲存檔案系統前，移除來源NTFS磁區標記為髒"
 
 # Tag on 2026/12/12
 msg_security_warning_suspicious_line="安全警告：在以下檔案發現可疑的非賦值內容："
