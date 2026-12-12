@@ -1317,3 +1317,12 @@ msg_disabling_source_dev_armour="Zakázanie ochrany zdrojového zariadenia podľ
 msg_ok_will_enable_source_dev_armour="Dobre, povolíme ochranu zdrojového zariadenia (režim iba na čítanie), t. j. nastavíme zdrojové zariadenie iba na čítanie."
 msg_ocs_onthefly_param_irvd="Neodstrániť dirty flag z NTFS zväzku po jeho klonovaní"
 msg_ocs_param_rvd="Odstrániť NTFS volume dirty flag v zdrojovom NTFS súborovom systéme pred jeho uložením"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="Security warning: Suspicious non-assignment line in"
+msg_security_warning_dangerous_var_name="Security warning: Dangerous variable name"
+msg_security_warning_unexpected_key="Security warning: Unexpected key"
+msg_security_warning_disallowed_char_double_quoted="Security warning: Disallowed characters in double-quoted value for key"
+msg_security_warning_disallowed_char_single_quoted="Security warning: Disallowed characters in single-quoted value for key"
+msg_security_warning_disallowed_char_unquoted="Security warning: Disallowed characters in unquoted value for key"
+msg_corrupted_or_unsafe_image_metadata="Corrupted or unsafe image metadata found in"

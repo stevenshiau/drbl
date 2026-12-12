@@ -1316,3 +1316,12 @@ msg_disabling_source_dev_armour="Désactivation de la protection du périphériq
 msg_ok_will_enable_source_dev_armour="D'accord, nous allons activer la protection du périphérique source (mode lecture seule), c'est-à-dire rendre le périphérique source en lecture seule."
 msg_ocs_onthefly_param_irvd="Ne retirer pas le drapeau de volume NTFS \"dirty\" après le clonage"
 msg_ocs_param_rvd="Supprimer le drapeau \"dirty\" du volume NTFS source avant de l'enregistrer"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="Avertissement de sécurité : Ligne de non-assignation suspecte dans"
+msg_security_warning_dangerous_var_name="Avertissement de sécurité : Nom de variable dangereux"
+msg_security_warning_unexpected_key="Avertissement de sécurité : Clé inattendue"
+msg_security_warning_disallowed_char_double_quoted="Avertissement de sécurité : Caractères non autorisés dans la valeur entre guillemets doubles pour la clé"
+msg_security_warning_disallowed_char_single_quoted="Avertissement de sécurité : Caractères non autorisés dans la valeur entre guillemets simples pour la clé"
+msg_security_warning_disallowed_char_unquoted="Avertissement de sécurité : Caractères non autorisés dans la valeur non cotée pour la clé"
+msg_corrupted_or_unsafe_image_metadata="Métadonnées d'image corrompues ou non sécurisées trouvées dans"

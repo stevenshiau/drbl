@@ -1316,3 +1316,12 @@ msg_disabling_source_dev_armour="正在依要求關閉來源裝置防護，亦�
 msg_ok_will_enable_source_dev_armour="好的，我們將啟用來源裝置防護（唯讀模式），亦即讓來源裝置保持唯讀。"
 msg_ocs_onthefly_param_irvd="複製後略去移除NTFS volume dirty flag"
 msg_ocs_param_rvd="儲存檔案系統前，移除來源NTFS檔案系統的卷髒標記"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="安全警告：在以下檔案發現可疑的非賦值內容："
+msg_security_warning_dangerous_var_name="安全警告：發現危險的變數名稱："
+msg_security_warning_unexpected_key="安全警告：發現非預期的鍵值名稱："
+msg_security_warning_disallowed_char_double_quoted="安全警告：雙引號值中含有不允許的字元，鍵值為"
+msg_security_warning_disallowed_char_single_quoted="安全警告：單引號值中含有不允許的字元，鍵值為"
+msg_security_warning_disallowed_char_unquoted="安全警告：無引號值中含有不允許的字元，鍵值為"
+msg_corrupted_or_unsafe_image_metadata="發現損壞或不安全的映像檔元資料於："

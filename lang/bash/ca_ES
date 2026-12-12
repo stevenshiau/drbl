@@ -1322,3 +1322,12 @@ msg_disabling_source_dev_armour="Desactivant la protecció del dispositiu d'orig
 msg_ok_will_enable_source_dev_armour="D'acord, activarem la protecció del dispositiu d'origen (mode només lectura), és a dir, farem que el dispositiu d'origen sigui de només lectura."
 msg_ocs_onthefly_param_irvd="No retiri el volum NTFS marcat com a defectuós després que sigui clonat"
 msg_ocs_param_rvd="Elimini l'indicador de volum NTFS brut del sistema d'arxius NTFS origen abans de desar-ho"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="Security warning: Suspicious non-assignment line in"
+msg_security_warning_dangerous_var_name="Security warning: Dangerous variable name"
+msg_security_warning_unexpected_key="Security warning: Unexpected key"
+msg_security_warning_disallowed_char_double_quoted="Security warning: Disallowed characters in double-quoted value for key"
+msg_security_warning_disallowed_char_single_quoted="Security warning: Disallowed characters in single-quoted value for key"
+msg_security_warning_disallowed_char_unquoted="Security warning: Disallowed characters in unquoted value for key"
+msg_corrupted_or_unsafe_image_metadata="Corrupted or unsafe image metadata found in"

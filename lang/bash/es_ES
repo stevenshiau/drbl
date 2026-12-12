@@ -1330,3 +1330,12 @@ msg_disabling_source_dev_armour="Desactivando la protección del dispositivo de 
 msg_ok_will_enable_source_dev_armour="De acuerdo, habilitaremos la protección del dispositivo de origen (modo de solo lectura), es decir, haremos que el dispositivo de origen sea de solo lectura."
 msg_ocs_onthefly_param_irvd="No quite el volumen NTFS marcado como defectuoso después de ser clonado"
 msg_ocs_param_rvd="Elimine el indicador de volumen NTFS sucio en el sistema de archivos NTFS de origen antes de guardarlo"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="Advertencia de seguridad: Línea sospechosa de no asignación en"
+msg_security_warning_dangerous_var_name="Advertencia de seguridad: Nombre de variable peligroso"
+msg_security_warning_unexpected_key="Advertencia de seguridad: Clave inesperada"
+msg_security_warning_disallowed_char_double_quoted="Advertencia de seguridad: Caracteres no permitidos en el valor entre comillas dobles para la clave"
+msg_security_warning_disallowed_char_single_quoted="Advertencia de seguridad: Caracteres no permitidos en el valor entre comillas simples para la clave"
+msg_security_warning_disallowed_char_unquoted="Advertencia de seguridad: Caracteres no permitidos en el valor sin comillas para la clave"
+msg_corrupted_or_unsafe_image_metadata="Se encontraron metadatos de imagen dañados o no seguros en"

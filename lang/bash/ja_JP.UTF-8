@@ -1336,3 +1336,12 @@ msg_disabling_source_dev_armour="要求通りソースデバイスアーマー�
 msg_ok_will_enable_source_dev_armour="了解しました。ソースデバイスアーマー（読み取り専用モード）を有効にします。（つまり、ソースデバイスを読み取り専用にします）"
 msg_ocs_onthefly_param_irvd="NTFS ボリュームのクローン後、NTFS ボリュームのダーティフラグを消さないで下さい"
 msg_ocs_param_rvd="保存前に、コピー元 NTFS ファイルシステム中の NTFS ボリューム dirty フラグを削除"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="セキュリティ警告：不審な非代入行が見つかりました："
+msg_security_warning_dangerous_var_name="セキュリティ警告：危険な変数名です："
+msg_security_warning_unexpected_key="セキュリティ警告：予期しないキーです："
+msg_security_warning_disallowed_char_double_quoted="セキュリティ警告：二重引用符の値に許可されていない文字が含まれています。キー："
+msg_security_warning_disallowed_char_single_quoted="セキュリティ警告：一重引用符の値に許可されていない文字が含まれています。キー："
+msg_security_warning_disallowed_char_unquoted="セキュリティ警告：引用符のない値に許可されていない文字が含まれています。キー："
+msg_corrupted_or_unsafe_image_metadata="破損または安全でないイメージメタデータが見つかりました："

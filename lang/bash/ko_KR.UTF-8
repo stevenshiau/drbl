@@ -1315,3 +1315,12 @@ msg_disabling_source_dev_armour="요청대로 소스 장치 보호를 비활성�
 msg_ok_will_enable_source_dev_armour="확인, 소스 장치 보호(읽기 전용 모드)를 활성화합니다. (즉, 소스 장치를 읽기 전용으로 설정)"
 msg_ocs_onthefly_param_irvd="복제 후, NTFS 볼륨의 더티 플래그 (dirty flag)를 제거하지 마십시오."
 msg_ocs_param_rvd="저장하기 전에 소스 NTFS 파일 시스템에서 NTFS 볼륨 더티 플래그 제거"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="Security warning: Suspicious non-assignment line in"
+msg_security_warning_dangerous_var_name="Security warning: Dangerous variable name"
+msg_security_warning_unexpected_key="Security warning: Unexpected key"
+msg_security_warning_disallowed_char_double_quoted="Security warning: Disallowed characters in double-quoted value for key"
+msg_security_warning_disallowed_char_single_quoted="Security warning: Disallowed characters in single-quoted value for key"
+msg_security_warning_disallowed_char_unquoted="Security warning: Disallowed characters in unquoted value for key"
+msg_corrupted_or_unsafe_image_metadata="Corrupted or unsafe image metadata found in"

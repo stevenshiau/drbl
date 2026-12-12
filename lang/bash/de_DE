@@ -1315,3 +1315,12 @@ msg_disabling_source_dev_armour="Deaktiviere den Quellgeräteschutz wie gewünsc
 msg_ok_will_enable_source_dev_armour="OK, wir aktivieren den Quellgeräteschutz (Schreibschutzmodus), d. h. das Quellgerät bleibt schreibgeschützt."
 msg_ocs_onthefly_param_irvd="Setze Kennzeichen \"NTFS-Laufwerk aktiv\" nach dem Klonen nicht zurück"
 msg_ocs_param_rvd="Kennzeichen \"NTFS-Laufwerk aktiv\" vor dem Sichern im Quell-Dateisystem löschen"
+
+# Tag on 2026/12/12
+msg_security_warning_suspicious_line="Sicherheitswarnung: Verdächtige Nicht-Zuweisungszeile in"
+msg_security_warning_dangerous_var_name="Sicherheitswarnung: Gefährlicher Variablenname"
+msg_security_warning_unexpected_key="Sicherheitswarnung: Unerwarteter Schlüssel"
+msg_security_warning_disallowed_char_double_quoted="Sicherheitswarnung: Nicht erlaubte Zeichen im doppelt gequoteten Wert für Schlüssel"
+msg_security_warning_disallowed_char_single_quoted="Sicherheitswarnung: Nicht erlaubte Zeichen im einfach gequoteten Wert für Schlüssel"
+msg_security_warning_disallowed_char_unquoted="Sicherheitswarnung: Nicht erlaubte Zeichen im ungequoteten Wert für Schlüssel"
+msg_corrupted_or_unsafe_image_metadata="Beschädigte oder unsichere Bild-Metadaten gefunden in"
