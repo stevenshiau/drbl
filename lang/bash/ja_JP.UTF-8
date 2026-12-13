@@ -1345,3 +1345,6 @@ msg_security_warning_disallowed_char_double_quoted="セキュリティ警告：�
 msg_security_warning_disallowed_char_single_quoted="セキュリティ警告：一重引用符の値に許可されていない文字が含まれています。キー："
 msg_security_warning_disallowed_char_unquoted="セキュリティ警告：引用符のない値に許可されていない文字が含まれています。キー："
 msg_corrupted_or_unsafe_image_metadata="破損または安全でないイメージメタデータが見つかりました："
+
+# Tag on 2026/12/13
+msg_this_image_will_be_ignored="このイメージは無視されます。"
