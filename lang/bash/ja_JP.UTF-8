@@ -1348,3 +1348,6 @@ msg_corrupted_or_unsafe_image_metadata="破損または安全でないイメー�
 
 # Tag on 2026/12/13
 msg_this_image_will_be_ignored="このイメージは無視されます。"
+msg_use_linux_kernel_block_dev_name="Linux カーネルブロックデバイス名を使用 (すなわち sd*, nvme*...)"
+msg_use_ocs_alias_block_dev_name="Clonezilla のエイリアスブロックデバイス名を使用 (すなわち ocs-*d*)"
+msg_ocs_param_uoab="Clonezilla のエイリアスブロックデバイス名を使用 (すなわち ocs-*d*)"

@@ -1327,3 +1327,6 @@ msg_corrupted_or_unsafe_image_metadata="Beschädigte oder unsichere Bild-Metadat
 
 # Tag on 2026/12/13
 msg_this_image_will_be_ignored="Dieses Image wird ignoriert."
+msg_use_linux_kernel_block_dev_name="Linux-Kernel-Blockgerätenamen verwenden (d. h. sd*, nvme*...)"
+msg_use_ocs_alias_block_dev_name="Clonezilla-Alias-Blockgerätenamen verwenden (d. h. ocs-*d*)"
+msg_ocs_param_uoab="Clonezilla-Alias-Blockgerätenamen verwenden (d. h. ocs-*d*)"

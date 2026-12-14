@@ -1328,3 +1328,6 @@ msg_corrupted_or_unsafe_image_metadata="發現損壞或不安全的映像檔元�
 
 # Tag on 2026/12/13
 msg_this_image_will_be_ignored="此印象檔將會被忽略。"
+msg_use_linux_kernel_block_dev_name="使用 Linux 核心區塊裝置名稱 (例如：sd*, nvme*...)"
+msg_use_ocs_alias_block_dev_name="使用 Clonezilla 別名區塊裝置名稱 (例如：ocs-*d*)"
+msg_ocs_param_uoab="使用 Clonezilla 別名區塊裝置名稱 (例如：ocs-*d*)"

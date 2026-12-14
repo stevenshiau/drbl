@@ -1328,3 +1328,6 @@ msg_corrupted_or_unsafe_image_metadata="Métadonnées d'image corrompues ou non 
 
 # Tag on 2026/12/13
 msg_this_image_will_be_ignored="Cette image sera ignorée."
+msg_use_linux_kernel_block_dev_name="Utiliser le nom de périphérique bloc du noyau Linux (c'est-à-dire sd*, nvme*...)"
+msg_use_ocs_alias_block_dev_name="Utiliser le nom de périphérique bloc d'alias Clonezilla (c'est-à-dire ocs-*d*)"
+msg_ocs_param_uoab="Utiliser le nom de périphérique bloc d'alias Clonezilla (c'est-à-dire ocs-*d*)"

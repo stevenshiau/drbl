@@ -1334,3 +1334,6 @@ msg_corrupted_or_unsafe_image_metadata="Corrupted or unsafe image metadata found
 
 # Tag on 2026/12/13
 msg_this_image_will_be_ignored="This image will be ignored."
+msg_use_linux_kernel_block_dev_name="Use Linux kernel block device name (i.e., sd*, nvme*...)"
+msg_use_ocs_alias_block_dev_name="Use Clonezilla alias block device name (i.e., ocs-*d*)"
+msg_ocs_param_uoab="Use Clonezilla alias block device name (i.e., ocs-*d*)"
