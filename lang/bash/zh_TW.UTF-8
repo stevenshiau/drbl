@@ -1331,3 +1331,8 @@ msg_this_image_will_be_ignored="此印象檔將會被忽略。"
 msg_use_linux_kernel_block_dev_name="使用 Linux 核心區塊裝置名稱 (例如：sd*, nvme*...)"
 msg_use_ocs_alias_block_dev_name="使用 Clonezilla 別名區塊裝置名稱 (例如：ocs-*d*)"
 msg_ocs_param_uoab="使用 Clonezilla 別名區塊裝置名稱 (例如：ocs-*d*)"
+# Tag on 2026/12/26
+msg_md_virtual_device_cannot_be_cloned_directly="錯誤：MDRAID 虛擬裝置無法直接使用 ocs-onthefly 進行複製"
+msg_md_virtual_device_cannot_be_used_as_target="錯誤：MDRAID 虛擬裝置無法在 ocs-onthefly 中作為目的裝置使用"
+msg_specify_physical_member_disks_instead="請改為指定底層的實體成員磁碟 (例如：-f \"sdf sdg\" -d \"sdh sdi\")。"
+msg_specify_physical_target_disks_instead="請改為指定底層的實體目的磁碟 (例如：-f \"sdf sdg\" -d \"sdh sdi\")。"

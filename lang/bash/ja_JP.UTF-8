@@ -1351,3 +1351,8 @@ msg_this_image_will_be_ignored="このイメージは無視されます。"
 msg_use_linux_kernel_block_dev_name="Linux カーネルブロックデバイス名を使用 (すなわち sd*, nvme*...)"
 msg_use_ocs_alias_block_dev_name="Clonezilla のエイリアスブロックデバイス名を使用 (すなわち ocs-*d*)"
 msg_ocs_param_uoab="Clonezilla のエイリアスブロックデバイス名を使用 (すなわち ocs-*d*)"
+# Tag on 2026/12/26
+msg_md_virtual_device_cannot_be_cloned_directly="エラー: MDRAID 仮想デバイスは ocs-onthefly で直接クローンすることはできません"
+msg_md_virtual_device_cannot_be_used_as_target="エラー: MDRAID 仮想デバイスは ocs-onthefly でターゲットデバイスとして使用することはできません"
+msg_specify_physical_member_disks_instead="代わりに基盤となる物理メンバーディスクを指定してください (例: -f \"sdf sdg\" -d \"sdh sdi\")。"
+msg_specify_physical_target_disks_instead="代わりに基盤となる物理ターゲットディスクを指定してください (例: -f \"sdf sdg\" -d \"sdh sdi\")。"

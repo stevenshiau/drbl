@@ -1326,3 +1326,8 @@ msg_this_image_will_be_ignored="This image will be ignored."
 msg_use_linux_kernel_block_dev_name="Use Linux kernel block device name (i.e., sd*, nvme*...)"
 msg_use_ocs_alias_block_dev_name="Use Clonezilla alias block device name (i.e., ocs-*d*)"
 msg_ocs_param_uoab="Use Clonezilla alias block device name (i.e., ocs-*d*)"
+# Tag on 2026/12/26
+msg_md_virtual_device_cannot_be_cloned_directly="Chyba: Virtuální zařízení MDRAID nelze klonovat přímo pomocí ocs-onthefly"
+msg_md_virtual_device_cannot_be_used_as_target="Chyba: Virtuální zařízení MDRAID nelze použít jako cílové zařízení v ocs-onthefly"
+msg_specify_physical_member_disks_instead="Místo toho zadejte základní fyzické členské disky (např. -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_specify_physical_target_disks_instead="Místo toho zadejte základní fyzické cílové disky (např. -f \"sdf sdg\" -d \"sdh sdi\")."

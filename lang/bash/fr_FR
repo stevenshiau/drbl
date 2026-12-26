@@ -1331,3 +1331,8 @@ msg_this_image_will_be_ignored="Cette image sera ignorée."
 msg_use_linux_kernel_block_dev_name="Utiliser le nom de périphérique bloc du noyau Linux (c'est-à-dire sd*, nvme*...)"
 msg_use_ocs_alias_block_dev_name="Utiliser le nom de périphérique bloc d'alias Clonezilla (c'est-à-dire ocs-*d*)"
 msg_ocs_param_uoab="Utiliser le nom de périphérique bloc d'alias Clonezilla (c'est-à-dire ocs-*d*)"
+# Tag on 2026/12/26
+msg_md_virtual_device_cannot_be_cloned_directly="Erreur : Le périphérique virtuel MDRAID ne peut pas être cloné directement avec ocs-onthefly"
+msg_md_virtual_device_cannot_be_used_as_target="Erreur : Le périphérique virtuel MDRAID ne peut pas être utilisé comme périphérique cible avec ocs-onthefly"
+msg_specify_physical_member_disks_instead="Veuillez spécifier les disques membres physiques sous-jacents à la place (par ex. -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_specify_physical_target_disks_instead="Veuillez spécifier les disques cibles physiques sous-jacents à la place (par ex. -f \"sdf sdg\" -d \"sdh sdi\")."
