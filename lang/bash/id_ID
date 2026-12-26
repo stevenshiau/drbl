@@ -1331,3 +1331,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Kesalahan: Perangkat virtual MD
 msg_md_virtual_device_cannot_be_used_as_target="Kesalahan: Perangkat virtual MDRAID tidak dapat digunakan sebagai perangkat target dengan ocs-onthefly"
 msg_specify_physical_member_disks_instead="Harap tentukan disk anggota fisik yang mendasarinya (misalnya, -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Harap tentukan disk target fisik yang mendasarinya (misalnya, -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="Input standar bukan terminal atau telah mencapai EOF. Tidak dapat meminta konfirmasi."

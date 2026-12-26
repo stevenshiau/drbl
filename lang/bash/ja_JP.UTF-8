@@ -1356,3 +1356,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="エラー: MDRAID 仮想デバ�
 msg_md_virtual_device_cannot_be_used_as_target="エラー: MDRAID 仮想デバイスは ocs-onthefly でターゲットデバイスとして使用することはできません"
 msg_specify_physical_member_disks_instead="代わりに基盤となる物理メンバーディスクを指定してください (例: -f \"sdf sdg\" -d \"sdh sdi\")。"
 msg_specify_physical_target_disks_instead="代わりに基盤となる物理ターゲットディスクを指定してください (例: -f \"sdf sdg\" -d \"sdh sdi\")。"
+msg_stdin_not_terminal_or_eof="標準入力が端末ではないか、EOF に達しました。確認を求めることができません。"

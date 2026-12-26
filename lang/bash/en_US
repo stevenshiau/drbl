@@ -1329,3 +1329,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Error: MDRAID virtual device ca
 msg_md_virtual_device_cannot_be_used_as_target="Error: MDRAID virtual device cannot be used as target device with ocs-onthefly"
 msg_specify_physical_member_disks_instead="Please specify the underlying physical member disks instead (e.g., -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Please specify the underlying physical target disks instead (e.g., -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="Standard input is not a terminal or reached EOF. Cannot prompt for confirmation."

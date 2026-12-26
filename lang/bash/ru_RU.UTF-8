@@ -1340,3 +1340,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Ошибка: Виртуаль�
 msg_md_virtual_device_cannot_be_used_as_target="Ошибка: Виртуальное устройство MDRAID не может использоваться в качестве целевого устройства в ocs-onthefly"
 msg_specify_physical_member_disks_instead="Вместо этого укажите базовые физические диски-участники (например, -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Вместо этого укажите базовые физические целевые диски (например, -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="Стандартный ввод не является терминалом или достигнут EOF. Невозможно запросить подтверждение."

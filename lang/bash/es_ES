@@ -1350,3 +1350,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Error: El dispositivo virtual M
 msg_md_virtual_device_cannot_be_used_as_target="Error: El dispositivo virtual MDRAID no se puede utilizar como dispositivo de destino con ocs-onthefly"
 msg_specify_physical_member_disks_instead="Por favor, especifique los discos miembros físicos subyacentes en su lugar (p. ej., -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Por favor, especifique los discos de destino físicos subyacentes en su lugar (p. ej., -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="La entrada estándar no es un terminal o ha alcanzado EOF. No se puede solicitar confirmación."

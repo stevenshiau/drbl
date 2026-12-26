@@ -4866,6 +4866,8 @@ confirm_continue_no_default_answer() {
           ans_continue="yes";;
        1) # no is chosen
           ans_continue="no";;
+       *) # Dialog error, cancelled (ESC), or no terminal
+          ans_continue="no";;
      esac
    else
      if [ -n "$job_des" ]; then
@@ -4874,7 +4876,19 @@ confirm_continue_no_default_answer() {
        echo -n "$msg_are_u_sure_u_want_to_continue"
      fi
      echo -n " [y/n] "
-     read ans_continue
+     if ! read ans_continue; then
+       echo
+       [ "$BOOTUP" = "color" ] && $SETCOLOR_FAILURE
+       echo "$msg_stdin_not_terminal_or_eof" | tee --append ${OCS_LOGFILE}
+       [ "$BOOTUP" = "color" ] && $SETCOLOR_NORMAL
+       echo "$msg_program_stop!" | tee --append ${OCS_LOGFILE}
+       [ -n "$job_before_quit" ] && $job_before_quit
+       if type my_ocs_exit &>/dev/null; then
+         my_ocs_exit 1
+       else
+         exit 1
+       fi
+     fi
    fi
    case "$ans_continue" in
         y|Y|[yY][eE][sS])

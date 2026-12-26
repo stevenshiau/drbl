@@ -1331,3 +1331,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Lỗi: Thiết bị ảo MDRAID
 msg_md_virtual_device_cannot_be_used_as_target="Lỗi: Thiết bị ảo MDRAID không thể được sử dụng làm thiết bị đích với ocs-onthefly"
 msg_specify_physical_member_disks_instead="Thay vào đó, vui lòng chỉ định các đĩa thành viên vật lý bên dưới (ví dụ: -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Thay vào đó, vui lòng chỉ định các đĩa đích vật lý bên dưới (ví dụ: -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="Đầu vào tiêu chuẩn không phải là terminal hoặc đã đến EOF. Không thể nhắc xác nhận."

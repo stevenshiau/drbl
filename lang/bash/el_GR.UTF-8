@@ -1336,3 +1336,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Σφάλμα: Η εικονικ
 msg_md_virtual_device_cannot_be_used_as_target="Σφάλμα: Η εικονική συσκευή MDRAID δεν μπορεί να χρησιμοποιηθεί ως συσκευή προορισμού με το ocs-onthefly"
 msg_specify_physical_member_disks_instead="Προσδιορίστε τους υποκείμενους φυσικούς δίσκους-μέλη (π.χ. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Προσδιορίστε τους υποκείμενους φυσικούς δίσκους προορισμού (π.χ. -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="Η τυπική είσοδος δεν είναι τερματικό ή έφτασε στο τέλος αρχείου (EOF). Δεν είναι δυνατή η επιβεβαίωση."

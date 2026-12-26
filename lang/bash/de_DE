@@ -1335,3 +1335,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Fehler: Virtuelles MDRAID-Gerä
 msg_md_virtual_device_cannot_be_used_as_target="Fehler: Virtuelles MDRAID-Gerät kann nicht als Zielgerät mit ocs-onthefly verwendet werden"
 msg_specify_physical_member_disks_instead="Bitte geben Sie stattdessen die zugrunde liegenden physischen Mitgliedsfestplatten an (z. B. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Bitte geben Sie stattdessen die zugrunde liegenden physischen Zielfestplatten an (z. B. -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="Die Standardeingabe ist kein Terminal oder hat das Dateiende (EOF) erreicht. Bestätigungsaufforderung nicht möglich."

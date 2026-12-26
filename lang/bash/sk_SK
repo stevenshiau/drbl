@@ -1337,3 +1337,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Chyba: Virtuálne zariadenie MD
 msg_md_virtual_device_cannot_be_used_as_target="Chyba: Virtuálne zariadenie MDRAID nie je možné použiť ako cieľové zariadenie v ocs-onthefly"
 msg_specify_physical_member_disks_instead="Namiesto toho zadajte základné fyzické členské disky (napr. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Namiesto toho zadajte základné fyzické cieľové disky (napr. -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="Štandardný vstup nie je terminál alebo dosiahol koniec súboru (EOF). Nie je možné požiadať o potvrdenie."

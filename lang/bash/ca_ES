@@ -1342,3 +1342,4 @@ msg_md_virtual_device_cannot_be_cloned_directly="Error: El dispositiu virtual MD
 msg_md_virtual_device_cannot_be_used_as_target="Error: El dispositiu virtual MDRAID no es pot utilitzar com a dispositiu de destinació amb ocs-onthefly"
 msg_specify_physical_member_disks_instead="Especifiqueu els discs membres físics subjacents en el seu lloc (p. ex., -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Especifiqueu els discs de destinació físics subjacents en el seu lloc (p. ex., -f \"sdf sdg\" -d \"sdh sdi\")."
+msg_stdin_not_terminal_or_eof="L'entrada estàndard no és un terminal o ha arribat al final del fitxer (EOF). No es pot demanar confirmació."
