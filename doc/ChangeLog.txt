@@ -5,6 +5,18 @@ http://drbl.org
 http://drbl.sourceforge.net
 http://drbl.nchc.org.tw
 
+drbl (5.12.23-drbl1) unstable; urgency=medium
+
+  * Prevent infinite loop on EOF or missing terminal in
+    confirm_continue_no_default_answer of ocs-functions.
+    When batch restore or automated commands run without a terminal attached
+    or with stdin redirected from /dev/null, read ans_continue failed with EOF
+    and returned an empty string, causing the while loop to spin indefinitely
+    printing "You have to enter yes or no!".
+  * Update language files about refusing direct MDRAID device in ocs-onthefly
+
+ -- Steven Shiau <steven@clonezilla.org>  Sat, 26 Dec 2026 17:19:27 +0800
+
 drbl (5.12.22-drbl1) unstable; urgency=medium
 
   * Drop scsitools in live system since it's gone in Sid.
