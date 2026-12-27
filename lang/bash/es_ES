@@ -1263,6 +1263,7 @@ msg_bitlocker_disclaimer_03="(2) Hacer una copia de seguridad de los datos **des
 msg_bitlocker_disclaimer_04="Si hace una copia de seguridad de los datos descifrados, el dispositivo restaurado **no** estará cifrado. Debe volver a habilitar BitLocker en Windows en la máquina de destino después de la restauración."
 msg_bitlocker_disclaimer_05="Este proceso **no** cambiará el dispositivo original. Permanecerá cifrado en esta máquina, independientemente de su elección."
 msg_bitlocker_disclaimer_06="Esta función está pensada **solo para dispositivos NTFS**. **No** la use con Resilient File System (ReFS), ya que no funcionará."
+msg_bitlocker_disclaimer_eow="El cifrado de BitLocker 'Cifrar solo el espacio en disco utilizado' (Encrypt-on-Write) **NO** es compatible con Linux dislocker y provocará que falle la clonación. El volumen debe cifrarse con 'Cifrar toda la unidad' (cifrado completo) o descifrarse primero en Windows."
 msg_bitlocker_disclaimer_07="Esto es **independiente** del propio cifrado de copia de seguridad de Clonezilla. Si habilitó el cifrado de Clonezilla, su *archivo* de copia de seguridad final seguirá estando cifrado."
 msg_bitlocker_disclaimer_08="¿Desea hacer una copia de seguridad de los datos **descifrados** de la partición BitLocker? (Si no está seguro, elija No)"
 msg_bitlocker_request_password="Por favor, introduzca su contraseña de BitLocker, clave de recuperación o clave en claro:"

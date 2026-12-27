@@ -1269,6 +1269,7 @@ msg_bitlocker_disclaimer_03="(2) **復号された**データをバックアッ�
 msg_bitlocker_disclaimer_04="復号されたデータをバックアップした場合、リストアされたデバイスは暗号化されてい**ません**。リストア後、ターゲットマシンのWindowsでBitLockerを再有効化する必要があります。"
 msg_bitlocker_disclaimer_05="このプロセスは元のデバイスを変更し**ません**。選択に関わらず、このマシン上では暗号化されたままです。"
 msg_bitlocker_disclaimer_06="この機能は**NTFS**デバイスのみを対象としています。Resilient File System (ReFS) では動作しないため、使用しないでください。"
+msg_bitlocker_disclaimer_eow="BitLockerの「使用済みの領域のみ暗号化」(Encrypt-on-Write) はLinux dislockerで**サポートされておらず**、クローン作成が失敗します。「ドライブ全体を暗号化」を使用するか、Windowsで事前に暗号化を解除してください。"
 msg_bitlocker_disclaimer_07="これはClonezilla自体のバックアップ暗号化とは**別**のものです。Clonezillaの暗号化を有効にした場合、最終的なバックアップ*ファイル*は暗号化されたままになります。"
 msg_bitlocker_disclaimer_08="BitLockerパーティションから**復号された**データをバックアップしますか? (よく分からない場合は「いいえ」を選択してください)"
 msg_bitlocker_request_password="BitLockerのパスワード、回復キー、またはクリアキーを入力してください:"

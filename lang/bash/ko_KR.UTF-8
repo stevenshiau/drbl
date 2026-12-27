@@ -1248,6 +1248,7 @@ msg_bitlocker_disclaimer_03="(2) **해독된** 데이터를 백업합니다. 암
 msg_bitlocker_disclaimer_04="해독된 데이터를 백업하는 경우, 복구된 장치는 암호화되지 **않습니다**. 복구 후 대상 컴퓨터의 Windows에서 BitLocker를 다시 활성화해야 합니다."
 msg_bitlocker_disclaimer_05="이 프로세스는 원본 장치를 변경하지 **않습니다**. 선택에 관계없이 이 시스템에서는 암호화된 상태로 유지됩니다."
 msg_bitlocker_disclaimer_06="이 기능은 **NTFS** 장치 전용입니다. ReFS(Resilient File System)에는 작동하지 않으므로 사용하지 **마십시오**."
+msg_bitlocker_disclaimer_eow="BitLocker '사용한 디스크 공간만 암호화'(Encrypt-on-Write)는 Linux dislocker에서 **지원되지 않으며** 복제에 실패합니다. '전체 드라이브 암호화'를 사용하거나 Windows에서 먼저 암호화를 해제해야 합니다."
 msg_bitlocker_disclaimer_07="이것은 Clonezilla 자체의 백업 암호화와는 **별개**입니다. Clonezilla 암호화를 활성화한 경우 최종 백업 *파일*은 여전히 암호화됩니다."
 msg_bitlocker_disclaimer_08="BitLocker 파티션에서 **해독된** 데이터를 백업하시겠습니까? (확실하지 않으면 '아니요'를 선택하십시오)"
 msg_bitlocker_request_password="BitLocker 비밀번호, 복구 키 또는 클리어 키를 입력하십시오:"

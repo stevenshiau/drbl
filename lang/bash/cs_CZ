@@ -1244,6 +1244,7 @@ msg_bitlocker_disclaimer_03="(2) Zálohovat **dešifrovaná** data. To vyžaduje
 msg_bitlocker_disclaimer_04="Pokud zálohujete dešifrovaná data, obnovené zařízení **nebude** šifrováno. Po obnovení musíte na cílovém stroji v systému Windows BitLocker znovu povolit."
 msg_bitlocker_disclaimer_05="Tento proces **nezmění** původní zařízení. Na tomto stroji zůstane zašifrované, bez ohledu na vaši volbu."
 msg_bitlocker_disclaimer_06="Tato funkce je určena **pouze pro zařízení NTFS**. NEPOUŽÍVEJTE ji se systémem Resilient File System (ReFS), protože to nebude fungovat."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Toto je **nezávislé** na vlastním šifrování záloh Clonezilla. Pokud jste povolili šifrování Clonezilla, váš výsledný *soubor* zálohy bude stále zašifrován."
 msg_bitlocker_disclaimer_08="Chcete zálohovat **dešifrovaná** data z oddílu BitLocker? (Pokud si nejste jisti, zvolte Ne)"
 msg_bitlocker_request_password="Zadejte prosím své heslo k BitLockeru, obnovovací klíč nebo čistý klíč:"

@@ -1249,6 +1249,7 @@ msg_bitlocker_disclaimer_03="(2) 解密後存(需要加密金鑰/密碼來解開
 msg_bitlocker_disclaimer_04="若你存解密的狀態，當你還原的時候，若須再加密會需要在還原的MS Windows機器中進行。"
 msg_bitlocker_disclaimer_05="來源分割區的BitLocker加密還是會持續維持加密狀態，並不會因為你上述不同的選擇而有改變。"
 msg_bitlocker_disclaimer_06="目前只支援NTFS的BitLocker解密，請不要用在Resilient File System (ReFS)上，畢竟無法成功。"
+msg_bitlocker_disclaimer_eow="Linux dislocker **不支援** BitLocker「僅加密已用磁碟空間」(Encrypt-on-Write) 加密模式，這會導致複製失敗。請在 Windows 中使用「加密整個磁碟機」(完整磁碟加密)，或先將磁碟完全解密。"
 msg_bitlocker_disclaimer_07="這也跟再生龍的備份加密無關，若你啟用再生龍的加密，你的印象檔還是會被再生龍加密存下來。"
 msg_bitlocker_disclaimer_08="現在你要將BitLocker分割區解密之後存成印象檔?(若不確認，建議選擇No)"
 msg_bitlocker_request_password="請輸入BitLocker的解除金鑰(clear key), 還原密碼或者使用者密碼:"

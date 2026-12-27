@@ -1248,6 +1248,7 @@ msg_bitlocker_disclaimer_03="(2) Sichern Sie die **entschlüsselten** Daten. Die
 msg_bitlocker_disclaimer_04="Wenn Sie die entschlüsselten Daten sichern, wird das wiederhergestellte Gerät **nicht** verschlüsselt sein. Sie müssen BitLocker in Windows auf der Zielmaschine nach der Wiederherstellung erneut aktivieren."
 msg_bitlocker_disclaimer_05="Dieser Vorgang wird das Originalgerät **nicht** verändern. Es bleibt auf dieser Maschine verschlüsselt, unabhängig von Ihrer Wahl."
 msg_bitlocker_disclaimer_06="Diese Funktion ist **nur für NTFS**-Geräte gedacht. Verwenden Sie sie **nicht** mit dem Resilient File System (ReFS), da sie dort nicht funktioniert."
+msg_bitlocker_disclaimer_eow="BitLocker-Verschlüsselung 'Nur verwendeten Speicherplatz verschlüsseln' (Encrypt-on-Write) wird von Linux dislocker **NICHT** unterstützt und führt zum Fehlschlagen des Klonens. Das Volume muss mit 'Gesamtes Laufwerk verschlüsseln' verschlüsselt oder zuerst in Windows entschlüsselt werden."
 msg_bitlocker_disclaimer_07="Dies ist **unabhängig** von der Clonezilla-eigenen Backup-Verschlüsselung. Wenn Sie die Verschlüsselung von Clonezilla aktiviert haben, wird Ihre endgültige Backup-*Datei* weiterhin verschlüsselt sein."
 msg_bitlocker_disclaimer_08="Möchten Sie die **entschlüsselten** Daten der BitLocker-Partition sichern? (Im Zweifelsfall wählen Sie Nein)"
 msg_bitlocker_request_password="Bitte geben Sie Ihr BitLocker-Passwort, Ihren Wiederherstellungsschlüssel oder Ihren Clear Key ein:"

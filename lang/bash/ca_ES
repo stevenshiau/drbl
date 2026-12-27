@@ -1255,6 +1255,7 @@ msg_bitlocker_disclaimer_03="(2) Feu una còpia de seguretat de les dades **desx
 msg_bitlocker_disclaimer_04="Si feu una còpia de seguretat de les dades desxifrades, el dispositiu restaurat **no** estarà xifrat. Heu de tornar a habilitar el BitLocker a Windows a la màquina de destí després de la restauració."
 msg_bitlocker_disclaimer_05="Aquest procés **no** canviarà el dispositiu original. Romandrà xifrat en aquesta màquina, independentment de la vostra elecció."
 msg_bitlocker_disclaimer_06="Aquesta funció està pensada **només per a dispositius NTFS**. **No** la utilitzeu amb el sistema de fitxers resilient (ReFS), ja que no funcionarà."
+msg_bitlocker_disclaimer_eow="El xifratge de BitLocker 'Xifra només l'espai de disc utilitzat' (Encrypt-on-Write) **NO** és compatible amb Linux dislocker i farà que falli la clonació. El volum s'ha de xifrar amb 'Xifra tota la unitat' o bé desxifrar-lo primer a Windows."
 msg_bitlocker_disclaimer_07="Això és **independent** del xifratge de còpia de seguretat propi de Clonezilla. Si heu habilitat el xifratge de Clonezilla, el vostre *fitxer* de còpia de seguretat final encara estarà xifrat."
 msg_bitlocker_disclaimer_08="Voleu fer una còpia de seguretat de les dades **desxifrades** de la partició BitLocker? (Si no esteu segurs, escolliu No)"
 msg_bitlocker_request_password="Introduïu la vostra contrasenya de BitLocker, clau de recuperació o clau clara:"

@@ -1251,6 +1251,7 @@ msg_bitlocker_disclaimer_03="(2) 备份 **已解密** 的数据。这需要加�
 msg_bitlocker_disclaimer_04="如果您备份解密的数据，还原后的设备将 **不会** 被加密。还原后，您必须在目标机器上的 Windows 中重新启用 BitLocker。"
 msg_bitlocker_disclaimer_05="此过程 **不会** 更改原始设备。无论您的选择如何，它在此机器上仍将保持加密状态。"
 msg_bitlocker_disclaimer_06="此功能 **仅适用于 NTFS** 设备。请 **不要** 将其用于弹性文件系统 (ReFS)，因为它无法工作。"
+msg_bitlocker_disclaimer_eow="Linux dislocker **不支持** BitLocker“仅加密已用磁盘空间”(Encrypt-on-Write) 加密模式，这将导致克隆失败。请在 Windows 中使用“加密整个驱动器”(完整磁盘加密)，或先将磁盘完全解密。"
 msg_bitlocker_disclaimer_07="这与 Clonezilla 自身的备份加密是 **分开的**。如果您启用了 Clonezilla 的加密，您的最终备份 *文件* 仍将被加密。"
 msg_bitlocker_disclaimer_08="您想从 BitLocker 分区备份 **已解密** 的数据吗？（如果不确定，请选择“否”）"
 msg_bitlocker_request_password="请输入您的 BitLocker 密码、恢复密钥或清除密钥："

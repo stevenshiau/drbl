@@ -1249,6 +1249,7 @@ msg_bitlocker_disclaimer_03="(2) **Visszafejtett** adatok mentése. Ehhez titkos
 msg_bitlocker_disclaimer_04="Amennyiben visszafejtett adatokat ment, a visszaállított eszköz **nem** lesz titkosítva. A művelet után ismét engedélyezni kell a BitLocker-t a célgép Windows-án."
 msg_bitlocker_disclaimer_05="Ez a folyamat **nem** változtat az eredeti eszközön. Az ezen a gépen a választástól függetlenül, titkosított marad."
 msg_bitlocker_disclaimer_06="Ez a funkció **kizárólag NTFS** eszközökhöz való. **Ne** használja Resilient File System (ReFS) esetén, ahhoz nem alkalmas."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Ez **független** a Clonezilla saját mentés-titkosításától. Ha engedélyezte a Clonezilla titkosítását, az eredmény *mentésfájl* továbbra is titkosított lesz."
 msg_bitlocker_disclaimer_08="Szeretne **visszafejtett** adatokat menteni a BitLocker partícióról? (Ha bizonytalan, válassza a Nem lehetőséget)"
 msg_bitlocker_request_password="Adja meg a BitLocker jelszót, helyreállítási-, vagy törlő kulcsot:"

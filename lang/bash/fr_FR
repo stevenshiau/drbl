@@ -1249,6 +1249,7 @@ msg_bitlocker_disclaimer_03="(2) Sauvegarder les données **déchiffrées**. Cel
 msg_bitlocker_disclaimer_04="Si vous sauvegardez les données déchiffrées, le périphérique restauré ne sera **pas** chiffré. Vous devrez réactiver BitLocker sous Windows sur la machine cible après la restauration."
 msg_bitlocker_disclaimer_05="Ce processus ne modifiera **pas** le périphérique d'origine. Il restera chiffré sur cette machine, quel que soit votre choix."
 msg_bitlocker_disclaimer_06="Cette fonctionnalité est destinée **uniquement aux périphériques NTFS**. Ne l'utilisez **pas** avec le système de fichiers Resilient File System (ReFS), car cela ne fonctionnera pas."
+msg_bitlocker_disclaimer_eow="Le chiffrement BitLocker 'Chiffrer uniquement l'espace disque utilisé' (Encrypt-on-Write) n'est **PAS** pris en charge par Linux dislocker et fera échouer le clonage. Le volume doit être chiffré avec 'Chiffrer le lecteur entier', ou déchiffré au préalable sous Windows."
 msg_bitlocker_disclaimer_07="Ceci est **distinct** du propre chiffrement de sauvegarde de Clonezilla. Si vous avez activé le chiffrement de Clonezilla, votre *fichier* de sauvegarde final sera toujours chiffré."
 msg_bitlocker_disclaimer_08="Voulez-vous sauvegarder les données **déchiffrées** de la partition BitLocker ? (En cas de doute, choisissez Non)"
 msg_bitlocker_request_password="Veuillez saisir votre mot de passe BitLocker, votre clé de récupération ou votre clé en clair :"

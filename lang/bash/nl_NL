@@ -1244,6 +1244,7 @@ msg_bitlocker_disclaimer_03="(2) Maak een back-up van de **ontsleutelde** gegeve
 msg_bitlocker_disclaimer_04="Als u een back-up maakt van de ontsleutelde gegevens, zal het herstelde apparaat **niet** versleuteld zijn. U moet BitLocker opnieuw inschakelen in Windows op de doelmachine na het herstellen."
 msg_bitlocker_disclaimer_05="Dit proces zal het originele apparaat **niet** wijzigen. Het blijft versleuteld op deze machine, ongeacht uw keuze."
 msg_bitlocker_disclaimer_06="Deze functie is **alleen bedoeld voor NTFS**-apparaten. Gebruik het **niet** met Resilient File System (ReFS), want dat zal niet werken."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Dit staat **los** van Clonezilla's eigen back-upversleuteling. Als u Clonezilla's versleuteling heeft ingeschakeld, zal uw uiteindelijke back-up *bestand* nog steeds versleuteld zijn."
 msg_bitlocker_disclaimer_08="Wilt u een back-up maken van de **ontsleutelde** gegevens van de BitLocker-partitie? (Kies bij twijfel Nee)"
 msg_bitlocker_request_password="Voer a.u.b. uw BitLocker-wachtwoord, herstelsleutel of \"clear key\" in:"

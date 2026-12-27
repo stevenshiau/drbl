@@ -1244,6 +1244,7 @@ msg_bitlocker_disclaimer_03="(2) สำรองข้อมูลแบบ **�
 msg_bitlocker_disclaimer_04="หากคุณสำรองข้อมูลที่ถอดรหัสแล้ว อุปกรณ์ที่คืนค่ามาจะ **ไม่** ถูกเข้ารหัส คุณต้องเปิดใช้งาน BitLocker ใหม่ใน Windows บนเครื่องเป้าหมายหลังจากคืนค่าเสร็จสิ้น"
 msg_bitlocker_disclaimer_05="กระบวนการนี้จะ **ไม่** เปลี่ยนแปลงอุปกรณ์ต้นฉบับ มันจะยังคงถูกเข้ารหัสบนเครื่องนี้ ไม่ว่าคุณจะเลือกอะไร"
 msg_bitlocker_disclaimer_06="ฟีเจอร์นี้ออกแบบมาสำหรับอุปกรณ์ **NTFS เท่านั้น** **อย่า** ใช้กับ Resilient File System (ReFS) เนื่องจากจะไม่ทำงาน"
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="นี่เป็นคนละส่วนกับการเข้ารหัสข้อมูลสำรองของ Clonezilla เอง หากคุณเปิดใช้งานการเข้ารหัสของ Clonezilla ไฟล์สำรองข้อมูลสุดท้ายของคุณก็จะยังคงถูกเข้ารหัสอยู่"
 msg_bitlocker_disclaimer_08="คุณต้องการสำรองข้อมูลที่ **ถอดรหัสแล้ว** จากพาร์ทิชัน BitLocker หรือไม่? (หากไม่แน่ใจ ให้เลือก No)"
 msg_bitlocker_request_password="กรุณาป้อนรหัสผ่าน BitLocker, คีย์กู้คืน หรือเคลียร์คีย์:"

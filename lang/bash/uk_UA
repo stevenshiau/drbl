@@ -1244,6 +1244,7 @@ msg_bitlocker_disclaimer_03="(2) Зробити резервну копію **д
 msg_bitlocker_disclaimer_04="Якщо ви зробите резервну копію дешифрованих даних, відновлений пристрій **не** буде зашифрованим. Ви повинні знову увімкнути BitLocker у Windows на цільовій машині після відновлення."
 msg_bitlocker_disclaimer_05="Цей процес **не** змінить оригінальний пристрій. Він залишиться зашифрованим на цій машині, незалежно від вашого вибору."
 msg_bitlocker_disclaimer_06="Ця функція призначена **лише для пристроїв NTFS**. **Не** використовуйте її з Resilient File System (ReFS), оскільки вона не працюватиме."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Це **окремо** від власного шифрування резервних копій Clonezilla. Якщо ви увімкнули шифрування Clonezilla, ваш кінцевий *файл* резервної копії все одно буде зашифрованим."
 msg_bitlocker_disclaimer_08="Ви хочете зробити резервну копію **дешифрованих** даних із розділу BitLocker? (Якщо не впевнені, виберіть Ні)"
 msg_bitlocker_request_password="Будь ласка, введіть свій пароль BitLocker, ключ відновлення або чистий ключ:"

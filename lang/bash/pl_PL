@@ -1248,6 +1248,7 @@ msg_bitlocker_disclaimer_03="(2) Utwórz kopię zapasową **odszyfrowanych** dan
 msg_bitlocker_disclaimer_04="Jeśli utworzysz kopię zapasową odszyfrowanych danych, przywrócone urządzenie **nie** będzie zaszyfrowane. Po przywróceniu musisz ponownie włączyć funkcję BitLocker w systemie Windows na maszynie docelowej."
 msg_bitlocker_disclaimer_05="Ten proces **nie** zmieni oryginalnego urządzenia. Pozostanie ono zaszyfrowane na tej maszynie, niezależnie od Twojego wyboru."
 msg_bitlocker_disclaimer_06="Ta funkcja jest przeznaczona **tylko dla urządzeń NTFS**. **Nie** używaj jej z systemem plików Resilient File System (ReFS), ponieważ nie będzie działać."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Jest to **niezależne** od własnego szyfrowania kopii zapasowych Clonezilla. Jeśli włączyłeś szyfrowanie Clonezilla, Twój końcowy *plik* kopii zapasowej nadal będzie zaszyfrowany."
 msg_bitlocker_disclaimer_08="Czy chcesz utworzyć kopię zapasową **odszyfrowanych** danych z partycji BitLocker? (Jeśli nie masz pewności, wybierz Nie)"
 msg_bitlocker_request_password="Wprowadź hasło BitLocker, klucz odzyskiwania lub klucz czyszczący:"

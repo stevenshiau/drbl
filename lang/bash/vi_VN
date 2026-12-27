@@ -1244,6 +1244,7 @@ msg_bitlocker_disclaimer_03="(2) Sao lưu dữ liệu đã được **giải mã
 msg_bitlocker_disclaimer_04="Nếu bạn sao lưu dữ liệu đã giải mã, thiết bị được phục hồi sẽ **không** được mã hóa. Bạn phải bật lại BitLocker trong Windows trên máy đích sau khi phục hồi."
 msg_bitlocker_disclaimer_05="Quá trình này sẽ **không** thay đổi thiết bị gốc. Nó sẽ vẫn được mã hóa trên máy này, bất kể lựa chọn của bạn."
 msg_bitlocker_disclaimer_06="Tính năng này chỉ dành cho các thiết bị **NTFS**. **Không** sử dụng nó với Resilient File System (ReFS), vì nó sẽ không hoạt động."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Việc này là **tách biệt** với tính năng mã hóa sao lưu của riêng Clonezilla. Nếu bạn đã bật tính năng mã hóa của Clonezilla, *tệp* sao lưu cuối cùng của bạn vẫn sẽ được mã hóa."
 msg_bitlocker_disclaimer_08="Bạn có muốn sao lưu dữ liệu đã được **giải mã** từ phân vùng BitLocker không? (Nếu không chắc chắn, hãy chọn No)"
 msg_bitlocker_request_password="Vui lòng nhập mật khẩu BitLocker, khóa phục hồi (recovery key), hoặc clear key của bạn:"

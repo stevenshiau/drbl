@@ -1249,6 +1249,7 @@ msg_bitlocker_disclaimer_03="(2) Δημιουργία αντιγράφου ασ�
 msg_bitlocker_disclaimer_04="Εάν δημιουργήσετε αντίγραφο ασφαλείας των αποκρυπτογραφημένων δεδομένων, η συσκευή που θα αποκατασταθεί **δεν** θα είναι κρυπτογραφημένη. Πρέπει να επανενεργοποιήσετε το BitLocker στα Windows στο μηχάνημα προορισμού μετά την επαναφορά."
 msg_bitlocker_disclaimer_05="Αυτή η διαδικασία **δεν** θα αλλάξει την αρχική συσκευή. Θα παραμείνει κρυπτογραφημένη σε αυτό το μηχάνημα, ανεξάρτητα από την επιλογή σας."
 msg_bitlocker_disclaimer_06="Αυτή η δυνατότητα προορίζεται **μόνο για συσκευές NTFS**. **Μην** τη χρησιμοποιείτε με το Resilient File System (ReFS), καθώς δεν θα λειτουργήσει."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Αυτό είναι **ξεχωριστό** από την κρυπτογράφηση αντιγράφων ασφαλείας του ίδιου του Clonezilla. Εάν ενεργοποιήσατε την κρυπτογράφηση του Clonezilla, το τελικό *αρχείο* αντιγράφου ασφαλείας θα εξακολουθεί να είναι κρυπτογραφημένο."
 msg_bitlocker_disclaimer_08="Θέλετε να δημιουργήσετε αντίγραφο ασφαλείας των **αποκρυπτογραφημένων** δεδομένων από την κατάτμηση BitLocker; (Εάν δεν είστε σίγουροι, επιλέξτε Όχι)"
 msg_bitlocker_request_password="Παρακαλώ εισάγετε τον κωδικό πρόσβασης BitLocker, το κλειδί αποκατάστασης ή το κλειδί εκκαθάρισης:"

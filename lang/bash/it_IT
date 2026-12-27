@@ -1248,6 +1248,7 @@ msg_bitlocker_disclaimer_03="(2) Esegui il backup dei dati **decrittografati**. 
 msg_bitlocker_disclaimer_04="Se esegui il backup dei dati decrittografati, il dispositivo ripristinato **non** sarà crittografato. Devi riabilitare BitLocker in Windows sulla macchina di destinazione dopo il ripristino."
 msg_bitlocker_disclaimer_05="Questo processo **non** modificherà il dispositivo originale. Rimarrà crittografato su questa macchina, indipendentemente dalla tua scelta."
 msg_bitlocker_disclaimer_06="Questa funzione è destinata **solo ai dispositivi NTFS**. **Non** utilizzarla con Resilient File System (ReFS), poiché non funzionerà."
+msg_bitlocker_disclaimer_eow="La crittografia BitLocker 'Crittografa solo lo spazio su disco utilizzato' (Encrypt-on-Write) **NON** è supportata da Linux dislocker e causerà il fallimento della clonazione. Il volume deve essere crittografato usando 'Crittografa l'intera unità', oppure decrittografato prima in Windows."
 msg_bitlocker_disclaimer_07="Questo è **separato** dalla crittografia di backup di Clonezilla. Se hai abilitato la crittografia di Clonezilla, il tuo *file* di backup finale sarà comunque crittografato."
 msg_bitlocker_disclaimer_08="Vuoi eseguire il backup dei dati **decrittografati** dalla partizione BitLocker? (Se non sei sicuro, scegli No)"
 msg_bitlocker_request_password="Inserisci la password BitLocker, la chiave di ripristino o la chiave in chiaro:"

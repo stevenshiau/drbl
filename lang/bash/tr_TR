@@ -1250,6 +1250,7 @@ msg_bitlocker_disclaimer_03="(2) **Deşifre edilmiş** verileri yedekle. Bu, şi
 msg_bitlocker_disclaimer_04="Deşifre edilmiş verileri yedeklerseniz, geri yüklenen aygıt şifrelenmiş **olmayacaktır**. Geri yüklemeden sonra hedef makinedeki Windows'ta BitLocker'ı yeniden etkinleştirmelisiniz."
 msg_bitlocker_disclaimer_05="Bu işlem orijinal aygıtı **değiştirmeyecektir**. Seçiminiz ne olursa olsun, bu makinede şifrelenmiş olarak kalacaktır."
 msg_bitlocker_disclaimer_06="Bu özellik **yalnızca NTFS** aygıtları içindir. Resilient File System (ReFS) ile **kullanmayın**, çalışmayacaktır."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Bu, Clonezilla'nın kendi yedekleme şifrelemesinden **bağımsızdır**. Clonezilla'nın şifrelemesini etkinleştirdiyseniz, nihai yedekleme *dosyanız* hala şifrelenmiş olacaktır."
 msg_bitlocker_disclaimer_08="BitLocker bölümündeki **deşifre edilmiş** verileri yedeklemek istiyor musunuz? (Emin değilseniz Hayır'ı seçin)"
 msg_bitlocker_request_password="Lütfen BitLocker parolanızı, kurtarma anahtarınızı veya temiz anahtarınızı girin:"

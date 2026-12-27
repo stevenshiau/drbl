@@ -1244,6 +1244,7 @@ msg_bitlocker_disclaimer_03="(2) Cadangkan data yang **terdekripsi**. Ini memerl
 msg_bitlocker_disclaimer_04="Jika Anda mencadangkan data yang terdekripsi, perangkat yang dipulihkan **tidak** akan terenkripsi. Anda harus mengaktifkan kembali BitLocker di Windows pada mesin target setelah pemulihan."
 msg_bitlocker_disclaimer_05="Proses ini **tidak** akan mengubah perangkat asli. Perangkat tersebut akan tetap terenkripsi pada mesin ini, terlepas dari pilihan Anda."
 msg_bitlocker_disclaimer_06="Fitur ini ditujukan **hanya untuk perangkat NTFS**. **Jangan** menggunakannya dengan Resilient File System (ReFS), karena tidak akan berfungsi."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="Ini **terpisah** dari enkripsi cadangan Clonezilla sendiri. Jika Anda mengaktifkan enkripsi Clonezilla, *berkas* cadangan akhir Anda akan tetap terenkripsi."
 msg_bitlocker_disclaimer_08="Apakah Anda ingin mencadangkan data yang **terdekripsi** dari partisi BitLocker? (Jika ragu, pilih No)"
 msg_bitlocker_request_password="Harap masukkan kata sandi BitLocker, kunci pemulihan, atau kunci hapus Anda:"

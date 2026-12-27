@@ -1242,6 +1242,7 @@ msg_bitlocker_disclaimer_03="(2) Back up the **decrypted** data. This requires t
 msg_bitlocker_disclaimer_04="If you back up the decrypted data, the restored device will **not** be encrypted. You must re-enable BitLocker in Windows on the target machine after restoring."
 msg_bitlocker_disclaimer_05="This process will **not** change the original device. It will remain encrypted on this machine, regardless of your choice."
 msg_bitlocker_disclaimer_06="This feature is intended **only for NTFS** devices. Do **not** use it with Resilient File System (ReFS), as it will not work."
+msg_bitlocker_disclaimer_eow="BitLocker 'Used disk space only' encryption (Encrypt-on-Write) is **NOT** supported by Linux dislocker and will cause cloning to fail. The volume must be encrypted using 'Encrypt entire drive' (Full Drive Encryption), or decrypted first in Windows."
 msg_bitlocker_disclaimer_07="This is **separate** from Clonezilla's own backup encryption. If you enabled Clonezilla's encryption, your final backup *file* will still be encrypted."
 msg_bitlocker_disclaimer_08="Do you want to back up the **decrypted** data from the BitLocker partition? (If unsure, choose No)"
 msg_bitlocker_request_password="Please enter your BitLocker password, recovery key, or clear key:"
