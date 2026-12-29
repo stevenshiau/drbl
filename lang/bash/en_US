@@ -1331,3 +1331,9 @@ msg_md_virtual_device_cannot_be_used_as_target="Error: MDRAID virtual device can
 msg_specify_physical_member_disks_instead="Please specify the underlying physical member disks instead (e.g., -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Please specify the underlying physical target disks instead (e.g., -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_stdin_not_terminal_or_eof="Standard input is not a terminal or reached EOF. Cannot prompt for confirmation."
+
+msg_ocs_param_uau='Re-randomize all UUIDs/GUIDs (filesystems, LVM, MDRAID, ZFS) on destination'
+msg_ocs_param_ufsu='Re-randomize filesystem UUIDs on destination and update /etc/fstab and bootloader'
+msg_ocs_param_ulvmu='Re-randomize LVM PV and VG UUIDs on destination device(s)'
+msg_ocs_param_umdu='Re-randomize MDRAID array UUID on destination device(s)'
+msg_ocs_param_zrg='Re-randomize ZFS pool GUID on destination device(s)'

@@ -1352,3 +1352,9 @@ msg_md_virtual_device_cannot_be_used_as_target="Error: El dispositivo virtual MD
 msg_specify_physical_member_disks_instead="Por favor, especifique los discos miembros físicos subyacentes en su lugar (p. ej., -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Por favor, especifique los discos de destino físicos subyacentes en su lugar (p. ej., -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_stdin_not_terminal_or_eof="La entrada estándar no es un terminal o ha alcanzado EOF. No se puede solicitar confirmación."
+
+msg_ocs_param_uau='Volver a generar aleatoriamente todos los UUID/GUID (sistemas de archivos, LVM, MDRAID, ZFS) en el destino'
+msg_ocs_param_ufsu='Volver a generar UUID de sistemas de archivos en el destino y actualizar /etc/fstab y cargador de arranque'
+msg_ocs_param_ulvmu='Volver a generar UUID de PV y VG de LVM en el(los) dispositivo(s) de destino'
+msg_ocs_param_umdu='Volver a generar UUID de la matriz MDRAID en el(los) dispositivo(s) de destino'
+msg_ocs_param_zrg='Volver a generar GUID del grupo ZFS en el(los) dispositivo(s) de destino'

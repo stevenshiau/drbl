@@ -1337,3 +1337,9 @@ msg_md_virtual_device_cannot_be_used_as_target="Fehler: Virtuelles MDRAID-Gerät
 msg_specify_physical_member_disks_instead="Bitte geben Sie stattdessen die zugrunde liegenden physischen Mitgliedsfestplatten an (z. B. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Bitte geben Sie stattdessen die zugrunde liegenden physischen Zielfestplatten an (z. B. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_stdin_not_terminal_or_eof="Die Standardeingabe ist kein Terminal oder hat das Dateiende (EOF) erreicht. Bestätigungsaufforderung nicht möglich."
+
+msg_ocs_param_uau='Alle UUIDs/GUIDs (Dateisysteme, LVM, MDRAID, ZFS) auf dem Zielgerät neu randomisieren'
+msg_ocs_param_ufsu='Dateisystem-UUIDs auf dem Zielgerät neu randomisieren und /etc/fstab sowie Bootloader aktualisieren'
+msg_ocs_param_ulvmu='LVM-PV- und VG-UUIDs auf dem/den Zielgerät(en) neu randomisieren'
+msg_ocs_param_umdu='MDRAID-Array-UUID auf dem/den Zielgerät(en) neu randomisieren'
+msg_ocs_param_zrg='ZFS-Pool-GUID auf dem/den Zielgerät(en) neu randomisieren'

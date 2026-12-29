@@ -1338,3 +1338,9 @@ msg_md_virtual_device_cannot_be_used_as_target="Hiba: Az MDRAID virtuális eszk�
 msg_specify_physical_member_disks_instead="Ehelyett adja meg a mögöttes fizikai taglemezeket (pl. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Ehelyett adja meg a mögöttes fizikai céllemezeket (pl. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_stdin_not_terminal_or_eof="A szabványos bemenet nem terminál, vagy elérte az EOF-ot. Nem lehet megerősítést kérni."
+
+msg_ocs_param_uau='Re-randomize all UUIDs/GUIDs (filesystems, LVM, MDRAID, ZFS) on destination'
+msg_ocs_param_ufsu='Re-randomize filesystem UUIDs on destination and update /etc/fstab and bootloader'
+msg_ocs_param_ulvmu='Re-randomize LVM PV and VG UUIDs on destination device(s)'
+msg_ocs_param_umdu='Re-randomize MDRAID array UUID on destination device(s)'
+msg_ocs_param_zrg='Re-randomize ZFS pool GUID on destination device(s)'

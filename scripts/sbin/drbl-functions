@@ -1700,6 +1700,11 @@ set_drbl_ocs_extra_param() {
       "-rmtd"    "$msg_ocs_param_rmtd" off \
       "-rmmcb"   "$msg_ocs_param_rmmcb" off \
       "-reluks"  "$msg_ocs_param_reluks" off \
+      "-uau"     "$msg_ocs_param_uau" off \
+      "-ufsu"    "$msg_ocs_param_ufsu" off \
+      "-ulvmu"   "$msg_ocs_param_ulvmu" off \
+      "-umdu"    "$msg_ocs_param_umdu" off \
+      "-zrg"     "$msg_ocs_param_zrg" off \
     2>> $OCS_PARAM_TMP
     else
       # Beginner mode. Use default settings
@@ -2097,6 +2102,11 @@ if [ "$mode" = "restore" ]; then
     "-rmtd"    "$msg_ocs_param_rmtd" off \
     "-rmmcb"   "$msg_ocs_param_rmmcb" off \
     "-reluks"  "$msg_ocs_param_reluks" off \
+    "-uau"     "$msg_ocs_param_uau" off \
+    "-ufsu"    "$msg_ocs_param_ufsu" off \
+    "-ulvmu"   "$msg_ocs_param_ulvmu" off \
+    "-umdu"    "$msg_ocs_param_umdu" off \
+    "-zrg"     "$msg_ocs_param_zrg" off \
     2>> $OCS_PARAM_TMP
   else
     if [ "$ocs_batch_mode" != "on" ]; then

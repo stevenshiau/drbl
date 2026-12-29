@@ -1338,3 +1338,9 @@ msg_md_virtual_device_cannot_be_used_as_target="Erreur : Le périphérique virtu
 msg_specify_physical_member_disks_instead="Veuillez spécifier les disques membres physiques sous-jacents à la place (par ex. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Veuillez spécifier les disques cibles physiques sous-jacents à la place (par ex. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_stdin_not_terminal_or_eof="L'entrée standard n'est pas un terminal ou a atteint la fin de fichier (EOF). Impossible de demander confirmation."
+
+msg_ocs_param_uau='Régénérer aléatoirement tous les UUID/GUID (systèmes de fichiers, LVM, MDRAID, ZFS) sur la destination'
+msg_ocs_param_ufsu='Régénérer les UUID des systèmes de fichiers sur la destination et mettre à jour /etc/fstab et le chargeur d'\''amorçage'
+msg_ocs_param_ulvmu='Régénérer les UUID des PV et VG LVM sur le(s) périphérique(s) de destination'
+msg_ocs_param_umdu='Régénérer l'\''UUID du tableau MDRAID sur le(s) périphérique(s) de destination'
+msg_ocs_param_zrg='Régénérer le GUID du pool ZFS sur le(s) périphérique(s) de destination'

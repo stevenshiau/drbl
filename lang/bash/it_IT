@@ -1337,3 +1337,9 @@ msg_md_virtual_device_cannot_be_used_as_target="Errore: Il dispositivo virtuale 
 msg_specify_physical_member_disks_instead="Specificare invece i dischi membri fisici sottostanti (es. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="Specificare invece i dischi di destinazione fisici sottostanti (es. -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_stdin_not_terminal_or_eof="Lo standard input non è un terminale o ha raggiunto l'EOF. Impossibile richiedere conferma."
+
+msg_ocs_param_uau='Re-randomize all UUIDs/GUIDs (filesystems, LVM, MDRAID, ZFS) on destination'
+msg_ocs_param_ufsu='Re-randomize filesystem UUIDs on destination and update /etc/fstab and bootloader'
+msg_ocs_param_ulvmu='Re-randomize LVM PV and VG UUIDs on destination device(s)'
+msg_ocs_param_umdu='Re-randomize MDRAID array UUID on destination device(s)'
+msg_ocs_param_zrg='Re-randomize ZFS pool GUID on destination device(s)'

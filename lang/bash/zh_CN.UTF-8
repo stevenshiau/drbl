@@ -1340,3 +1340,9 @@ msg_md_virtual_device_cannot_be_used_as_target="错误：MDRAID 虚拟设备无�
 msg_specify_physical_member_disks_instead="请改为指定底层的物理成员磁盘 (例如：-f \"sdf sdg\" -d \"sdh sdi\")。"
 msg_specify_physical_target_disks_instead="请改为指定底层的物理目标磁盘 (例如：-f \"sdf sdg\" -d \"sdh sdi\")。"
 msg_stdin_not_terminal_or_eof="标准输入非终端或已达文件末尾 (EOF)，无法提示确认。"
+
+msg_ocs_param_uau='在目标设备上重新随机生成所有UUID/GUID（文件系统, LVM, MDRAID, ZFS）'
+msg_ocs_param_ufsu='在目标设备上重新随机生成文件系统UUID并更新/etc/fstab与引导程序'
+msg_ocs_param_ulvmu='在目标设备上重新随机生成LVM PV与VG的UUID'
+msg_ocs_param_umdu='在目标设备上重新随机生成MDRAID阵列的UUID'
+msg_ocs_param_zrg='在目标设备上重新随机生成ZFS存储池的GUID'

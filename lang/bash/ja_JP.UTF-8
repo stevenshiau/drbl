@@ -1358,3 +1358,9 @@ msg_md_virtual_device_cannot_be_used_as_target="エラー: MDRAID 仮想デバ�
 msg_specify_physical_member_disks_instead="代わりに基盤となる物理メンバーディスクを指定してください (例: -f \"sdf sdg\" -d \"sdh sdi\")。"
 msg_specify_physical_target_disks_instead="代わりに基盤となる物理ターゲットディスクを指定してください (例: -f \"sdf sdg\" -d \"sdh sdi\")。"
 msg_stdin_not_terminal_or_eof="標準入力が端末ではないか、EOF に達しました。確認を求めることができません。"
+
+msg_ocs_param_uau='転送先ですべてのUUID/GUID(ファイルシステム、LVM、MDRAID、ZFS)を再生成する'
+msg_ocs_param_ufsu='転送先でファイルシステムUUIDを再生成し、/etc/fstabおよびブートローダーを更新する'
+msg_ocs_param_ulvmu='転送先デバイスでLVMのPVおよびVGのUUIDを再生成する'
+msg_ocs_param_umdu='転送先デバイスでMDRAIDアレイのUUIDを再生成する'
+msg_ocs_param_zrg='転送先デバイスでZFSプールGUIDを再生成する'

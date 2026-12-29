@@ -1337,3 +1337,9 @@ msg_md_virtual_device_cannot_be_used_as_target="오류: MDRAID 가상 장치는 
 msg_specify_physical_member_disks_instead="대신 기본 물리적 구성원 디스크를 지정하십시오 (예: -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_specify_physical_target_disks_instead="대신 기본 물리적 대상 디스크를 지정하십시오 (예: -f \"sdf sdg\" -d \"sdh sdi\")."
 msg_stdin_not_terminal_or_eof="표준 입력이 터미널이 아니거나 EOF에 도달했습니다. 확인 메시지를 표시할 수 없습니다."
+
+msg_ocs_param_uau='Re-randomize all UUIDs/GUIDs (filesystems, LVM, MDRAID, ZFS) on destination'
+msg_ocs_param_ufsu='Re-randomize filesystem UUIDs on destination and update /etc/fstab and bootloader'
+msg_ocs_param_ulvmu='Re-randomize LVM PV and VG UUIDs on destination device(s)'
+msg_ocs_param_umdu='Re-randomize MDRAID array UUID on destination device(s)'
+msg_ocs_param_zrg='Re-randomize ZFS pool GUID on destination device(s)'
