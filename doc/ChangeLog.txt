@@ -5,6 +5,13 @@ http://drbl.org
 http://drbl.sourceforge.net
 http://drbl.nchc.org.tw
 
+drbl (5.12.25-drbl1) unstable; urgency=medium
+
+  * Add msg_security_warning_suspicious_chars_in_part_img_filename across all
+    language files.
+
+ -- Steven Shiau <steven@clonezilla.org>  Fri, 01 Jan 2027 19:55:44 +0800
+
 drbl (5.12.24-drbl1) unstable; urgency=medium
 
   * Add -uau, -ufsu, -ulvmu, -umdu, and -zrg to restore advanced parameters
