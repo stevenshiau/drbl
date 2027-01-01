@@ -1358,3 +1358,6 @@ msg_ocs_param_ufsu='Volver a generar UUID de sistemas de archivos en el destino 
 msg_ocs_param_ulvmu='Volver a generar UUID de PV y VG de LVM en el(los) dispositivo(s) de destino'
 msg_ocs_param_umdu='Volver a generar UUID de la matriz MDRAID en el(los) dispositivo(s) de destino'
 msg_ocs_param_zrg='Volver a generar GUID del grupo ZFS en el(los) dispositivo(s) de destino'
+
+# Tag on 2027/01/01
+msg_security_warning_suspicious_chars_in_part_img_filename="Advertencia de seguridad: Caracteres sospechosos en el nombre de archivo de la imagen de partición"

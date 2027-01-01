@@ -1343,3 +1343,6 @@ msg_ocs_param_ufsu='Dateisystem-UUIDs auf dem Zielgerät neu randomisieren und /
 msg_ocs_param_ulvmu='LVM-PV- und VG-UUIDs auf dem/den Zielgerät(en) neu randomisieren'
 msg_ocs_param_umdu='MDRAID-Array-UUID auf dem/den Zielgerät(en) neu randomisieren'
 msg_ocs_param_zrg='ZFS-Pool-GUID auf dem/den Zielgerät(en) neu randomisieren'
+
+# Tag on 2027/01/01
+msg_security_warning_suspicious_chars_in_part_img_filename="Sicherheitswarnung: Verdächtige Zeichen im Partitions-Abbilddateinamen"

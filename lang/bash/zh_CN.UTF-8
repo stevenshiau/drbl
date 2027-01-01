@@ -1346,3 +1346,6 @@ msg_ocs_param_ufsu='在目标设备上重新随机生成文件系统UUID并更�
 msg_ocs_param_ulvmu='在目标设备上重新随机生成LVM PV与VG的UUID'
 msg_ocs_param_umdu='在目标设备上重新随机生成MDRAID阵列的UUID'
 msg_ocs_param_zrg='在目标设备上重新随机生成ZFS存储池的GUID'
+
+# Tag on 2027/01/01
+msg_security_warning_suspicious_chars_in_part_img_filename="安全警告：分区映像文件名含有可疑字符"

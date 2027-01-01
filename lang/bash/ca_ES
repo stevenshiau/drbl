@@ -1351,3 +1351,6 @@ msg_ocs_param_ufsu='Re-randomize filesystem UUIDs on destination and update /etc
 msg_ocs_param_ulvmu='Re-randomize LVM PV and VG UUIDs on destination device(s)'
 msg_ocs_param_umdu='Re-randomize MDRAID array UUID on destination device(s)'
 msg_ocs_param_zrg='Re-randomize ZFS pool GUID on destination device(s)'
+
+# Tag on 2027/01/01
+msg_security_warning_suspicious_chars_in_part_img_filename="Avís de seguretat: Caràcters sospitosos en el nom del fitxer d'imatge de la partició"

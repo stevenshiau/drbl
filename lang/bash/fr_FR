@@ -1344,3 +1344,6 @@ msg_ocs_param_ufsu='Régénérer les UUID des systèmes de fichiers sur la desti
 msg_ocs_param_ulvmu='Régénérer les UUID des PV et VG LVM sur le(s) périphérique(s) de destination'
 msg_ocs_param_umdu='Régénérer l'\''UUID du tableau MDRAID sur le(s) périphérique(s) de destination'
 msg_ocs_param_zrg='Régénérer le GUID du pool ZFS sur le(s) périphérique(s) de destination'
+
+# Tag on 2027/01/01
+msg_security_warning_suspicious_chars_in_part_img_filename="Avertissement de sécurité : Caractères suspects dans le nom de fichier d'image de partition"

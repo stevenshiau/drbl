@@ -1364,3 +1364,6 @@ msg_ocs_param_ufsu='転送先でファイルシステムUUIDを再生成し、/e
 msg_ocs_param_ulvmu='転送先デバイスでLVMのPVおよびVGのUUIDを再生成する'
 msg_ocs_param_umdu='転送先デバイスでMDRAIDアレイのUUIDを再生成する'
 msg_ocs_param_zrg='転送先デバイスでZFSプールGUIDを再生成する'
+
+# Tag on 2027/01/01
+msg_security_warning_suspicious_chars_in_part_img_filename="セキュリティ警告：パーティションイメージのファイル名に不審な文字が含まれています"

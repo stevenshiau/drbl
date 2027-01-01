@@ -1344,3 +1344,6 @@ msg_ocs_param_ufsu='在目的裝置上重新隨機產生檔案系統UUID並更�
 msg_ocs_param_ulvmu='在目的裝置上重新隨機產生LVM PV與VG的UUID'
 msg_ocs_param_umdu='在目的裝置上重新隨機產生MDRAID陣列的UUID'
 msg_ocs_param_zrg='在目的裝置上重新隨機產生ZFS儲存池的GUID'
+
+# Tag on 2027/01/01
+msg_security_warning_suspicious_chars_in_part_img_filename="安全警告：分割區映像檔名含有可疑字元"
